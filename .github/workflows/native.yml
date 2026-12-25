@@ -1,0 +1,57 @@
+name: Native apps
+
+# Compiles both apps, unsigned: only this shows that the health libraries build. macOS minutes are
+# expensive in a private repository, so it runs when asked and when native settings change on main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['apps/mobile/app.json', 'apps/mobile/package.json']
+
+permissions:
+  contents: read
+
+env:
+  EXPO_NO_TELEMETRY: 1
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec expo prebuild --platform android --no-install
+        working-directory: apps/mobile
+      - run: ./gradlew assembleDebug --no-daemon -PreactNativeArchitectures=x86_64
+        working-directory: apps/mobile/android
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec expo prebuild --platform ios --no-install
+        working-directory: apps/mobile
+      - run: pod install
+        working-directory: apps/mobile/ios
+      - run: >-
+          xcodebuild -quiet -workspace Besa7a.xcworkspace -scheme Besa7a -configuration Debug
+          -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+        working-directory: apps/mobile/ios

@@ -1,0 +1,139 @@
+import { localDate, mean, present, type Week } from '@besa7a/core';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { api } from '../../src/api';
+import { dayName, number, sleep } from '../../src/format';
+import { Icon } from '../../src/icons';
+import { useStore } from '../../src/store';
+import { brand, space, useColors } from '../../src/theme';
+import { Button, Card, Field, Row, Screen, Text, toNumber } from '../../src/ui';
+import { WeightLine } from '../../src/weight-line';
+
+export default function WeekScreen() {
+  const { t, locale, token, today, update } = useStore();
+  const colors = useColors();
+  const [week, setWeek] = useState<Week | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [weight, setWeight] = useState('');
+
+  const load = useCallback(async () => {
+    if (!token) return;
+    try {
+      setWeek(await api.week(token, localDate()));
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    }
+  }, [token]);
+  // Again on each visit, and when something was ticked on the other tab.
+  useFocusEffect(
+    useCallback(() => {
+      void load();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [load, today]),
+  );
+
+  if (!week) {
+    return (
+      <Screen>
+        <Text color={colors.muted}>{failed ? t.errors.network : t.common.loading}</Text>
+        {failed ? <Button label={t.common.retry} onPress={load} /> : null}
+      </Screen>
+    );
+  }
+
+  const workouts = week.days.filter((day) => day.workout === 'strength').length;
+  const slept = present(week.days.map((day) => day.sleepMinutes));
+  const walked = present(week.days.map((day) => day.steps));
+  const meals = week.days.reduce((sum, day) => sum + day.mealsEaten, 0);
+  const facts: [string, string][] = [
+    [t.week.workouts, `${workouts} / ${week.workoutsGoal}`],
+    [t.week.meals, String(meals)],
+    [t.week.sleep, slept.length ? sleep(Math.round(mean(slept)), t) : t.week.none],
+    [t.week.steps, walked.length ? number(Math.round(mean(walked)), locale) : t.week.none],
+  ];
+
+  return (
+    <Screen>
+      <Text size="title">{t.week.title}</Text>
+      <Card>
+        <Row style={styles.days}>
+          {week.days.map((day) => {
+            const trained = day.workout === 'strength';
+            const moved = day.workout != null;
+            return (
+              <View key={day.date} style={styles.day}>
+                <View
+                  accessibilityLabel={`${dayName(day.date, locale, 'long')}: ${
+                    day.workout ? t.kinds[day.workout] : t.week.none
+                  }`}
+                  style={[
+                    styles.dot,
+                    { borderColor: moved ? brand.lime : colors.line },
+                    trained && { backgroundColor: brand.lime },
+                  ]}
+                >
+                  {trained ? <Icon name="check" color={brand.ink} size={18} /> : null}
+                </View>
+                <Text size="small" color={colors.muted} center>
+                  {dayName(day.date, locale, 'narrow')}
+                </Text>
+              </View>
+            );
+          })}
+        </Row>
+        {facts.map(([label, value]) => (
+          <Row key={label} style={styles.fact}>
+            <Text color={colors.muted}>{label}</Text>
+            <Text size="strong">{value}</Text>
+          </Row>
+        ))}
+      </Card>
+      <Card>
+        <Text size="heading">{t.week.weight}</Text>
+        {week.weights.length > 1 ? (
+          <WeightLine weights={week.weights} />
+        ) : (
+          <Text color={colors.muted}>{t.week.noWeight}</Text>
+        )}
+        <Row style={styles.add}>
+          <Field
+            label={t.week.addWeight}
+            suffix={t.common.kg}
+            value={weight}
+            onChangeText={setWeight}
+            inputMode="decimal"
+            maxLength={5}
+          />
+          <View>
+            <Button
+              label={t.common.save}
+              disabled={!(toNumber(weight) >= 35 && toNumber(weight) <= 300)}
+              onPress={async () => {
+                await update({ weightKg: toNumber(weight) });
+                setWeight('');
+                await load();
+              }}
+            />
+          </View>
+        </Row>
+      </Card>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  days: { justifyContent: 'space-between', gap: 4 },
+  day: { alignItems: 'center', gap: 4 },
+  dot: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  fact: { justifyContent: 'space-between' },
+  add: { alignItems: 'flex-end', gap: space.s },
+});

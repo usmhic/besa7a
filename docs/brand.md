@@ -1,0 +1,21 @@
+# Brand
+
+<img src="../brand/logo.svg" alt="Besa7a" height="56"> &nbsp;&nbsp; <img src="../brand/logo-ar.svg" alt="بصحّة" height="56">
+
+**The mark** is the 7 of besa7a, which stands for the letter ح. Its top bar is a dumbbell, and the disc
+behind it is a plate and a watch face: training, food and the watch in one sign.
+
+| Colour    | Value     | Use                                                                 |
+| --------- | --------- | ------------------------------------------------------------------- |
+| Aubergine | `#3d1152` | The main colour: buttons, the readiness card, the app icon          |
+| Lime      | `#d3f34b` | What is done, and what matters most. Only under or on dark colours. |
+| Ink       | `#210a2e` | Text                                                                |
+| Paper     | `#fbf9f4` | Background                                                          |
+
+**Type** is [Readex Pro](https://fonts.google.com/specimen/Readex+Pro) (OFL), one family for Latin and Arabic.
+
+**Voice.** Short, warm, never strict. Say what to do, then why. No guilt, no streaks to lose, no comments on
+bodies. "Besa7a!" is for when something is done.
+
+In text, write **Besa7a**, or **بصحّة** in Arabic. The logo is lowercase. `pnpm brand` redraws every file in
+`brand/` and the app icons; the app's colours are in `apps/mobile/src/theme.ts`.

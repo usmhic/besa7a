@@ -1,0 +1,38 @@
+# AGENTS.md
+
+For AI coding agents, and people who want the short version.
+
+Besa7a tells people what to train and eat today, adjusted by their watch. **Simple is the feature.**
+Before adding a screen, a setting or a dependency, look for the version without it.
+
+## Map
+
+- `packages/core`: all decisions (`readiness.ts`, `workout.ts`, `food.ts`, `partner.ts`), validation
+  (`types.ts`) and every text (`messages/`). Pure functions: no clock, no network, no storage.
+- `apps/api`: `app.ts` has the routes, `store.ts` every query, `migrations/` the schema.
+- `apps/mobile`: `app/` has the screens, `src/health/` reads the watch (one file per platform),
+  `src/store.tsx` holds the state and the offline queue.
+
+## Commands
+
+```bash
+pnpm install && pnpm db:up     # PostgreSQL in Docker
+pnpm dev:api                   # :4000, after cp apps/api/.env.example apps/api/.env
+pnpm dev:app                   # Expo, after cp apps/mobile/.env.example apps/mobile/.env
+pnpm check                     # format, types, tests: what CI runs (needs the database)
+pnpm screenshots               # walks through a running, seeded copy and retakes the pictures
+```
+
+## Rules
+
+- A new rule in `core` needs a test, a reason the user can read, and a line in `docs/how-it-decides.md`.
+- Never plan less food because someone moved less, slept badly or missed a workout. Keep the calorie
+  floors, the adults-only check and the medical note.
+- Compare people with their own usual values, never with others. Missing data is not zero.
+- Every text exists in `en`, `fr`, `es` and `ar`; the compiler checks. Look at the Arabic layout.
+- Days are `YYYY-MM-DD` strings on the user's calendar. Never derive them from the server's clock.
+- Read-only health access, daily totals only. Never log health data or tokens.
+- Never edit a migration that is on `main`; add one.
+- Never edit `apps/mobile/ios` or `android`: they are generated from `app.json`.
+- No GPL or non-commercial dependencies: the project is also sold under a commercial licence.
+- Conventional Commits. Pull requests go to `main`. Update `CHANGELOG.md` for what users notice.

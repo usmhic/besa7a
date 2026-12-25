@@ -1,0 +1,28 @@
+# To try Besa7a on your own computer. docs/guide.md says what to change for a real server.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: besa7a
+      POSTGRES_DB: besa7a
+      # No password: the port below is only open to this computer.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports: ['127.0.0.1:5432:5432']
+    volumes: ['db:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U besa7a']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://besa7a@db:5432/besa7a
+    ports: ['4000:4000']
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db:

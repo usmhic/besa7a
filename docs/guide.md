@@ -1,0 +1,67 @@
+# Guide
+
+## Develop
+
+Node 22, pnpm 10 (`corepack enable`) and Docker.
+
+```bash
+pnpm install
+pnpm db:up
+cp apps/api/.env.example apps/api/.env && cp apps/mobile/.env.example apps/mobile/.env
+pnpm dev:api        # http://localhost:4000, creates its tables by itself
+pnpm dev:app        # then press w for the web app at http://localhost:8081
+```
+
+`pnpm --filter @besa7a/api seed` creates `demo@besa7a.test`, five weeks in, and prints its password.
+
+## The phone app
+
+Expo Go cannot read health data, so build the app itself, with Xcode or Android Studio installed:
+
+```bash
+cd apps/mobile
+# In .env, set EXPO_PUBLIC_API_URL to your computer's address, such as http://192.168.1.20:4000
+pnpm ios --device        # needs an Apple developer account for the HealthKit permission
+pnpm android --device
+```
+
+Then open **Me → Watch**. The app asks for read access and syncs each time you open it. Simulators
+have no watch: add values by hand in the Health or Health Connect app.
+
+Two store rules to plan for: Google Play asks for a declaration for each Health Connect permission, and
+both stores want a public privacy policy.
+
+## Settings
+
+| Variable              | Default | What it does                                                          |
+| --------------------- | ------- | --------------------------------------------------------------------- |
+| `DATABASE_URL`        | none    | PostgreSQL address. The only one you must set.                        |
+| `PORT`, `HOST`        | 4000    | Where the API listens                                                 |
+| `WEB_DIR`             | empty   | Folder of the built web app to serve. Set in the Docker image.        |
+| `CORS_ORIGINS`        | empty   | Other websites allowed to call the API, comma separated               |
+| `AUTH_RATE_LIMIT`     | 10      | New accounts and sign-ins per address per minute                      |
+| `TRUST_PROXY`         | false   | `true` behind a reverse proxy, so limits see the real address         |
+| `EXPO_PUBLIC_API_URL` | none    | Built into the app: where the API is. Empty for the web app in Docker |
+
+## Put it on a server
+
+Build the `Dockerfile`, give it `DATABASE_URL` with a password and `TRUST_PROXY=true`, put HTTPS in front,
+and back up the database. One container is enough. With several, sign-in limits count per container.
+
+## API
+
+Send `Authorization: Bearer <token>`. Errors are `{ "error": "code" }`.
+
+| Call                                    | What it does                                                    |
+| --------------------------------------- | --------------------------------------------------------------- |
+| `POST /v1/accounts`                     | A new, nameless account: `{ token }`                            |
+| `POST /v1/sessions`                     | Sign in with `{ email, password }`: `{ token }`                 |
+| `DELETE /v1/sessions/current`           | Sign out                                                        |
+| `GET /v1/me`                            | Profile, email, date of the latest watch data                   |
+| `PUT /v1/me/profile`                    | Save the answers behind the plan                                |
+| `PUT /v1/me/login`                      | Add an email and password                                       |
+| `GET /v1/me/export`, `DELETE /v1/me`    | Everything stored; delete everything                            |
+| `GET /v1/today?date=`, `/v1/week?date=` | The plan for a day; the seven days up to it                     |
+| `PATCH /v1/days/:date`                  | Tick or change `feel`, `workout`, `meals`, `weightKg`; new plan |
+| `PUT /v1/health`                        | Daily totals from a watch, up to 31 days                        |
+| `GET /healthz`                          | Is it up?                                                       |
