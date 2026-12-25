@@ -9,3 +9,7 @@ export * from './partner';
 export * from './shape';
 export * from './now';
 export * from './messages';
+export { MUSCLES, type Muscle } from './art/figure';
+export { drawExercise, musclesOf, secondsOf, STILL, viewOf } from './art/exercises';
+export { drawDish, PLATE_SIZE } from './art/plates';
+export type { Shape } from './art/shapes';

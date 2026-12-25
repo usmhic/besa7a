@@ -8,11 +8,12 @@ import {
   type Workout,
 } from '@besa7a/core';
 import { router } from 'expo-router';
-import { type ReactNode } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { amount, dayName, fill, number, sleep } from '../../src/format';
 import { tapped } from '../../src/haptics';
 import { Icon, Mark, type IconName } from '../../src/icons';
+import { Exercise, Plate, useCalm } from '../../src/pictures';
 import { useStore } from '../../src/store';
 import { brand, radius, space, useColors } from '../../src/theme';
 import { Button, Card, Row, Screen, Text } from '../../src/ui';
@@ -58,6 +59,9 @@ function NowCard() {
   const { workout } = today!;
   const now = whatNow(today!, new Date().getHours());
   const later = now.kind === 'meal' && now.later;
+  const calm = useCalm();
+  const [moving, setMoving] = useState(true);
+  const stop = useCallback(() => setMoving(false), []);
   let title = t.now.allDone;
   let detail = t.now.allDoneBody;
   if (now.kind === 'meal') {
@@ -78,6 +82,14 @@ function NowCard() {
           ].join(' · ')}
         </Text>
       )}
+      {now.kind === 'meal' ? (
+        <View style={styles.picture}>
+          <Plate dish={now.meal.dish} size={150} />
+        </View>
+      ) : null}
+      {now.kind === 'workout' && workout.items[0] ? (
+        <Exercise id={workout.items[0].id} height={150} playing={!calm && moving} onEnd={stop} />
+      ) : null}
       <View>
         <Text size="title" color={brand.lime}>
           {title}
@@ -247,13 +259,18 @@ function Move() {
         {workout.done ? <Tick on label={t.move.done} /> : null}
       </Row>
       {workout.items.length > 0 ? (
-        <View>
+        <View style={styles.items}>
           {workout.items.map((item) => (
-            <Text key={item.id} size="small" color={colors.muted}>
-              {strength
-                ? t.exercises[item.id][0]
-                : `${t.exercises[item.id][0]}, ${amount(item, t)}. ${t.exercises[item.id][1]}`}
-            </Text>
+            <Row key={item.id}>
+              <View style={styles.thumb}>
+                <Exercise id={item.id} width={64} height={50} />
+              </View>
+              <Text size="small" color={colors.muted} style={styles.fill}>
+                {strength
+                  ? t.exercises[item.id][0]
+                  : `${t.exercises[item.id][0]}, ${amount(item, t)}. ${t.exercises[item.id][1]}`}
+              </Text>
+            </Row>
           ))}
         </View>
       ) : null}
@@ -307,7 +324,14 @@ function MealRow({ meal }: { meal: Meal }) {
         }}
         style={[styles.row, styles.fill]}
       >
-        <Tick on={meal.eaten} />
+        <View>
+          <View style={meal.eaten && styles.eaten}>
+            <Plate dish={meal.dish} size={66} />
+          </View>
+          <View style={styles.badge}>
+            <Tick on={meal.eaten} />
+          </View>
+        </View>
         <View style={styles.fill}>
           <Text size="small" color={colors.muted}>
             {t.slots[meal.slot]}
@@ -349,8 +373,9 @@ function Tick({ on, label }: { on: boolean; label?: string }) {
       accessibilityLabel={label}
       style={[
         styles.tick,
-        { borderColor: on ? brand.lime : colors.muted },
-        on && { backgroundColor: brand.lime },
+        on
+          ? { borderColor: brand.lime, backgroundColor: brand.lime }
+          : { borderColor: colors.muted, backgroundColor: colors.surface },
       ]}
     >
       {on ? <Icon name="check" color={brand.ink} size={18} /> : null}
@@ -359,6 +384,12 @@ function Tick({ on, label }: { on: boolean; label?: string }) {
 }
 
 const styles = StyleSheet.create({
+  picture: { alignItems: 'center' },
+  items: { gap: space.s },
+  thumb: { backgroundColor: brand.aubergine, borderRadius: 12, overflow: 'hidden' },
+  eaten: { opacity: 0.45 },
+  // The tick sits on the edge of the plate.
+  badge: { position: 'absolute', bottom: -6, end: -8 },
   fill: { flex: 1, minWidth: 0 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.m },
   hero: { backgroundColor: brand.aubergine, borderRadius: radius, padding: space.l, gap: space.l },

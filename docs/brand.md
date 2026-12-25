@@ -14,6 +14,9 @@ behind it is a plate, for the gym and for the table.
 
 **Type** is [Readex Pro](https://fonts.google.com/specimen/Readex+Pro) (OFL), one family for Latin and Arabic.
 
+**Drawings** come from `packages/core/src/art`, never from stock. Exercises: a pale figure without face, age or
+sex, always on aubergine, with only the working muscles in lime. Food: seen from above, in its real colours.
+
 **Voice.** Short, warm, never strict. One thing at a time: say what to do, then why. No guilt, no streaks to lose, no comments on
 bodies. "Besa7a!" is for when something is done.
 

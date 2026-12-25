@@ -1,8 +1,9 @@
 // Builds the website in four languages into docs/site/dist: `pnpm site`.
 // Texts are in texts.json, pictures in shots/ (`pnpm screenshots`), the demo's answers in demo.mjs.
 import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { MESSAGES } from '../../packages/core/src/index.ts';
+import { DISHES, MESSAGES, musclesOf } from '../../packages/core/src/index.ts';
 import { answers, HOURS, SLEEPS } from './demo.mjs';
+import { dishSvg, exerciseSvg } from './pictures.mjs';
 
 const here = new URL('./', import.meta.url);
 const root = new URL('../../', import.meta.url);
@@ -14,6 +15,17 @@ const contact = 'https://oussama.hichou.me/#contact';
 const who =
   'https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity';
 const START = 10;
+/** Shown on the page. The app has all of them. */
+const MOVES = [
+  'gobletSquat',
+  'dumbbellBench',
+  'latPulldown',
+  'romanianDeadlift',
+  'shoulderPress',
+  'reverseLunge',
+  'pushup',
+  'plank',
+];
 
 const texts = JSON.parse(await readFile(new URL('texts.json', here), 'utf8'));
 const mark = (await readFile(new URL('brand/mark.svg', root), 'utf8')).replace(
@@ -120,6 +132,20 @@ ${alternates}<meta property="og:type" content="website">
 <p class="person">${t.play.person}</p>
 </form></div></div></section>
 
+<section class="moves" id="moves"><div class="wrap"><h2>${t.moves.title}</h2><p class="lead">${t.moves.text}</p>
+<ul>${each(
+    MOVES,
+    (id) =>
+      `<li><picture><source media="(prefers-reduced-motion: reduce)" srcset="${up}img/exercises/${id}-still.svg"><img src="${up}img/exercises/${id}.svg" alt="" width="214" height="222" loading="lazy"></picture><h3>${escape(app.exercises[id][0])}</h3><p>${escape(
+        musclesOf(id)
+          .map((muscle) => app.muscles[muscle])
+          .join(' · '),
+      )}</p></li>`,
+  )}</ul></div></section>
+
+<section class="meals"><div class="wrap"><h2>${t.meals.title}</h2><p class="lead">${t.meals.text}</p></div>
+<ul tabindex="0" aria-label="${t.meals.title}">${each(DISHES, ({ id }) => `<li><img src="${up}img/dishes/${id}.svg" alt="" width="120" height="120" loading="lazy"><p>${escape(app.dishes[id])}</p></li>`)}</ul></section>
+
 <section class="more"><div class="wrap"><h2>${t.more.title}</h2>
 <div class="bento">
 <article class="tall lime"><div><h3>${sports.title}</h3><p>${sports.text}</p></div>${phone('sports', sports.title)}</article>
@@ -168,6 +194,14 @@ for (const weight of ['400Regular', '600SemiBold', '700Bold']) {
 for (const name of ['icon.svg', 'logo-dark.svg', 'logo-ar-dark.svg', 'social.png']) {
   await copyFile(new URL(`brand/${name}`, root), new URL(`img/${name}`, dist));
 }
+for (const folder of ['exercises', 'dishes']) {
+  await mkdir(new URL(`img/${folder}/`, dist), { recursive: true });
+}
+for (const id of MOVES) {
+  await writeFile(new URL(`img/exercises/${id}.svg`, dist), exerciseSvg(id, true));
+  await writeFile(new URL(`img/exercises/${id}-still.svg`, dist), exerciseSvg(id, false));
+}
+for (const { id } of DISHES) await writeFile(new URL(`img/dishes/${id}.svg`, dist), dishSvg(id));
 await cp(new URL('shots/', here), new URL('shots/', dist), { recursive: true });
 for (const locale of Object.keys(texts)) {
   await mkdir(new URL(pathOf(locale) || './', dist), { recursive: true });

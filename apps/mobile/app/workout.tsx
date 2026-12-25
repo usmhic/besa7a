@@ -1,12 +1,13 @@
-import { EFFORTS, type ExerciseItem } from '@besa7a/core';
+import { EFFORTS, musclesOf, type ExerciseId, type ExerciseItem } from '@besa7a/core';
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { amount, fill } from '../src/format';
 import { tapped } from '../src/haptics';
-import { Mark } from '../src/icons';
+import { Icon, Mark } from '../src/icons';
+import { Exercise, useCalm } from '../src/pictures';
 import { useStore } from '../src/store';
-import { space, useColors } from '../src/theme';
+import { brand, space, useColors } from '../src/theme';
 import { Button, Card, Row, Screen, Text } from '../src/ui';
 
 /** The whole session on one page: read it, do it, tap once per round. */
@@ -17,6 +18,14 @@ export default function WorkoutScreen() {
   const [workout] = useState(today?.workout);
   const [round, setRound] = useState(1);
   const [stage, setStage] = useState<'rounds' | 'finisher' | 'effort' | 'done'>('rounds');
+  // One movement at a time. The first starts by itself.
+  const calm = useCalm();
+  const [shown, setShown] = useState<ExerciseId | null>(null);
+  const stop = useCallback(() => setShown(null), []);
+  const first = workout?.items[0]?.id;
+  useEffect(() => {
+    if (!calm && first) setShown(first);
+  }, [calm, first]);
   const close = () => router.replace('/');
   if (!workout) return null;
 
@@ -81,7 +90,13 @@ export default function WorkoutScreen() {
       </Text>
       {stage === 'rounds' && round === 1 ? <Text color={colors.muted}>{t.move.warmup}</Text> : null}
       {items.map((item) => (
-        <Exercise key={item.id} item={item} />
+        <ExerciseCard
+          key={item.id}
+          item={item}
+          playing={shown === item.id}
+          onPlay={() => setShown(shown === item.id ? null : item.id)}
+          onEnd={stop}
+        />
       ))}
       <Text size="small" color={colors.muted}>
         {[
@@ -96,12 +111,36 @@ export default function WorkoutScreen() {
   );
 }
 
-function Exercise({ item }: { item: ExerciseItem }) {
+function ExerciseCard(props: {
+  item: ExerciseItem;
+  playing: boolean;
+  onPlay: () => void;
+  onEnd: () => void;
+}) {
+  const { item, playing, onPlay, onEnd } = props;
   const { t } = useStore();
   const colors = useColors();
   const [name, how] = t.exercises[item.id];
   return (
     <Card style={styles.exercise}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${name}: ${playing ? t.move.pause : t.move.play}`}
+        onPress={onPlay}
+        style={styles.stage}
+      >
+        <Exercise id={item.id} height={190} playing={playing} onEnd={onEnd} />
+        <View style={styles.play}>
+          <Icon name={playing ? 'pause' : 'play'} color={brand.lime} />
+        </View>
+        <Row style={styles.muscles}>
+          {musclesOf(item.id).map((muscle) => (
+            <Text key={muscle} size="small" color={brand.lime}>
+              {t.muscles[muscle]}
+            </Text>
+          ))}
+        </Row>
+      </Pressable>
       <Text size="heading">{name}</Text>
       <Text size="strong">
         {[amount(item, t), item.heavier ? t.move.heavier : ''].filter(Boolean).join(' · ')}
@@ -114,4 +153,12 @@ function Exercise({ item }: { item: ExerciseItem }) {
 const styles = StyleSheet.create({
   center: { alignItems: 'center', gap: space.l, paddingVertical: 56 },
   exercise: { gap: 2 },
+  stage: {
+    backgroundColor: brand.aubergine,
+    borderRadius: 16,
+    overflow: 'hidden',
+    marginBottom: space.m,
+  },
+  play: { position: 'absolute', top: 12, end: 12 },
+  muscles: { position: 'absolute', top: 12, start: 14, columnGap: 10, flexWrap: 'wrap', end: 48 },
 });

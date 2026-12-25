@@ -153,7 +153,7 @@
       "done": {
         "title": "Working today",
         "text": [
-          "Workouts, meals, sports and levels",
+          "Workouts and meals in pictures, sports and levels",
           "Fasting mode",
           "Apple Health, Health Connect and a key for other apps",
           "iPhone, Android and web from one code base, in four languages"
@@ -164,7 +164,7 @@
         "text": [
           "Tests on real phones, with real watches",
           "A review of the rules by a coach and a dietitian",
-          "Pictures of the exercises, and reminders",
+          "Reminders",
           "The App Store and Google Play"
         ]
       }
@@ -211,6 +211,14 @@
       "licence": "Licence",
       "commercial": "Commercial licence",
       "privacy": "Security"
+    },
+    "moves": {
+      "title": "Every exercise, shown",
+      "text": "Twenty-seven movements, drawn for Besa7a. What lights up is what works. Tap one in the app to see it move."
+    },
+    "meals": {
+      "title": "And every meal, too",
+      "text": "Thirty dishes from everyday kitchens. You recognise your plate before you read its name."
     }
   },
   "fr": {
@@ -367,7 +375,7 @@
       "done": {
         "title": "Marche aujourd’hui",
         "text": [
-          "Séances, repas, sports et niveaux",
+          "Séances et repas en images, sports et niveaux",
           "Mode jeûne",
           "Apple Santé, Health Connect et une clé pour les autres apps",
           "iPhone, Android et web avec un seul code, en quatre langues"
@@ -378,7 +386,7 @@
         "text": [
           "Des tests sur de vrais téléphones, avec de vraies montres",
           "Une relecture des règles par un coach et un diététicien",
-          "Des images des exercices, et des rappels",
+          "Des rappels",
           "L’App Store et Google Play"
         ]
       }
@@ -425,6 +433,14 @@
       "licence": "Licence",
       "commercial": "Licence commerciale",
       "privacy": "Sécurité"
+    },
+    "moves": {
+      "title": "Chaque exercice, montré",
+      "text": "Vingt-sept mouvements, dessinés pour Besa7a. Ce qui s’allume, c’est ce qui travaille. Dans l’app, une touche et ça bouge."
+    },
+    "meals": {
+      "title": "Et chaque repas aussi",
+      "text": "Trente plats de tous les jours. Tu reconnais ton assiette avant de lire son nom."
     }
   },
   "es": {
@@ -581,7 +597,7 @@
       "done": {
         "title": "Funciona hoy",
         "text": [
-          "Entrenos, comidas, deportes y niveles",
+          "Entrenos y comidas en imágenes, deportes y niveles",
           "Modo ayuno",
           "Apple Salud, Health Connect y una clave para otras apps",
           "iPhone, Android y web con un solo código, en cuatro idiomas"
@@ -592,7 +608,7 @@
         "text": [
           "Pruebas en teléfonos reales, con relojes reales",
           "Una revisión de las reglas por un entrenador y un dietista",
-          "Imágenes de los ejercicios, y avisos",
+          "Avisos",
           "La App Store y Google Play"
         ]
       }
@@ -639,6 +655,14 @@
       "licence": "Licencia",
       "commercial": "Licencia comercial",
       "privacy": "Seguridad"
+    },
+    "moves": {
+      "title": "Cada ejercicio, a la vista",
+      "text": "Veintisiete movimientos, dibujados para Besa7a. Lo que se ilumina es lo que trabaja. En la app, tócalo y se mueve."
+    },
+    "meals": {
+      "title": "Y cada comida, también",
+      "text": "Treinta platos de todos los días. Reconoces tu plato antes de leer su nombre."
     }
   },
   "ar": {
@@ -791,7 +815,7 @@
       "done": {
         "title": "يعمل اليوم",
         "text": [
-          "التمارين والوجبات والرياضات والمستويات",
+          "التمارين والوجبات بالصور، والرياضات والمستويات",
           "وضع الصيام",
           "Apple Health وHealth Connect ومفتاح للتطبيقات الأخرى",
           "آيفون وأندرويد والويب من شيفرة واحدة، بأربع لغات"
@@ -802,7 +826,7 @@
         "text": [
           "تجارب على هواتف حقيقية وساعات حقيقية",
           "مراجعة القواعد من مدرّب واختصاصي تغذية",
-          "صور للتمارين، وتذكيرات",
+          "تذكيرات",
           "App Store وGoogle Play"
         ]
       }
@@ -849,6 +873,14 @@
       "licence": "الرخصة",
       "commercial": "الرخصة التجارية",
       "privacy": "الأمان"
+    },
+    "moves": {
+      "title": "كل تمرين مرسوم أمامك",
+      "text": "سبع وعشرون حركة رُسمت خصيصًا لبصحّة. ما يضيء هو ما يعمل. المسها في التطبيق لتتحرّك."
+    },
+    "meals": {
+      "title": "وكل وجبة أيضًا",
+      "text": "ثلاثون طبقًا من المطبخ اليومي. تعرف طبقك قبل أن تقرأ اسمه."
     }
   }
 }

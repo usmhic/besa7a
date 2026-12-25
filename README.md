@@ -21,6 +21,8 @@ trained. The app does the same two things.
 - **It says what now.** Breakfast, workout, lunch: one thing at a time, on top of the screen.
 - **Gym first.** Two to five full-body sessions a week, or at home. No fixed weekdays: miss a day and you
   do the next one. Say "easy", "just right" or "too hard" and the next one follows.
+- **Every exercise and meal in pictures.** Movements that play on a tap, with the working muscles lit up, and
+  a drawing of every dish.
 - **Your sports in between.** Pick football, padel, swimming and others; they fill free days and count.
 - **Food without counting.** Everyday Moroccan meals, sized for you. Tap to tick, tap to swap, leave out
   what you don't eat. Fasting mode turns meals into ftour, dinner and suhoor.
@@ -62,7 +64,6 @@ docs/           The guide, the rules, the brand, and the project page (docs/site
 ## Not built yet
 
 - Resetting a forgotten password (there is no email sending)
-- Pictures of the exercises
 - Writing finished workouts back to Apple Health or Health Connect
 - Reminders
 - Pounds and feet

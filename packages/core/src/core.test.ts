@@ -22,6 +22,12 @@ import {
   type Profile,
   type Sport,
   whatNow,
+  drawDish,
+  drawExercise,
+  musclesOf,
+  DISHES,
+  type ExerciseId,
+  type Shape,
 } from './index';
 
 const DATE = '2026-03-20';
@@ -155,6 +161,23 @@ describe('shape', () => {
     const days = [trained(40, 'hard'), day(30, { sportMinutes: 45 }), trained(20)];
     expect(shapeOf(days)).toMatchObject({ level: 2, sessions: 3, left: 2 });
     expect(shapeOf([...days, day(1), day(0)]).level).toBe(2);
+  });
+});
+
+describe('drawings', () => {
+  const sound = (shapes: Shape[]) =>
+    shapes.every(({ d, fill, stroke }) => !/NaN|undefined|Infinity/.test(d) && (fill || stroke));
+  it('shows every exercise, at every moment, with its muscles', () => {
+    for (const id of Object.keys(MESSAGES.en.exercises) as ExerciseId[]) {
+      for (const t of [0, 0.2, 0.5, 0.8, 1]) expect(sound(drawExercise(id, t)), id).toBe(true);
+      expect(musclesOf(id).length, id).toBeGreaterThan(0);
+    }
+  });
+  it('has a different plate for every dish, and always the same one', () => {
+    const plates = DISHES.map(({ id }) => JSON.stringify(drawDish(id)));
+    expect(new Set([...plates, JSON.stringify(drawDish('none'))]).size).toBe(DISHES.length + 1);
+    expect(plates).toEqual(DISHES.map(({ id }) => JSON.stringify(drawDish(id))));
+    for (const { id } of DISHES) expect(sound(drawDish(id)), id).toBe(true);
   });
 });
 

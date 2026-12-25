@@ -1,3 +1,4 @@
+import type { Muscle } from '../art/figure';
 import type { DISHES } from '../dishes';
 import type { FoodNote, Portion } from '../food';
 import type { ReadinessLevel, ReadinessReason } from '../readiness';
@@ -88,9 +89,12 @@ export interface Messages {
     | 'wellDone'
     | 'stopIfPain'
     | 'recorded'
+    | 'play'
+    | 'pause'
     | 'or',
     string
   >;
+  muscles: Record<Muscle, string>;
   kinds: Record<WorkoutKind, string>;
   efforts: Record<Effort, string>;
   workoutNotes: Record<WorkoutNote, string>;
@@ -267,7 +271,20 @@ export const en: Messages = {
     wellDone: 'Besa7a! Well done.',
     stopIfPain: 'Stop if something hurts.',
     recorded: 'Seen by your health app.',
+    play: 'Show the movement',
+    pause: 'Pause',
     or: 'or',
+  },
+  muscles: {
+    thighs: 'Thighs',
+    glutes: 'Glutes',
+    hamstrings: 'Back of thighs',
+    chest: 'Chest',
+    back: 'Back',
+    shoulders: 'Shoulders',
+    arms: 'Arms',
+    core: 'Belly',
+    hips: 'Hips',
   },
   kinds: { strength: 'Full body', sport: 'Sport', walk: 'Easy walk', rest: 'Stretch and breathe' },
   efforts: { easy: 'Easy', right: 'Just right', hard: 'Too hard' },

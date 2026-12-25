@@ -534,6 +534,91 @@ output .ready {
   font-size: 0.95rem;
 }
 
+/* Movements and meals, drawn by the app. */
+.moves ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+.moves li {
+  background: var(--aubergine);
+  color: #fff;
+  border-radius: 1.75rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.moves img {
+  width: 100%;
+  height: 13.5rem;
+  object-fit: contain;
+  object-position: bottom;
+}
+.moves h3 {
+  margin-top: 1rem;
+  font-size: 1.15rem;
+}
+.moves li p {
+  color: var(--lime);
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
+}
+.meals {
+  padding-top: 0;
+}
+.meals ul {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: 10rem;
+  gap: 2rem 1.5rem;
+  margin-top: 3rem;
+  padding-inline: max(1.25rem, calc(50vw - 37rem));
+  padding-bottom: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.meals li {
+  text-align: center;
+  scroll-snap-align: center;
+}
+.meals img {
+  width: 9rem;
+  height: 9rem;
+  margin-inline: auto;
+}
+.meals li p {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+@media (max-width: 64rem) {
+  .moves ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 38rem) {
+  .moves ul {
+    gap: 0.75rem;
+  }
+  .moves li {
+    padding: 0.9rem 1rem 1.1rem;
+    border-radius: 1.25rem;
+  }
+  .moves img {
+    height: 9.5rem;
+  }
+  .moves h3 {
+    font-size: 1rem;
+  }
+  .meals ul {
+    grid-auto-columns: 8rem;
+  }
+  .meals img {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+}
+
 /* Details */
 .bento {
   display: grid;
