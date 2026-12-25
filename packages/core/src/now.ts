@@ -19,12 +19,14 @@ const HOURS: Record<Slot, [number, number]> = {
   dinner: [19, 24],
 };
 const TRAINING_HOURS = [6, 22] as const;
+/** While fasting, dinner leaves room for training one or two hours after ftour. */
+const DINNER_AFTER_FTOUR = 21;
 
 export function whatNow({ food, workout }: Today, hour: number): Now {
-  const open = food.meals
-    .filter((meal) => !meal.eaten)
-    .sort((a, b) => HOURS[a.slot][0] - HOURS[b.slot][0]);
-  const due = open.find(({ slot }) => HOURS[slot][0] <= hour && hour < HOURS[slot][1]);
+  const fasting = food.meals.some((meal) => meal.slot === 'ftour');
+  const from = (slot: Slot) => (fasting && slot === 'dinner' ? DINNER_AFTER_FTOUR : HOURS[slot][0]);
+  const open = food.meals.filter((meal) => !meal.eaten).sort((a, b) => from(a.slot) - from(b.slot));
+  const due = open.find(({ slot }) => from(slot) <= hour && hour < HOURS[slot][1]);
   if (due) return { kind: 'meal', meal: due, later: false };
 
   // While fasting, training waits until after ftour.
@@ -32,6 +34,6 @@ export function whatNow({ food, workout }: Today, hour: number): Now {
   const canTrain = hour >= TRAINING_HOURS[0] && hour < TRAINING_HOURS[1];
   if (!workout.done && canTrain && fed) return { kind: 'workout' };
 
-  const next = open.find(({ slot }) => HOURS[slot][0] > hour);
+  const next = open.find(({ slot }) => from(slot) > hour);
   return next ? { kind: 'meal', meal: next, later: true } : { kind: 'done' };
 }

@@ -68,6 +68,8 @@ jobs:
         if: always()
         with:
           name: screenshots
-          path: docs/images/
+          path: |
+            docs/images/
+            docs/site/shots/
       - run: docker compose logs app
         if: failure()

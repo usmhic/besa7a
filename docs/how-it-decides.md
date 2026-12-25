@@ -7,7 +7,7 @@ simple, careful rules of thumb, not a medical device, and nobody has tested them
 
 The card on top shows the first of these that fits the time: a meal whose hours have come (breakfast 5 to 11,
 lunch 12 to 16, snack 16 to 19, dinner from 19), then today's workout (6 to 22), then the next meal.
-While fasting it is ftour first, then training.
+While fasting it is ftour first, then training, then dinner from 21.
 
 ## How ready you are
 

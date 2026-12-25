@@ -1,114 +1,854 @@
 {
   "en": {
     "language": "English",
-    "languages": "Languages",
-    "title": "Get in shape without thinking about it.",
-    "lead": "Besa7a tells you what to train and what to eat, right now. Gym first, your favourite sports in between. Free and open source.",
-    "code": "See the code",
-    "todayAlt": "The Today screen: the next thing to do on top, then how ready you are",
-    "how": "How it works",
-    "point1": "It says what now",
-    "point1Text": "Breakfast, workout, lunch: one thing at a time, with the reason next to it.",
-    "point2": "Gym first, sport for fun",
-    "point2Text": "Two to five gym sessions a week. Football, padel, swimming or your own mix on days between.",
-    "point3": "You get fitter, step by step",
-    "point3Text": "Say if it was easy or too hard, and the next one follows. Every session brings you closer to the next level.",
-    "name": "Why “besa7a”?",
-    "nameText": "Besa7a (بصحّة) means “with health”. In Morocco you say it to someone who has just eaten, and to someone who has just trained. The 7 stands for the letter ح.",
-    "promise": "What to expect",
-    "point4": "Food you know",
-    "point4Text": "Tagine, lentils, sardines, harira. Leave out what you don’t eat, and switch to ftour and suhoor in Ramadan.",
-    "point5": "Any health app",
-    "point5Text": "Optional. Apple Health, Health Connect and the watches and apps that share with them. Others can send numbers with a key.",
-    "point6": "Your data stays yours",
-    "point6Text": "One total per day, never sold or shared. Download it or delete it at any time.",
-    "medical": "Besa7a gives general advice for healthy adults. It is not medical advice.",
-    "licence": "Free software under the AGPL-3.0, with a commercial licence for closed products.",
-    "licenceLink": "Licence",
-    "commercial": "Commercial licence"
+    "menu": "Menu",
+    "contact": "Get in touch",
+    "see": "See it work",
+    "nav": {
+      "how": "How it works",
+      "play": "Try it",
+      "who": "Who it’s for",
+      "model": "Business model"
+    },
+    "meta": "Besa7a tells you what to train and what to eat, right now. Gym first, your favourite sports in between. Free and open source.",
+    "hero": {
+      "title": "Get in shape without thinking about it.",
+      "text": "Besa7a tells you what to train and what to eat, right now. Gym first, your favourite sports in between."
+    },
+    "problem": {
+      "title": "The hard part isn’t the workout. It’s deciding.",
+      "text": "Which exercises, how many, what for lunch, and is today a good day at all? Most apps answer with charts to read and calories to type in. Besa7a answers with one thing to do."
+    },
+    "who": {
+      "title": "Who it’s for",
+      "items": [
+        {
+          "who": "Beginners",
+          "line": "Lost between the machines",
+          "points": [
+            "Four exercises, explained in a line",
+            "Lighter for the first six sessions",
+            "No words you need to look up"
+          ]
+        },
+        {
+          "who": "Busy people",
+          "line": "Long days, short nights",
+          "points": [
+            "20 to 45 minutes, on the days you choose",
+            "Missed a day? Do the next one",
+            "Lighter after a bad night"
+          ]
+        },
+        {
+          "who": "Sport lovers",
+          "line": "Football on Sunday, gym the rest",
+          "points": [
+            "Ten sports to pick from",
+            "They fill the days between gym sessions",
+            "Every session counts for your level"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "title": "One day with Besa7a",
+      "text": "These are real screens, taken from the app with its demo data.",
+      "items": [
+        {
+          "title": "Wake up",
+          "text": "One card says what now: today, breakfast. Under it, how ready you are and why."
+        },
+        {
+          "title": "Train",
+          "text": "Four exercises, round by round. Say if it was easy or too hard, and the next one follows."
+        },
+        {
+          "title": "Eat",
+          "text": "Everyday Moroccan food, sized for you. Tap to tick it, tap to swap it."
+        },
+        {
+          "title": "See it grow",
+          "text": "Every session brings the next level closer. A week off takes nothing away."
+        }
+      ]
+    },
+    "play": {
+      "title": "Ask it: what now?",
+      "text": "Move the clock, sleep badly, start fasting. The answers come from the same rules as the app.",
+      "clock": "Time of day",
+      "sleep": "Last night",
+      "fasting": "Ramadan",
+      "on": "Fasting",
+      "off": "Not fasting",
+      "person": "For our demo person: three gym days a week, aiming to lose weight."
+    },
+    "more": {
+      "title": "Simple outside. Careful inside.",
+      "items": [
+        {
+          "title": "Your sports count",
+          "text": "Pick football, padel, swimming, boxing or any of ten. On free days Besa7a suggests one of them, never two days in a row."
+        },
+        {
+          "title": "Ready for Ramadan",
+          "text": "Meals become ftour, dinner and suhoor. Training stays light and waits until after ftour."
+        },
+        {
+          "title": "Any health app, or none",
+          "text": "It reads Apple Health and Health Connect, and whatever your watch shares with them. Other apps can send numbers with a key. No watch? Two taps are enough."
+        },
+        {
+          "title": "Reasons, not scores",
+          "text": "“You slept a bit short. One round less than usual.” Every change comes with its reason."
+        },
+        {
+          "title": "Works in the basement",
+          "text": "No signal at the gym? Your ticks are kept and sent later."
+        },
+        {
+          "title": "Your data stays yours",
+          "text": "One total per day, never sold or shared. Download it or delete it at any time."
+        }
+      ]
+    },
+    "why": {
+      "title": "Why now",
+      "source": "World Health Organization, 2024",
+      "items": [
+        {
+          "title": "31%",
+          "text": "of adults worldwide did not move enough in 2022."
+        },
+        {
+          "title": "35%",
+          "text": "is where that is heading by 2030, if nothing changes."
+        },
+        {
+          "title": "150 min",
+          "text": "of moderate activity a week is what the WHO recommends for adults."
+        }
+      ]
+    },
+    "model": {
+      "title": "How it can earn",
+      "text": "Besa7a is free and earns nothing today. Three sources of income to test, none of them your data:",
+      "items": [
+        {
+          "title": "An edition for gyms",
+          "text": "Their name, their machines, for a monthly price per gym."
+        },
+        {
+          "title": "A tool for coaches",
+          "text": "Follow members between two sessions, with their consent."
+        },
+        {
+          "title": "Commercial licence",
+          "text": "For companies that want to build on the code and keep their changes private."
+        }
+      ]
+    },
+    "today": {
+      "title": "The app is built. Now it needs its first gym.",
+      "done": {
+        "title": "Working today",
+        "text": [
+          "Workouts, meals, sports and levels",
+          "Fasting mode",
+          "Apple Health, Health Connect and a key for other apps",
+          "iPhone, Android and web from one code base, in four languages"
+        ]
+      },
+      "next": {
+        "title": "What comes next",
+        "text": [
+          "Tests on real phones, with real watches",
+          "A review of the rules by a coach and a dietitian",
+          "Pictures of the exercises, and reminders",
+          "The App Store and Google Play"
+        ]
+      }
+    },
+    "faq": {
+      "title": "Good questions",
+      "items": [
+        {
+          "title": "Can I install it today?",
+          "text": "Not from the stores yet. The code is public, so anyone technical can already run it on their own phone or computer."
+        },
+        {
+          "title": "Do I need a watch?",
+          "text": "No. Tell it how you slept and how you feel with one tap each. A watch only makes it more precise."
+        },
+        {
+          "title": "Do I have to count calories?",
+          "text": "No. You see plates: small, normal or large. The estimate is there if you want it."
+        },
+        {
+          "title": "Is it medical advice?",
+          "text": "No. It gives general advice for healthy adults, 18 and over. If you are pregnant, ill or have had an eating disorder, talk to a doctor first."
+        },
+        {
+          "title": "How does it decide?",
+          "text": "With simple written rules, not a black box. All of them are published with the code."
+        }
+      ]
+    },
+    "ask": {
+      "title": "Do you run a gym, coach people, or just want to try it?",
+      "text": "Let’s talk. We can show you the app and set it up for your place."
+    },
+    "dev": {
+      "title": "Do you write code?",
+      "text": "Besa7a is open source: one Expo app, one small API and a set of plain rules.",
+      "code": "See the code",
+      "rules": "Read the rules",
+      "guide": "Run it yourself"
+    },
+    "footer": {
+      "medical": "Besa7a gives general advice for healthy adults. It is not medical advice.",
+      "rights": "Free software under the AGPL-3.0.",
+      "licence": "Licence",
+      "commercial": "Commercial licence",
+      "privacy": "Security"
+    }
   },
   "fr": {
     "language": "Français",
-    "languages": "Langues",
-    "title": "Te mettre en forme sans y penser.",
-    "lead": "Besa7a te dit quoi faire et quoi manger, maintenant. La salle d’abord, tes sports préférés entre deux. Gratuit et open source.",
-    "code": "Voir le code",
-    "todayAlt": "L’écran Aujourd’hui : la prochaine chose à faire en haut, puis ta forme du jour",
-    "how": "Comment ça marche",
-    "point1": "Il dit quoi faire maintenant",
-    "point1Text": "Petit-déjeuner, séance, déjeuner : une chose à la fois, avec la raison à côté.",
-    "point2": "La salle d’abord, le sport pour le plaisir",
-    "point2Text": "Deux à cinq séances par semaine. Foot, padel, natation ou ton propre mélange les jours entre deux.",
-    "point3": "Tu progresses pas à pas",
-    "point3Text": "Dis si c’était facile ou trop dur, et la suite s’adapte. Chaque séance te rapproche du niveau suivant.",
-    "name": "Pourquoi « besa7a » ?",
-    "nameText": "Besa7a (بصحّة) veut dire « avec la santé ». Au Maroc, on le dit à quelqu’un qui vient de manger, et à quelqu’un qui vient de s’entraîner. Le 7 remplace la lettre ح.",
-    "promise": "À quoi t’attendre",
-    "point4": "Des plats que tu connais",
-    "point4Text": "Tajine, lentilles, sardines, harira. Enlève ce que tu ne manges pas, et passe au ftour et au shour pendant le Ramadan.",
-    "point5": "Toutes les apps de santé",
-    "point5Text": "Facultatif. Apple Santé, Health Connect et les montres et apps qui partagent avec elles. Les autres peuvent envoyer des chiffres avec une clé.",
-    "point6": "Tes données restent à toi",
-    "point6Text": "Un total par jour, jamais vendu ni partagé. Télécharge-le ou supprime-le quand tu veux.",
-    "medical": "Besa7a donne des conseils généraux pour adultes en bonne santé. Ce n’est pas un avis médical.",
-    "licence": "Logiciel libre sous licence AGPL-3.0, avec une licence commerciale pour les produits fermés.",
-    "licenceLink": "Licence",
-    "commercial": "Licence commerciale"
+    "menu": "Menu",
+    "contact": "Nous écrire",
+    "see": "Voir comment",
+    "nav": {
+      "how": "Comment ça marche",
+      "play": "Essayer",
+      "who": "Pour qui",
+      "model": "Modèle économique"
+    },
+    "meta": "Besa7a te dit quoi faire et quoi manger, maintenant. La salle d’abord, tes sports préférés entre deux. Gratuit et open source.",
+    "hero": {
+      "title": "Te mettre en forme sans y penser.",
+      "text": "Besa7a te dit quoi faire et quoi manger, maintenant. La salle d’abord, tes sports préférés entre deux."
+    },
+    "problem": {
+      "title": "Le plus dur, ce n’est pas la séance. C’est de décider.",
+      "text": "Quels exercices, combien, quoi manger à midi, et est-ce le bon jour ? La plupart des apps répondent par des graphiques à lire et des calories à saisir. Besa7a répond par une seule chose à faire."
+    },
+    "who": {
+      "title": "Pour qui",
+      "items": [
+        {
+          "who": "Débutants",
+          "line": "Perdus entre les machines",
+          "points": [
+            "Quatre exercices, expliqués en une ligne",
+            "Plus léger pendant les six premières séances",
+            "Aucun mot à chercher"
+          ]
+        },
+        {
+          "who": "Gens pressés",
+          "line": "Longues journées, nuits courtes",
+          "points": [
+            "20 à 45 minutes, les jours que tu choisis",
+            "Un jour manqué ? Fais le suivant",
+            "Plus léger après une mauvaise nuit"
+          ]
+        },
+        {
+          "who": "Sportifs",
+          "line": "Foot le dimanche, salle le reste",
+          "points": [
+            "Dix sports au choix",
+            "Ils remplissent les jours sans salle",
+            "Chaque séance compte pour ton niveau"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "title": "Une journée avec Besa7a",
+      "text": "Ce sont de vrais écrans, pris dans l’app avec ses données de démo.",
+      "items": [
+        {
+          "title": "Se lever",
+          "text": "Une carte dit quoi faire maintenant : ici, le petit-déjeuner. Dessous, ta forme du jour et pourquoi."
+        },
+        {
+          "title": "S’entraîner",
+          "text": "Quatre exercices, tour par tour. Dis si c’était facile ou trop dur, et la suite s’adapte."
+        },
+        {
+          "title": "Manger",
+          "text": "Des plats marocains de tous les jours, à ta mesure. Une touche pour cocher, une pour changer."
+        },
+        {
+          "title": "Progresser",
+          "text": "Chaque séance rapproche du niveau suivant. Une semaine de pause n’enlève rien."
+        }
+      ]
+    },
+    "play": {
+      "title": "Demande-lui : et maintenant ?",
+      "text": "Avance l’heure, dors mal, commence à jeûner. Les réponses viennent des mêmes règles que l’app.",
+      "clock": "Heure de la journée",
+      "sleep": "La nuit dernière",
+      "fasting": "Ramadan",
+      "on": "Je jeûne",
+      "off": "Je ne jeûne pas",
+      "person": "Pour notre personne de démo : trois jours de salle par semaine, objectif perdre du poids."
+    },
+    "more": {
+      "title": "Simple dehors. Soigné dedans.",
+      "items": [
+        {
+          "title": "Tes sports comptent",
+          "text": "Choisis foot, padel, natation, boxe ou un autre parmi dix. Les jours libres, Besa7a en propose un, jamais deux jours de suite."
+        },
+        {
+          "title": "Prêt pour le Ramadan",
+          "text": "Les repas deviennent ftour, dîner et shour. L’entraînement reste léger et attend l’après-ftour."
+        },
+        {
+          "title": "Toute app de santé, ou aucune",
+          "text": "Il lit Apple Santé et Health Connect, et ce que ta montre partage avec eux. Les autres apps peuvent envoyer des chiffres avec une clé. Pas de montre ? Deux touches suffisent."
+        },
+        {
+          "title": "Des raisons, pas des notes",
+          "text": "« Tu as un peu manqué de sommeil. Un tour de moins que d’habitude. » Chaque changement vient avec sa raison."
+        },
+        {
+          "title": "Marche au sous-sol",
+          "text": "Pas de réseau à la salle ? Ce que tu coches est gardé et envoyé plus tard."
+        },
+        {
+          "title": "Tes données restent à toi",
+          "text": "Un total par jour, jamais vendu ni partagé. Télécharge-le ou supprime-le quand tu veux."
+        }
+      ]
+    },
+    "why": {
+      "title": "Pourquoi maintenant",
+      "source": "Organisation mondiale de la Santé, 2024",
+      "items": [
+        {
+          "title": "31 %",
+          "text": "des adultes dans le monde ne bougeaient pas assez en 2022."
+        },
+        {
+          "title": "35 %",
+          "text": "d’ici 2030, si rien ne change."
+        },
+        {
+          "title": "150 min",
+          "text": "d’activité modérée par semaine : c’est ce que l’OMS recommande aux adultes."
+        }
+      ]
+    },
+    "model": {
+      "title": "Comment gagner de l’argent",
+      "text": "Besa7a est gratuit et ne rapporte rien aujourd’hui. Trois sources de revenus à tester, jamais tes données :",
+      "items": [
+        {
+          "title": "Une édition pour les salles",
+          "text": "Leur nom, leurs machines, pour un prix mensuel par salle."
+        },
+        {
+          "title": "Un outil pour les coachs",
+          "text": "Suivre les membres entre deux séances, avec leur accord."
+        },
+        {
+          "title": "Licence commerciale",
+          "text": "Pour les entreprises qui veulent utiliser le code et garder leurs changements privés."
+        }
+      ]
+    },
+    "today": {
+      "title": "L’app est prête. Il lui faut sa première salle.",
+      "done": {
+        "title": "Marche aujourd’hui",
+        "text": [
+          "Séances, repas, sports et niveaux",
+          "Mode jeûne",
+          "Apple Santé, Health Connect et une clé pour les autres apps",
+          "iPhone, Android et web avec un seul code, en quatre langues"
+        ]
+      },
+      "next": {
+        "title": "La suite",
+        "text": [
+          "Des tests sur de vrais téléphones, avec de vraies montres",
+          "Une relecture des règles par un coach et un diététicien",
+          "Des images des exercices, et des rappels",
+          "L’App Store et Google Play"
+        ]
+      }
+    },
+    "faq": {
+      "title": "Bonnes questions",
+      "items": [
+        {
+          "title": "Je peux l’installer aujourd’hui ?",
+          "text": "Pas encore depuis les stores. Le code est public : une personne technique peut déjà le lancer sur son téléphone ou son ordinateur."
+        },
+        {
+          "title": "Il me faut une montre ?",
+          "text": "Non. Dis comment tu as dormi et comment tu te sens, une touche chacun. Une montre rend juste le plan plus précis."
+        },
+        {
+          "title": "Je dois compter les calories ?",
+          "text": "Non. Tu vois des assiettes : petite, normale ou grande. L’estimation est là si tu la veux."
+        },
+        {
+          "title": "C’est un avis médical ?",
+          "text": "Non. Ce sont des conseils généraux pour adultes en bonne santé, dès 18 ans. En cas de grossesse, de maladie ou de trouble alimentaire passé, parles-en d’abord à un médecin."
+        },
+        {
+          "title": "Comment il décide ?",
+          "text": "Avec des règles simples et écrites, pas une boîte noire. Elles sont toutes publiées avec le code."
+        }
+      ]
+    },
+    "ask": {
+      "title": "Tu gères une salle, tu coaches, ou tu veux juste essayer ?",
+      "text": "Parlons-en. On peut te montrer l’app et l’installer pour ta salle."
+    },
+    "dev": {
+      "title": "Tu écris du code ?",
+      "text": "Besa7a est open source : une app Expo, une petite API et des règles claires.",
+      "code": "Voir le code",
+      "rules": "Lire les règles",
+      "guide": "Le lancer soi-même"
+    },
+    "footer": {
+      "medical": "Besa7a donne des conseils généraux pour adultes en bonne santé. Ce n’est pas un avis médical.",
+      "rights": "Logiciel libre sous licence AGPL-3.0.",
+      "licence": "Licence",
+      "commercial": "Licence commerciale",
+      "privacy": "Sécurité"
+    }
   },
   "es": {
     "language": "Español",
-    "languages": "Idiomas",
-    "title": "Ponte en forma sin pensarlo.",
-    "lead": "Besa7a te dice qué entrenar y qué comer, ahora mismo. Primero el gimnasio, y tus deportes favoritos entre medias. Gratis y de código abierto.",
-    "code": "Ver el código",
-    "todayAlt": "La pantalla Hoy: lo siguiente que toca arriba, y después cómo estás",
-    "how": "Cómo funciona",
-    "point1": "Te dice qué toca ahora",
-    "point1Text": "Desayuno, entreno, comida: una cosa cada vez, con la razón al lado.",
-    "point2": "Primero gimnasio, deporte por gusto",
-    "point2Text": "De dos a cinco sesiones por semana. Fútbol, pádel, natación o tu propia mezcla los días de en medio.",
-    "point3": "Mejoras paso a paso",
-    "point3Text": "Di si fue fácil o demasiado duro y lo siguiente se adapta. Cada sesión te acerca al próximo nivel.",
-    "name": "¿Por qué «besa7a»?",
-    "nameText": "Besa7a (بصحّة) significa «con salud». En Marruecos se le dice a quien acaba de comer y a quien acaba de entrenar. El 7 representa la letra ح.",
-    "promise": "Qué puedes esperar",
-    "point4": "Comida que conoces",
-    "point4Text": "Tajín, lentejas, sardinas, harira. Quita lo que no comes y cambia a ftour y suhur en Ramadán.",
-    "point5": "Cualquier app de salud",
-    "point5Text": "Opcional. Apple Salud, Health Connect y los relojes y apps que comparten con ellas. Las demás pueden enviar números con una clave.",
-    "point6": "Tus datos son tuyos",
-    "point6Text": "Un total por día, que nunca se vende ni se comparte. Descárgalo o bórralo cuando quieras.",
-    "medical": "Besa7a da consejos generales para adultos sanos. No es consejo médico.",
-    "licence": "Software libre con licencia AGPL-3.0, y licencia comercial para productos cerrados.",
-    "licenceLink": "Licencia",
-    "commercial": "Licencia comercial"
+    "menu": "Menú",
+    "contact": "Escríbenos",
+    "see": "Ver cómo funciona",
+    "nav": {
+      "how": "Cómo funciona",
+      "play": "Pruébalo",
+      "who": "Para quién",
+      "model": "Modelo de negocio"
+    },
+    "meta": "Besa7a te dice qué entrenar y qué comer, ahora mismo. Primero el gimnasio, y tus deportes favoritos entre medias. Gratis y de código abierto.",
+    "hero": {
+      "title": "Ponte en forma sin pensarlo.",
+      "text": "Besa7a te dice qué entrenar y qué comer, ahora mismo. Primero el gimnasio, y tus deportes favoritos entre medias."
+    },
+    "problem": {
+      "title": "Lo difícil no es entrenar. Es decidir.",
+      "text": "¿Qué ejercicios, cuántos, qué como hoy, y es buen día para entrenar? Casi todas las apps responden con gráficos que leer y calorías que apuntar. Besa7a responde con una sola cosa que hacer."
+    },
+    "who": {
+      "title": "Para quién",
+      "items": [
+        {
+          "who": "Principiantes",
+          "line": "Perdidos entre las máquinas",
+          "points": [
+            "Cuatro ejercicios, explicados en una línea",
+            "Más suave en las seis primeras sesiones",
+            "Sin palabras raras"
+          ]
+        },
+        {
+          "who": "Gente ocupada",
+          "line": "Días largos, noches cortas",
+          "points": [
+            "De 20 a 45 minutos, los días que elijas",
+            "¿Un día perdido? Haz el siguiente",
+            "Más suave tras una mala noche"
+          ]
+        },
+        {
+          "who": "Deportistas",
+          "line": "Fútbol el domingo, gimnasio el resto",
+          "points": [
+            "Diez deportes para elegir",
+            "Llenan los días sin gimnasio",
+            "Cada sesión cuenta para tu nivel"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "title": "Un día con Besa7a",
+      "text": "Son pantallas reales, sacadas de la app con sus datos de demostración.",
+      "items": [
+        {
+          "title": "Despertar",
+          "text": "Una tarjeta dice qué toca ahora: aquí, el desayuno. Debajo, cómo estás hoy y por qué."
+        },
+        {
+          "title": "Entrenar",
+          "text": "Cuatro ejercicios, ronda a ronda. Di si fue fácil o demasiado duro y lo siguiente se adapta."
+        },
+        {
+          "title": "Comer",
+          "text": "Comida marroquí de todos los días, a tu medida. Un toque para marcar y otro para cambiar."
+        },
+        {
+          "title": "Mejorar",
+          "text": "Cada sesión te acerca al próximo nivel. Una semana de descanso no quita nada."
+        }
+      ]
+    },
+    "play": {
+      "title": "Pregúntale: ¿y ahora qué?",
+      "text": "Mueve el reloj, duerme mal, empieza a ayunar. Las respuestas salen de las mismas reglas que la app.",
+      "clock": "Hora del día",
+      "sleep": "Anoche",
+      "fasting": "Ramadán",
+      "on": "Ayuno",
+      "off": "No ayuno",
+      "person": "Para nuestra persona de demostración: tres días de gimnasio por semana y perder peso como objetivo."
+    },
+    "more": {
+      "title": "Simple por fuera. Cuidado por dentro.",
+      "items": [
+        {
+          "title": "Tus deportes cuentan",
+          "text": "Elige fútbol, pádel, natación, boxeo u otro de los diez. Los días libres Besa7a propone uno, nunca dos días seguidos."
+        },
+        {
+          "title": "Listo para Ramadán",
+          "text": "Las comidas pasan a ser ftour, cena y suhur. El entreno es suave y espera a después del ftour."
+        },
+        {
+          "title": "Cualquier app de salud, o ninguna",
+          "text": "Lee Apple Salud y Health Connect, y lo que tu reloj comparte con ellas. Otras apps pueden enviar números con una clave. ¿Sin reloj? Bastan dos toques."
+        },
+        {
+          "title": "Razones, no notas",
+          "text": "«Has dormido un poco menos. Una ronda menos de lo normal.» Cada cambio trae su razón."
+        },
+        {
+          "title": "Funciona en el sótano",
+          "text": "¿Sin cobertura en el gimnasio? Lo que marcas se guarda y se envía después."
+        },
+        {
+          "title": "Tus datos son tuyos",
+          "text": "Un total por día, que nunca se vende ni se comparte. Descárgalo o bórralo cuando quieras."
+        }
+      ]
+    },
+    "why": {
+      "title": "Por qué ahora",
+      "source": "Organización Mundial de la Salud, 2024",
+      "items": [
+        {
+          "title": "31 %",
+          "text": "de los adultos del mundo no se movía lo suficiente en 2022."
+        },
+        {
+          "title": "35 %",
+          "text": "para 2030, si nada cambia."
+        },
+        {
+          "title": "150 min",
+          "text": "de actividad moderada por semana es lo que la OMS recomienda a los adultos."
+        }
+      ]
+    },
+    "model": {
+      "title": "Cómo puede ganar dinero",
+      "text": "Besa7a es gratis y hoy no gana nada. Tres fuentes de ingresos por probar, y ninguna son tus datos:",
+      "items": [
+        {
+          "title": "Una edición para gimnasios",
+          "text": "Su nombre, sus máquinas, por un precio mensual por gimnasio."
+        },
+        {
+          "title": "Una herramienta para entrenadores",
+          "text": "Seguir a los socios entre dos sesiones, con su permiso."
+        },
+        {
+          "title": "Licencia comercial",
+          "text": "Para empresas que quieren usar el código y no publicar sus cambios."
+        }
+      ]
+    },
+    "today": {
+      "title": "La app está hecha. Le falta su primer gimnasio.",
+      "done": {
+        "title": "Funciona hoy",
+        "text": [
+          "Entrenos, comidas, deportes y niveles",
+          "Modo ayuno",
+          "Apple Salud, Health Connect y una clave para otras apps",
+          "iPhone, Android y web con un solo código, en cuatro idiomas"
+        ]
+      },
+      "next": {
+        "title": "Lo que viene",
+        "text": [
+          "Pruebas en teléfonos reales, con relojes reales",
+          "Una revisión de las reglas por un entrenador y un dietista",
+          "Imágenes de los ejercicios, y avisos",
+          "La App Store y Google Play"
+        ]
+      }
+    },
+    "faq": {
+      "title": "Buenas preguntas",
+      "items": [
+        {
+          "title": "¿Puedo instalarla hoy?",
+          "text": "Todavía no desde las tiendas. El código es público, así que alguien técnico ya puede usarla en su teléfono u ordenador."
+        },
+        {
+          "title": "¿Necesito un reloj?",
+          "text": "No. Di cómo has dormido y cómo te sientes, con un toque cada uno. Un reloj solo la hace más precisa."
+        },
+        {
+          "title": "¿Tengo que contar calorías?",
+          "text": "No. Ves platos: pequeño, normal o grande. El cálculo está ahí si lo quieres."
+        },
+        {
+          "title": "¿Es consejo médico?",
+          "text": "No. Son consejos generales para adultos sanos, desde los 18 años. Si hay embarazo, enfermedad o un trastorno alimentario pasado, habla antes con un médico."
+        },
+        {
+          "title": "¿Cómo decide?",
+          "text": "Con reglas simples y escritas, no con una caja negra. Todas están publicadas con el código."
+        }
+      ]
+    },
+    "ask": {
+      "title": "¿Llevas un gimnasio, entrenas a gente o solo quieres probarla?",
+      "text": "Hablemos. Podemos enseñarte la app y prepararla para tu gimnasio."
+    },
+    "dev": {
+      "title": "¿Programas?",
+      "text": "Besa7a es de código abierto: una app Expo, una API pequeña y unas reglas claras.",
+      "code": "Ver el código",
+      "rules": "Leer las reglas",
+      "guide": "Usarla por tu cuenta"
+    },
+    "footer": {
+      "medical": "Besa7a da consejos generales para adultos sanos. No es consejo médico.",
+      "rights": "Software libre con licencia AGPL-3.0.",
+      "licence": "Licencia",
+      "commercial": "Licencia comercial",
+      "privacy": "Seguridad"
+    }
   },
   "ar": {
     "language": "العربية",
-    "languages": "اللغات",
-    "title": "حسّن لياقتك دون أن تفكّر.",
-    "lead": "يخبرك بصحّة بما تتمرّن وما تأكل، الآن. النادي أولًا، ورياضاتك المفضلة بين الحصص. مجاني ومفتوح المصدر.",
-    "code": "شاهد الشيفرة",
-    "todayAlt": "شاشة اليوم: الخطوة التالية في الأعلى، ثم مدى جاهزيتك",
-    "how": "كيف يعمل",
-    "point1": "يقول لك ماذا الآن",
-    "point1Text": "فطور ثم تمرين ثم غداء: شيء واحد في كل مرة، ومعه السبب.",
-    "point2": "النادي أولًا والرياضة للمتعة",
-    "point2Text": "من حصتين إلى خمس في الأسبوع. كرة القدم أو البادل أو السباحة أو مزيجك الخاص في الأيام الأخرى.",
-    "point3": "تتقدّم خطوة خطوة",
-    "point3Text": "قل إن كان التمرين سهلًا أو صعبًا جدًا، فيتكيّف ما بعده. كل حصة تقرّبك من المستوى التالي.",
-    "name": "لماذا «بصحّة»؟",
-    "nameText": "بصحّة تعني «مع الصحة». نقولها في المغرب لمن انتهى من الأكل، ولمن انتهى من التمرين. والرقم 7 في besa7a هو حرف الحاء.",
-    "promise": "ماذا تنتظر منه",
-    "point4": "أكل تعرفه",
-    "point4Text": "طاجين وعدس وسردين وحريرة. استبعد ما لا تأكله، وانتقل إلى الإفطار والسحور في رمضان.",
-    "point5": "أي تطبيق صحة",
-    "point5Text": "اختياري. Apple Health وHealth Connect والساعات والتطبيقات التي تشارك معهما. ويمكن لغيرها إرسال الأرقام بمفتاح.",
-    "point6": "بياناتك لك",
-    "point6Text": "مجموع واحد لكل يوم، لا يُباع ولا يُشارَك. نزّله أو احذفه متى شئت.",
-    "medical": "يقدّم بصحّة نصائح عامة للبالغين الأصحّاء، وليس استشارة طبية.",
-    "licence": "برنامج حر برخصة AGPL-3.0، مع رخصة تجارية للمنتجات المغلقة.",
-    "licenceLink": "الرخصة",
-    "commercial": "الرخصة التجارية"
+    "menu": "القائمة",
+    "contact": "تواصل معنا",
+    "see": "شاهد كيف يعمل",
+    "nav": {
+      "how": "كيف يعمل",
+      "play": "جرّبه",
+      "who": "لمن هو",
+      "model": "نموذج العمل"
+    },
+    "meta": "يخبرك بصحّة بما تتمرّن وما تأكل، الآن. النادي أولًا، ورياضاتك المفضلة بين الحصص. مجاني ومفتوح المصدر.",
+    "hero": {
+      "title": "حسّن لياقتك دون أن تفكّر.",
+      "text": "يخبرك بصحّة بما تتمرّن وما تأكل، الآن. النادي أولًا، ورياضاتك المفضلة بين الحصص."
+    },
+    "problem": {
+      "title": "الصعب ليس التمرين، بل القرار.",
+      "text": "أي تمارين؟ وكم مرة؟ وماذا آكل في الغداء؟ وهل اليوم مناسب أصلًا؟ معظم التطبيقات تجيب برسوم تقرؤها وسعرات تكتبها. أما بصحّة فيجيب بشيء واحد تفعله."
+    },
+    "who": {
+      "title": "لمن هو",
+      "items": [
+        {
+          "who": "المبتدئون",
+          "line": "تائهون بين الأجهزة",
+          "points": [
+            "أربعة تمارين، كل منها مشروح في سطر",
+            "أخف في الحصص الست الأولى",
+            "لا كلمات تحتاج إلى بحث"
+          ]
+        },
+        {
+          "who": "المشغولون",
+          "line": "أيام طويلة وليالٍ قصيرة",
+          "points": [
+            "من 20 إلى 45 دقيقة، في الأيام التي تختارها",
+            "فاتك يوم؟ قم بالتالي",
+            "أخف بعد ليلة سيئة"
+          ]
+        },
+        {
+          "who": "محبّو الرياضة",
+          "line": "كرة القدم يوم الأحد والنادي في الباقي",
+          "points": ["عشر رياضات للاختيار", "تملأ الأيام بين حصص النادي", "كل حصة تُحسب في مستواك"]
+        }
+      ]
+    },
+    "how": {
+      "title": "يوم مع بصحّة",
+      "text": "هذه شاشات حقيقية من التطبيق ببياناته التجريبية.",
+      "items": [
+        {
+          "title": "الاستيقاظ",
+          "text": "بطاقة واحدة تقول ماذا الآن: هنا، الفطور. وتحتها مدى جاهزيتك والسبب."
+        },
+        {
+          "title": "التمرين",
+          "text": "أربعة تمارين، جولة بعد جولة. قل إن كان سهلًا أو صعبًا جدًا، فيتكيّف ما بعده."
+        },
+        {
+          "title": "الأكل",
+          "text": "أكل مغربي يومي على قدرك. لمسة للتأشير ولمسة للتغيير."
+        },
+        {
+          "title": "التقدّم",
+          "text": "كل حصة تقرّبك من المستوى التالي. وأسبوع راحة لا ينقص شيئًا."
+        }
+      ]
+    },
+    "play": {
+      "title": "اسأله: ماذا الآن؟",
+      "text": "حرّك الساعة، نَم نومًا سيئًا، ابدأ الصيام. الأجوبة تأتي من قواعد التطبيق نفسها.",
+      "clock": "وقت اليوم",
+      "sleep": "الليلة الماضية",
+      "fasting": "رمضان",
+      "on": "صائم",
+      "off": "غير صائم",
+      "person": "لشخصنا التجريبي: ثلاثة أيام نادٍ في الأسبوع، والهدف إنقاص الوزن."
+    },
+    "more": {
+      "title": "بسيط من الخارج. متقن من الداخل.",
+      "items": [
+        {
+          "title": "رياضاتك تُحسب",
+          "text": "اختر كرة القدم أو البادل أو السباحة أو الملاكمة أو غيرها من عشر رياضات. في الأيام الحرة يقترح بصحّة واحدة منها، ولا يقترحها يومين متتاليين."
+        },
+        {
+          "title": "جاهز لرمضان",
+          "text": "تصبح الوجبات إفطارًا وعشاءً وسحورًا. ويبقى التمرين خفيفًا وينتظر ما بعد الإفطار."
+        },
+        {
+          "title": "أي تطبيق صحة، أو بدونه",
+          "text": "يقرأ Apple Health وHealth Connect وما تشاركه ساعتك معهما. ويمكن لتطبيقات أخرى إرسال الأرقام بمفتاح. بلا ساعة؟ لمستان تكفيان."
+        },
+        {
+          "title": "أسباب لا درجات",
+          "text": "«كان نومك قصيرًا بعض الشيء. جولة أقل من المعتاد.» كل تغيير يأتي مع سببه."
+        },
+        {
+          "title": "يعمل بلا شبكة",
+          "text": "لا إشارة في النادي؟ ما تؤشّره يُحفظ ويُرسل لاحقًا."
+        },
+        {
+          "title": "بياناتك لك",
+          "text": "مجموع واحد لكل يوم، لا يُباع ولا يُشارَك. نزّله أو احذفه متى شئت."
+        }
+      ]
+    },
+    "why": {
+      "title": "لماذا الآن",
+      "source": "منظمة الصحة العالمية، 2024",
+      "items": [
+        {
+          "title": "31%",
+          "text": "من البالغين في العالم لم يتحركوا بما يكفي في 2022."
+        },
+        {
+          "title": "35%",
+          "text": "بحلول 2030 إن لم يتغير شيء."
+        },
+        {
+          "title": "150 دقيقة",
+          "text": "من النشاط المعتدل أسبوعيًا هي توصية المنظمة للبالغين."
+        }
+      ]
+    },
+    "model": {
+      "title": "كيف يمكن أن يربح",
+      "text": "بصحّة مجاني ولا يربح شيئًا اليوم. ثلاثة مصادر دخل للتجربة، وليست بياناتك منها:",
+      "items": [
+        {
+          "title": "نسخة للنوادي",
+          "text": "باسم النادي وأجهزته، مقابل سعر شهري لكل نادٍ."
+        },
+        {
+          "title": "أداة للمدرّبين",
+          "text": "متابعة الأعضاء بين حصتين، بموافقتهم."
+        },
+        {
+          "title": "رخصة تجارية",
+          "text": "للشركات التي تريد البناء على الشيفرة وإبقاء تعديلاتها خاصة."
+        }
+      ]
+    },
+    "today": {
+      "title": "التطبيق جاهز. وينتظر أول نادٍ له.",
+      "done": {
+        "title": "يعمل اليوم",
+        "text": [
+          "التمارين والوجبات والرياضات والمستويات",
+          "وضع الصيام",
+          "Apple Health وHealth Connect ومفتاح للتطبيقات الأخرى",
+          "آيفون وأندرويد والويب من شيفرة واحدة، بأربع لغات"
+        ]
+      },
+      "next": {
+        "title": "ما القادم",
+        "text": [
+          "تجارب على هواتف حقيقية وساعات حقيقية",
+          "مراجعة القواعد من مدرّب واختصاصي تغذية",
+          "صور للتمارين، وتذكيرات",
+          "App Store وGoogle Play"
+        ]
+      }
+    },
+    "faq": {
+      "title": "أسئلة جيدة",
+      "items": [
+        {
+          "title": "هل يمكنني تثبيته اليوم؟",
+          "text": "ليس من المتاجر بعد. الشيفرة متاحة للجميع، فيمكن لأي شخص تقني تشغيله على هاتفه أو حاسوبه."
+        },
+        {
+          "title": "هل أحتاج إلى ساعة؟",
+          "text": "لا. قل كيف نمت وكيف حالك بلمسة لكل منهما. الساعة تجعله أدق فقط."
+        },
+        {
+          "title": "هل عليّ حساب السعرات؟",
+          "text": "لا. ترى أطباقًا: صغيرًا أو عاديًا أو كبيرًا. والتقدير موجود إن أردته."
+        },
+        {
+          "title": "هل هذه استشارة طبية؟",
+          "text": "لا. هي نصائح عامة للبالغين الأصحّاء من 18 سنة فما فوق. في حالة الحمل أو المرض أو اضطراب أكل سابق، استشر طبيبًا أولًا."
+        },
+        {
+          "title": "كيف يقرّر؟",
+          "text": "بقواعد بسيطة ومكتوبة، لا بصندوق أسود. وكلها منشورة مع الشيفرة."
+        }
+      ]
+    },
+    "ask": {
+      "title": "تدير ناديًا، أو تدرّب، أو تريد فقط أن تجرّب؟",
+      "text": "لنتحدث. يمكننا أن نريك التطبيق ونجهّزه لناديك."
+    },
+    "dev": {
+      "title": "هل تكتب الشيفرات؟",
+      "text": "بصحّة مفتوح المصدر: تطبيق Expo واحد، وواجهة برمجية صغيرة، وقواعد واضحة.",
+      "code": "شاهد الشيفرة",
+      "rules": "اقرأ القواعد",
+      "guide": "شغّله بنفسك"
+    },
+    "footer": {
+      "medical": "يقدّم بصحّة نصائح عامة للبالغين الأصحّاء، وليس استشارة طبية.",
+      "rights": "برنامج حر برخصة AGPL-3.0.",
+      "licence": "الرخصة",
+      "commercial": "الرخصة التجارية",
+      "privacy": "الأمان"
+    }
   }
 }

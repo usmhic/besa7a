@@ -63,7 +63,8 @@ The key can only add numbers. Making a new one ends the old one.
 
 ## Website
 
-`pnpm site` builds the project page from `docs/site` into `docs/site/dist`. A push to `main` publishes it on
+`pnpm site` builds the website from `docs/site` into `docs/site/dist`: texts in `texts.json`, screens in
+`shots/` (`pnpm screenshots` retakes them), and a demo that runs the real rules. A push to `main` publishes it on
 GitHub Pages; in the repository settings, **Pages → Source** must be **GitHub Actions**.
 
 ## Put it on a server

@@ -1,10 +1,14 @@
 // Walks through the web app like a person and keeps the README's pictures: `pnpm screenshots`.
 // Needs a running, seeded copy. APP_URL and SEED_DEMO_PASSWORD say which one.
+import { MESSAGES } from '../packages/core/src/index.ts';
+import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import sharp from 'sharp';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const url = process.env.APP_URL ?? 'http://localhost:4000';
 const out = process.env.OUT ?? 'docs/images';
+const siteOut = process.env.SITE_OUT ?? 'docs/site/shots';
 const password = process.env.SEED_DEMO_PASSWORD;
 if (!password) throw new Error('Set SEED_DEMO_PASSWORD to the demo account’s password.');
 
@@ -43,6 +47,34 @@ async function shoot(page, name, height = 844) {
   await page.setViewportSize({ width: 390, height });
   await page.waitForTimeout(500);
   await page.screenshot({ path: `${out}/${name}.png` });
+}
+
+/** Opens a page of the app at an hour, scrolled to a text when there is one. */
+async function visit(page, path, hour, text) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.context().clock.setFixedTime(new Date().setUTCHours(hour, 30));
+  await page.goto(url + path);
+  await page.waitForLoadState('networkidle');
+  if (!text) return;
+  const target = page.getByText(text, { exact: true }).first();
+  await target.evaluate((element) => element.scrollIntoView({ block: 'start' }));
+}
+async function siteShot(page, locale, name) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(400);
+  const file = `${siteOut}/${locale}/${name}.webp`;
+  await mkdir(`${siteOut}/${locale}`, { recursive: true });
+  await sharp(await page.screenshot())
+    .webp({ quality: 82 })
+    .toFile(file);
+}
+async function setFasting(page, fasting) {
+  const token = await page.evaluate(() => localStorage.getItem('besa7a.token'));
+  const headers = { authorization: `Bearer ${token}` };
+  const { profile } = await (await page.request.get(`${url}/v1/me`, { headers })).json();
+  const data = { ...profile, fasting };
+  const reply = await page.request.put(`${url}/v1/me/profile`, { headers, data });
+  if (!reply.ok()) throw new Error(`Could not change the plan: ${reply.status()}`);
 }
 
 // Someone new: no account, four short questions, a plan.
@@ -110,15 +142,40 @@ await shoot(page, 'shape', 1060);
 await page.getByRole('tab', { name: 'Me' }).click();
 await shoot(page, 'me', 1300);
 
-const dark = await open('fr-FR', 13, { colorScheme: 'dark' });
-await signIn(dark, ['J’ai déjà', 'E-mail', 'Mot de passe', 'Se connecter']);
-await dark.getByText('Plus léger').waitFor();
-await shoot(dark, 'today-fr-dark', 1640);
+// The same person in each language: pictures for the website, plus two for the README.
+for (const [locale, tag] of Object.entries({
+  en: 'en-GB',
+  fr: 'fr-FR',
+  es: 'es-ES',
+  ar: 'ar-MA',
+})) {
+  const t = MESSAGES[locale];
+  const app = await open(tag, 8);
+  await signIn(app, [t.welcome.haveAccount, t.me.email, t.me.password, t.me.signIn]);
+  await app.getByText(t.ready.light).waitFor();
+  if (locale === 'ar') await shoot(app, 'today-ar', 1640);
+  await siteShot(app, locale, 'now');
+  await visit(app, '/', 13, t.eat.title);
+  await siteShot(app, locale, 'eat');
+  await visit(app, '/workout', 10);
+  await siteShot(app, locale, 'workout');
+  await visit(app, '/plan', 10, t.fields.place);
+  await siteShot(app, locale, 'sports');
+  await visit(app, '/week', 21);
+  await siteShot(app, locale, 'shape');
 
-const arabic = await open('ar-MA', 10);
-await signIn(arabic, ['لديّ حساب', 'البريد الإلكتروني', 'كلمة المرور', 'تسجيل الدخول']);
-await arabic.getByText('خفّف اليوم').waitFor();
-await shoot(arabic, 'today-ar', 1640);
+  // Ramadan, in the dark, and back to how it was.
+  await app.emulateMedia({ colorScheme: 'dark' });
+  if (locale === 'fr') {
+    await visit(app, '/', 13);
+    await shoot(app, 'today-fr-dark', 1640);
+  }
+  await setFasting(app, true);
+  await visit(app, '/', 19);
+  await siteShot(app, locale, 'ramadan');
+  await setFasting(app, false);
+  await app.context().close();
+}
 
 await browser.close();
 if (problems.length > 0) {

@@ -183,7 +183,8 @@ describe('what now', () => {
   it('waits for ftour before training while fasting', () => {
     const fasting = { ...profile, fasting: true };
     expect(at(10, [], fasting)).toBe('ftour later');
-    expect(at(20, [ate('ftour')], fasting)).toBe('dinner');
+    expect(at(20, [ate('ftour')], fasting)).toBe('workout');
+    expect(at(21, [ate('ftour')], fasting)).toBe('dinner');
     expect(at(18, [ate('ftour')], fasting)).toBe('workout');
     expect(at(3, [], fasting)).toBe('suhoor');
   });

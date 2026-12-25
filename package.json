@@ -18,8 +18,8 @@
     "format:check": "prettier --check .",
     "check": "pnpm format:check && pnpm typecheck && pnpm test",
     "brand": "node scripts/brand.mjs",
-    "screenshots": "node scripts/screenshots.mjs",
-    "site": "node docs/site/build.mjs"
+    "screenshots": "node --import tsx scripts/screenshots.mjs",
+    "site": "node --import tsx docs/site/build.mjs"
   },
   "devDependencies": {
     "fontkit": "^3.1.1",
