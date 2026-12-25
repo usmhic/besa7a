@@ -16,6 +16,7 @@ const profile: Profile = {
   daysPerWeek: 3,
   place: 'home',
   level: 'new',
+  sports: ['running'],
   avoid: ['meat'],
   fasting: false,
 };
@@ -139,6 +140,33 @@ describe('the watch', () => {
     const day = await plan(token);
     expect(day.signals).toMatchObject({ sleepMinutes: 400, steps: 5000 });
     expect(day.feel).toBe('tired');
+  });
+});
+
+describe('any other app', () => {
+  it('gets a key that can add numbers and do nothing else', async () => {
+    const token = await person();
+    const key = (await call(token, 'POST', '/v1/me/health-key')).json().token;
+    const body = { days: [{ date: today, sleepMinutes: 420, sportMinutes: 45 }] };
+    expect((await call(key, 'PUT', '/v1/health', body)).statusCode).toBe(204);
+    expect((await plan(token)).signals.sleepMinutes).toBe(420);
+    for (const [method, path] of [
+      ['GET', '/v1/me'],
+      ['GET', '/v1/me/export'],
+      ['DELETE', '/v1/me'],
+      ['POST', '/v1/me/health-key'],
+      ['GET', `/v1/today?date=${today}`],
+    ] as const) {
+      expect((await call(key, method, path)).statusCode, path).toBe(403);
+    }
+    const second = (await call(token, 'POST', '/v1/me/health-key')).json().token;
+    expect((await call(key, 'PUT', '/v1/health', body)).statusCode).toBe(401);
+    expect((await call(second, 'PUT', '/v1/health', body)).statusCode).toBe(204);
+  });
+  it('is not needed: sleep can be told by hand', async () => {
+    const token = await person();
+    const reply = await call(token, 'PATCH', `/v1/days/${today}`, { sleepMinutes: 330 });
+    expect(reply.json().ready).toEqual({ level: 'light', reasons: ['sleepShort'] });
   });
 });
 

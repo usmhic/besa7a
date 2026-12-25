@@ -1,7 +1,7 @@
 name: Native apps
 
-# Compiles both apps, unsigned: only this shows that the health libraries build. macOS minutes are
-# expensive in a private repository, so it runs when asked and when native settings change on main.
+# Compiles both apps, unsigned: only this shows that the health libraries build. It is slow, so it runs
+# when asked and when native settings change on main.
 on:
   workflow_dispatch:
   push:

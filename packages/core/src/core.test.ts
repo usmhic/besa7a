@@ -18,7 +18,10 @@ import {
   weightTrend,
   type Day,
   type Effort,
+  shapeOf,
   type Profile,
+  type Sport,
+  whatNow,
 } from './index';
 
 const DATE = '2026-03-20';
@@ -31,6 +34,7 @@ const profile: Profile = {
   daysPerWeek: 3,
   place: 'home',
   level: 'regular',
+  sports: [],
   avoid: [],
   fasting: false,
 };
@@ -114,6 +118,74 @@ describe('workout', () => {
   it('keeps showing a finished session as done', () => {
     const { workout } = planToday(profile, DATE, [trained(0, 'easy')]);
     expect(workout).toMatchObject({ kind: 'strength', done: 'easy' });
+  });
+});
+
+describe('sport', () => {
+  const sporty = { ...profile, sports: ['football', 'swimming'] as Sport[] };
+  it('fills the days between gym sessions, twice a week at most', () => {
+    expect(planToday(sporty, DATE, [trained(1)]).workout).toMatchObject({ kind: 'sport' });
+    const twice = [day(5, { sportMinutes: 60 }), day(3, { sportMinutes: 60 }), trained(1)];
+    expect(planToday(sporty, DATE, twice).workout.kind).toBe('walk');
+    expect(planToday(profile, DATE, [trained(1)]).workout.kind).toBe('walk');
+  });
+  it('suggests each of your sports in turn', () => {
+    const first = [0, 1].map((ago) => {
+      const date = addDays(DATE, ago);
+      return planToday(sporty, date, [{ ...trained(1), date: addDays(date, -1) }]).workout
+        .sports[0];
+    });
+    expect(new Set(first).size).toBe(2);
+  });
+  it('is ticked by itself when a health app recorded it', () => {
+    const { workout } = planToday(sporty, DATE, [trained(1), day(0, { sportMinutes: 50 })]);
+    expect(workout).toMatchObject({ kind: 'sport', done: 'right', recorded: true });
+  });
+  it('makes the day after a very long one lighter', () => {
+    expect(readiness(day(0), [day(1, { sportMinutes: 120 })])).toEqual({
+      level: 'light',
+      reasons: ['bigDay'],
+    });
+  });
+});
+
+describe('shape', () => {
+  it('grows with every session and never shrinks', () => {
+    expect(shapeOf([])).toEqual({ level: 1, sessions: 0, progress: 0, left: 2 });
+    const days = [trained(40, 'hard'), day(30, { sportMinutes: 45 }), trained(20)];
+    expect(shapeOf(days)).toMatchObject({ level: 2, sessions: 3, left: 2 });
+    expect(shapeOf([...days, day(1), day(0)]).level).toBe(2);
+  });
+});
+
+describe('what now', () => {
+  const at = (hour: number, days: Day[] = [], who = profile) => {
+    const now = whatNow(planToday(who, DATE, days), hour);
+    return now.kind === 'meal' ? `${now.meal.slot}${now.later ? ' later' : ''}` : now.kind;
+  };
+  const ate = (...slots: string[]) =>
+    day(0, { meals: Object.fromEntries(slots.map((slot) => [slot, { eaten: true }])) });
+  it('follows the day', () => {
+    expect([8, 11, 13, 17, 20].map((hour) => at(hour))).toEqual([
+      'breakfast',
+      'workout',
+      'lunch',
+      'snack',
+      'dinner',
+    ]);
+    expect(at(8, [ate('breakfast')])).toBe('workout');
+  });
+  it('looks ahead once the workout is done, and knows when all is done', () => {
+    const today = { ...ate('breakfast'), workout: trained(0).workout };
+    expect(at(9, [today])).toBe('lunch later');
+    expect(at(23, [{ ...today, ...ate('dinner') }])).toBe('done');
+  });
+  it('waits for ftour before training while fasting', () => {
+    const fasting = { ...profile, fasting: true };
+    expect(at(10, [], fasting)).toBe('ftour later');
+    expect(at(20, [ate('ftour')], fasting)).toBe('dinner');
+    expect(at(18, [ate('ftour')], fasting)).toBe('workout');
+    expect(at(3, [], fasting)).toBe('suhoor');
   });
 });
 

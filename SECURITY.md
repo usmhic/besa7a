@@ -6,7 +6,8 @@ Fixes go to the latest version on `main`.
 
 What protects people's data:
 
-- Watches are read on the phone. Only one total per day is sent, and access is read-only.
+- Health apps are read on the phone. Only one total per day is sent, and access is read-only.
 - Session tokens live in the phone's keychain (in a browser: local storage) and are stored hashed on
   the server. Passwords are hashed with scrypt. Sign-in attempts are limited.
+- A key for another app can only add daily numbers. It cannot read anything, and a new one replaces it.
 - Every query names the account it is for. Deleting an account deletes all its rows at once.

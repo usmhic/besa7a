@@ -7,12 +7,13 @@ export interface Pending {
 }
 
 /** Shows a change at once. The server's answer, which may adjust more, replaces it. */
-export function applyPatch(today: Today, { feel, workout, meals }: DayPatch): Today {
+export function applyPatch(today: Today, { feel, workout, meals, sleepMinutes }: DayPatch): Today {
   return {
     ...today,
     feel: feel === undefined ? today.feel : feel,
     workout:
       workout === undefined ? today.workout : { ...today.workout, done: workout?.effort ?? null },
+    signals: { ...today.signals, sleepMinutes: sleepMinutes ?? today.signals.sleepMinutes },
     food: {
       ...today.food,
       meals: today.food.meals.map((meal) => ({ ...meal, ...meals?.[meal.slot] })),

@@ -2,15 +2,17 @@
 
 For AI coding agents, and people who want the short version.
 
-Besa7a tells people what to train and eat today, adjusted by their watch. **Simple is the feature.**
+Besa7a gets people in shape by telling them what to train and eat right now. Gym first, sports for fun;
+health data is an optional extra, and everything must work without it. **Simple is the feature.**
 Before adding a screen, a setting or a dependency, look for the version without it.
 
 ## Map
 
-- `packages/core`: all decisions (`readiness.ts`, `workout.ts`, `food.ts`, `partner.ts`), validation
+- `packages/core`: all decisions (`readiness.ts`, `workout.ts`, `food.ts`, `partner.ts`, `now.ts`,
+  `shape.ts`), validation
   (`types.ts`) and every text (`messages/`). Pure functions: no clock, no network, no storage.
 - `apps/api`: `app.ts` has the routes, `store.ts` every query, `migrations/` the schema.
-- `apps/mobile`: `app/` has the screens, `src/health/` reads the watch (one file per platform),
+- `apps/mobile`: `app/` has the screens, `src/health/` reads health apps (one file per platform),
   `src/store.tsx` holds the state and the offline queue.
 
 ## Commands

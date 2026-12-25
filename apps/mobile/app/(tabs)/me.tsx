@@ -8,7 +8,7 @@ import { shareData } from '../../src/share-data';
 import { useStore } from '../../src/store';
 import { useColors } from '../../src/theme';
 import { Button, Card, Row, Screen, Text } from '../../src/ui';
-import { WatchCard } from '../../src/watch-card';
+import { HealthCard } from '../../src/health-card';
 
 export default function MeScreen() {
   const { t, me, token, keep, signOut, deleteAccount } = useStore();
@@ -30,7 +30,7 @@ export default function MeScreen() {
         <Text color={colors.muted}>{summary.join(' · ')}</Text>
         <Button label={t.me.edit} onPress={() => router.push('/plan')} />
       </Card>
-      <WatchCard />
+      <HealthCard />
       <Card>
         <LanguageChoice label={t.me.language} />
       </Card>
@@ -76,6 +76,9 @@ export default function MeScreen() {
       </Card>
       <Text size="small" color={colors.muted}>
         {t.welcome.medical}
+      </Text>
+      <Text size="small" color={colors.muted}>
+        {t.me.licence}
       </Text>
       <Button
         kind="plain"

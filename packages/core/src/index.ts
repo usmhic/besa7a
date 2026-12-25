@@ -6,4 +6,6 @@ export * from './workout';
 export * from './dishes';
 export * from './food';
 export * from './partner';
+export * from './shape';
+export * from './now';
 export * from './messages';

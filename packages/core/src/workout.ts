@@ -1,6 +1,6 @@
 import { dayNumber } from './dates';
 import type { Readiness } from './readiness';
-import type { Day, Effort, Profile, WorkoutKind } from './types';
+import type { Day, Effort, Profile, Sport, WorkoutKind } from './types';
 
 export type ExerciseId =
   | 'chairSquat'
@@ -42,7 +42,7 @@ export interface ExerciseItem {
   loaded: boolean;
 }
 
-export type WorkoutNote = 'lighter' | 'welcomeBack' | 'restDay' | 'afterFtour';
+export type WorkoutNote = 'lighter' | 'welcomeBack' | 'restDay' | 'sportDay' | 'afterFtour';
 
 export interface Workout {
   kind: WorkoutKind;
@@ -51,8 +51,12 @@ export interface Workout {
   items: ExerciseItem[];
   /** Done once, after the rounds. */
   finisher: ExerciseItem | null;
+  /** On a sport day: your sports, today's suggestion first. */
+  sports: Sport[];
   notes: WorkoutNote[];
   done: Effort | null;
+  /** A health app recorded it, so nobody had to tick anything. */
+  recorded: boolean;
 }
 
 type Ladder = ExerciseId[];
@@ -112,6 +116,18 @@ const NO_LOAD = new Set<ExerciseId>(['plank', 'deadBug', 'pushup']);
 const MAX_STEP = 14;
 const isStrength = (day: Day) => day.workout?.kind === 'strength';
 
+const SPORT_MINUTES = 20;
+/** Ticked here, or recorded by a health app on a day without gym. */
+export const hasSport = (day: Day): boolean =>
+  day.workout?.kind === 'sport' || (!isStrength(day) && (day.sportMinutes ?? 0) >= SPORT_MINUTES);
+
+/** Sport on up to two days a week, never two days in a row. The other days are for an easy walk. */
+function isSportDay(date: string, history: Day[]): boolean {
+  const today = dayNumber(date);
+  const ages = history.filter(hasSport).map((day) => today - dayNumber(day.date));
+  return !ages.includes(1) && ages.filter((age) => age <= 6).length < 2;
+}
+
 /** How far you have come, from how every past session felt. */
 export function trainingStep(level: Profile['level'], history: Day[]): number {
   let step = level === 'new' ? 0 : 3;
@@ -165,7 +181,6 @@ export function planWorkout(
   history: Day[],
   ready: Readiness,
 ): Workout {
-  const done = today.workout?.effort ?? null;
   // Once a session is logged the card keeps showing what was done.
   const kind: WorkoutKind =
     today.workout?.kind ??
@@ -173,20 +188,32 @@ export function planWorkout(
       ? 'rest'
       : isTrainingDay(today.date, profile.daysPerWeek, history)
         ? 'strength'
-        : 'walk');
+        : ready.level === 'full' && profile.sports.length > 0 && isSportDay(today.date, history)
+          ? 'sport'
+          : 'walk');
+  const recorded = !today.workout && (kind === 'sport' || kind === 'walk') && hasSport(today);
+  const done = today.workout?.effort ?? (recorded ? 'right' : null);
+  const common = { kind, finisher: null, sports: [], done, recorded };
   const notes: WorkoutNote[] = [];
   if (profile.fasting && kind !== 'rest') notes.push('afterFtour');
 
   if (kind === 'rest') {
     const items = [minutesItem('calmBreathing', 3), minutesItem('catCow', 2)];
     items.push({ ...minutesItem('hipStretch', 1), eachSide: true });
-    return { kind, rounds: 1, minutes: 7, items, finisher: null, notes, done };
+    return { ...common, rounds: 1, minutes: 7, items, notes };
+  }
+  if (kind === 'sport') {
+    const { sports } = profile;
+    const first = dayNumber(today.date) % Math.max(1, sports.length);
+    const rotated = [...sports.slice(first), ...sports.slice(0, first)];
+    notes.unshift('sportDay');
+    return { ...common, rounds: 1, minutes: 45, items: [], sports: rotated, notes };
   }
   if (kind === 'walk') {
     const minutes = ready.level === 'light' ? 20 : 30;
     notes.unshift('restDay');
     const items = [minutesItem('easyWalk', minutes)];
-    return { kind, rounds: 1, minutes, items, finisher: null, notes, done };
+    return { ...common, rounds: 1, minutes, items, notes };
   }
 
   const past = history.filter(isStrength);
@@ -207,5 +234,5 @@ export function planWorkout(
     profile.goal === 'lose' && ready.level === 'full' ? minutesItem('briskWalk', 10) : null;
   // About 1¾ minutes per set with its rest, plus five to warm up.
   const minutes = Math.round((5 + rounds * items.length * 1.75 + (finisher?.amount ?? 0)) / 5) * 5;
-  return { kind, rounds, minutes, items, finisher, notes, done };
+  return { ...common, rounds, minutes, items, finisher, notes };
 }

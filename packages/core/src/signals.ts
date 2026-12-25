@@ -6,12 +6,12 @@ export interface Interval {
 }
 
 /**
- * Minutes asleep per day, counted on the day you wake up.
+ * Minutes per calendar day. An interval belongs to the day it ends on, `shiftHours` later.
  *
- * A watch and a phone often both record the same night, so overlapping intervals are merged first:
- * adding them up would double the sleep.
+ * A watch and a phone often both record the same night or run, so overlapping intervals are merged
+ * first: adding them up would double them.
  */
-export function sleepByDay(intervals: Interval[]): Map<string, number> {
+function minutesByDay(intervals: Interval[], shiftHours: number): Map<string, number> {
   const merged: Interval[] = [];
   for (const { start, end } of [...intervals].sort((a, b) => +a.start - +b.start)) {
     if (end <= start) continue;
@@ -24,13 +24,16 @@ export function sleepByDay(intervals: Interval[]): Map<string, number> {
   }
   const days = new Map<string, number>();
   for (const { start, end } of merged) {
-    // Six hours later, a nap at 14:00 is still today and falling asleep at 23:00 is tomorrow's night.
-    const day = localDate(new Date(+end + 6 * 3_600_000));
+    const day = localDate(new Date(+end + shiftHours * 3_600_000));
     days.set(day, (days.get(day) ?? 0) + (+end - +start) / 60_000);
   }
   for (const [day, minutes] of days) days.set(day, Math.min(1440, Math.round(minutes)));
   return days;
 }
+
+/** A nap at 14:00 is still today; falling asleep at 23:00 already is tomorrow's night. */
+export const sleepByDay = (intervals: Interval[]) => minutesByDay(intervals, 6);
+export const sportByDay = (intervals: Interval[]) => minutesByDay(intervals, 0);
 
 export const mean = (values: number[]): number =>
   values.reduce((sum, value) => sum + value, 0) / values.length;

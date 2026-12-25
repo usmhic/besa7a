@@ -24,8 +24,9 @@ const EMPTY: Draft = {
   heightCm: '',
   weightKg: '',
   daysPerWeek: 3,
-  place: 'home',
+  place: 'gym',
   level: 'new',
+  sports: [],
   avoid: [],
   fasting: false,
 };

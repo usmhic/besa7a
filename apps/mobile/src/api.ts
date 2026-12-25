@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import type { DaySignals } from './health/types';
 
 /** On the web the API serves the app, so an empty address means "the same place". */
-const BASE =
+export const BASE =
   process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'web' ? '' : 'http://localhost:4000');
 
 export class ApiError extends Error {
@@ -61,6 +61,7 @@ export const api = {
   saveProfile: (token: string, profile: Profile) =>
     call<Profile>(token, 'PUT', '/v1/me/profile', profile),
   keep: (token: string, login: Credentials) => call<void>(token, 'PUT', '/v1/me/login', login),
+  createHealthKey: (token: string) => call<{ token: string }>(token, 'POST', '/v1/me/health-key'),
   export: (token: string) => call<object>(token, 'GET', '/v1/me/export'),
   deleteAccount: (token: string) => call<void>(token, 'DELETE', '/v1/me'),
   today: (token: string, date: string) => call<Today>(token, 'GET', `/v1/today?date=${date}`),

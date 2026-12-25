@@ -10,6 +10,7 @@ export type ReadinessReason =
   | 'sleepVeryShort'
   | 'sleepShort'
   | 'sleepGood'
+  | 'bigDay'
   | 'heartHigh'
   | 'hrvLow'
   | 'fasting'
@@ -52,6 +53,9 @@ export function readiness(today: Day, history: Day[], fasting = false): Readines
     if (sleep < 5 * 60) add(2, 'sleepVeryShort');
     else if (sleep < 6 * 60) add(1, 'sleepShort');
   }
+
+  const yesterday = recent.find((day) => now - dayNumber(day.date) === 1);
+  if ((yesterday?.sportMinutes ?? 0) >= 90) add(1, 'bigDay');
 
   const usualHr = baseline(recent.map((day) => day.restingHr));
   if (usualHr != null && today.restingHr != null) {

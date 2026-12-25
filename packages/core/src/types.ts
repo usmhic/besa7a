@@ -1,16 +1,30 @@
 import { z } from 'zod';
+import type { Shape } from './shape';
 
 export const GOALS = ['lose', 'fit', 'muscle'] as const;
-export const PLACES = ['home', 'gym'] as const;
+export const PLACES = ['gym', 'home'] as const;
+export const SPORTS = [
+  'football',
+  'running',
+  'swimming',
+  'cycling',
+  'boxing',
+  'padel',
+  'basketball',
+  'hiking',
+  'dance',
+  'yoga',
+] as const;
 export const LEVELS = ['new', 'regular'] as const;
 export const SEXES = ['female', 'male', 'other'] as const;
 export const AVOIDS = ['meat', 'fish', 'dairy', 'egg', 'gluten', 'nuts'] as const;
 export const FEELS = ['great', 'ok', 'tired', 'unwell'] as const;
 export const EFFORTS = ['easy', 'right', 'hard'] as const;
 export const SLOTS = ['breakfast', 'lunch', 'snack', 'dinner', 'ftour', 'suhoor', 'extra'] as const;
-export const WORKOUT_KINDS = ['strength', 'walk', 'rest'] as const;
+export const WORKOUT_KINDS = ['strength', 'sport', 'walk', 'rest'] as const;
 
 export type Goal = (typeof GOALS)[number];
+export type Sport = (typeof SPORTS)[number];
 export type Avoid = (typeof AVOIDS)[number];
 export type Feel = (typeof FEELS)[number];
 export type Effort = (typeof EFFORTS)[number];
@@ -36,6 +50,8 @@ export const profileSchema = z.object({
   daysPerWeek: z.number().int().min(2).max(5),
   place: z.enum(PLACES),
   level: z.enum(LEVELS),
+  /** Sports to enjoy on days without gym. */
+  sports: z.array(z.enum(SPORTS)).max(SPORTS.length).default([]),
   avoid: z.array(z.enum(AVOIDS)).max(AVOIDS.length).default([]),
   /** Meals become ftour, dinner and suhoor, and training stays light. */
   fasting: z.boolean().default(false),
@@ -49,6 +65,8 @@ export const signalsSchema = z.object({
   hrvMs: z.number().min(1).max(400).nullish(),
   steps: z.number().int().min(0).max(200_000).nullish(),
   activeKcal: z.number().min(0).max(10_000).nullish(),
+  /** Minutes of exercise recorded by any app, whatever the sport. */
+  sportMinutes: z.number().int().min(0).max(1440).nullish(),
   weightKg: z.number().min(35).max(300).nullish(),
 });
 export type Signals = z.infer<typeof signalsSchema>;
@@ -70,6 +88,8 @@ export const dayPatchSchema = z
   .object({
     feel: z.enum(FEELS).nullable(),
     weightKg: z.number().min(35).max(300),
+    /** Told by hand, for those who sleep without a watch. */
+    sleepMinutes: z.number().int().min(0).max(1440),
     workout: z.object({ kind: z.enum(WORKOUT_KINDS), effort: z.enum(EFFORTS) }).nullable(),
     meals: z.partialRecord(z.enum(SLOTS), mealLogSchema),
   })
@@ -103,6 +123,7 @@ export interface WeekDay {
 }
 
 export interface Week {
+  shape: Shape;
   days: WeekDay[];
   workoutsGoal: number;
   weights: { date: string; weightKg: number }[];

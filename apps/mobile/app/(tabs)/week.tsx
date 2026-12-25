@@ -3,10 +3,10 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { api } from '../../src/api';
-import { dayName, number, sleep } from '../../src/format';
+import { dayName, fill, number, sleep } from '../../src/format';
 import { Icon } from '../../src/icons';
 import { useStore } from '../../src/store';
-import { brand, space, useColors } from '../../src/theme';
+import { brand, radius, space, useColors } from '../../src/theme';
 import { Button, Card, Field, Row, Screen, Text, toNumber } from '../../src/ui';
 import { WeightLine } from '../../src/weight-line';
 
@@ -56,11 +56,22 @@ export default function WeekScreen() {
 
   return (
     <Screen>
-      <Text size="title">{t.week.title}</Text>
+      <View style={styles.hero}>
+        <Text size="title" color={brand.lime}>
+          {fill(t.week.level, { n: week.shape.level })}
+        </Text>
+        <View style={styles.track}>
+          <View style={[styles.bar, { width: `${Math.max(4, week.shape.progress * 100)}%` }]} />
+        </View>
+        <Text color="#ffffff">
+          {fill(t.week.left, { n: week.shape.left, next: week.shape.level + 1 })}
+        </Text>
+      </View>
       <Card>
+        <Text size="heading">{t.week.title}</Text>
         <Row style={styles.days}>
           {week.days.map((day) => {
-            const trained = day.workout === 'strength';
+            const trained = day.workout === 'strength' || day.workout === 'sport';
             const moved = day.workout != null;
             return (
               <View key={day.date} style={styles.day}>
@@ -124,6 +135,9 @@ export default function WeekScreen() {
 }
 
 const styles = StyleSheet.create({
+  hero: { backgroundColor: brand.aubergine, borderRadius: radius, padding: space.l, gap: space.m },
+  track: { height: 12, borderRadius: 6, backgroundColor: '#5a2b70', overflow: 'hidden' },
+  bar: { height: 12, borderRadius: 6, backgroundColor: brand.lime },
   days: { justifyContent: 'space-between', gap: 4 },
   day: { alignItems: 'center', gap: 4 },
   dot: {

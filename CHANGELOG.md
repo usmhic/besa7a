@@ -2,5 +2,6 @@
 
 ## Unreleased
 
-- First version: today's workout and meals, adjusted by Apple Health or Health Connect; week and weight;
+- First version: what to do now, workouts and meals; favourite sports; levels, week and weight;
+  Apple Health, Health Connect and a key for any other app;
   fasting mode; offline ticks; English, French, Spanish and Arabic; iPhone, Android and web.

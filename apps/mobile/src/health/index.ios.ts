@@ -1,10 +1,12 @@
-import { localDate, sleepByDay, type Signals } from '@besa7a/core';
+import { localDate, sleepByDay, sportByDay, type Signals } from '@besa7a/core';
 import {
   CategoryValueSleepAnalysis,
   isHealthDataAvailableAsync,
   queryCategorySamples,
   queryStatisticsCollectionForQuantity,
+  queryWorkoutSamples,
   requestAuthorization,
+  WorkoutTypeIdentifier,
   type QuantityTypeIdentifier,
 } from '@kingstinct/react-native-healthkit';
 import { Collector, startOf } from './collect';
@@ -60,7 +62,10 @@ export const health: HealthSource = {
   available: () => isHealthDataAvailableAsync(),
 
   // Apple never says whether reading was refused; an empty result is all we can see.
-  connect: () => requestAuthorization({ toRead: [...METRICS.map((metric) => metric.type), SLEEP] }),
+  connect: () =>
+    requestAuthorization({
+      toRead: [...METRICS.map((metric) => metric.type), SLEEP, WorkoutTypeIdentifier],
+    }),
 
   async read(days) {
     const startDate = startOf(days);
@@ -91,6 +96,15 @@ export const health: HealthSource = {
       .filter((sample) => ASLEEP.includes(sample.value))
       .map((sample) => ({ start: new Date(sample.startDate), end: new Date(sample.endDate) }));
     for (const [date, minutes] of sleepByDay(asleep)) found.add(date, 'sleepMinutes', minutes);
+    const workouts = await queryWorkoutSamples({
+      filter: { date: { startDate, endDate } },
+      limit: 0,
+    });
+    const sport = workouts.map(({ startDate: start, endDate: end }) => ({
+      start: new Date(start),
+      end: new Date(end),
+    }));
+    for (const [date, minutes] of sportByDay(sport)) found.add(date, 'sportMinutes', minutes);
     return found.result();
   },
 };

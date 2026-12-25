@@ -1,4 +1,4 @@
-import { localDate, sleepByDay, type Interval } from '@besa7a/core';
+import { localDate, sleepByDay, sportByDay, type Interval } from '@besa7a/core';
 import {
   aggregateGroupByPeriod,
   getGrantedPermissions,
@@ -20,6 +20,7 @@ const TYPES = [
   'RestingHeartRate',
   'HeartRateVariabilityRmssd',
   'SleepSession',
+  'ExerciseSession',
   'Weight',
 ] as const;
 
@@ -101,6 +102,14 @@ export const health: HealthSource = {
         }));
       });
       for (const [date, minutes] of sleepByDay(asleep)) found.add(date, 'sleepMinutes', minutes);
+    }
+    if (granted.has('ExerciseSession')) {
+      const { records } = await readRecords('ExerciseSession', { timeRangeFilter });
+      const sport = records.map(({ startTime, endTime }) => ({
+        start: new Date(startTime),
+        end: new Date(endTime),
+      }));
+      for (const [date, minutes] of sportByDay(sport)) found.add(date, 'sportMinutes', minutes);
     }
     return found.result();
   },

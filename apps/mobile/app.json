@@ -28,6 +28,7 @@
         "android.permission.health.READ_RESTING_HEART_RATE",
         "android.permission.health.READ_HEART_RATE_VARIABILITY",
         "android.permission.health.READ_SLEEP",
+        "android.permission.health.READ_EXERCISE",
         "android.permission.health.READ_WEIGHT"
       ]
     },
@@ -54,7 +55,7 @@
         "@kingstinct/react-native-healthkit",
         {
           "background": false,
-          "NSHealthShareUsageDescription": "Besa7a reads your sleep, resting pulse, heart rate variability, steps, active energy and weight to adjust today's workout and meals.",
+          "NSHealthShareUsageDescription": "Besa7a reads your sleep, resting pulse, heart rate variability, steps, active energy, workouts and weight to adjust today's workout and meals.",
           "NSHealthUpdateUsageDescription": false
         }
       ]

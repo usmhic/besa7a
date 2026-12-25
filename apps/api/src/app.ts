@@ -123,6 +123,8 @@ export async function buildApp(
       request.token = request.headers.authorization?.replace(/^Bearer /, '') ?? '';
       request.account = request.token ? await store.accountByToken(request.token) : null;
       if (!request.account) throw new ApiError(401, 'signed_out');
+      const addsHealth = request.method === 'PUT' && request.routeOptions.url === '/v1/health';
+      if (request.account.scope === 'health' && !addsHealth) throw new ApiError(403, 'health_only');
     });
 
     signedIn.delete('/v1/sessions/current', async (request, reply) => {
@@ -149,6 +151,12 @@ export async function buildApp(
         throw new ApiError(409, 'email_taken');
       }
       return reply.code(204).send();
+    });
+
+    /** For any other app or automation: a key that can add daily numbers and nothing else. */
+    signedIn.post('/v1/me/health-key', slow, async (request, reply) => {
+      reply.code(201);
+      return { token: await store.createHealthKey(request.account!.id) };
     });
 
     signedIn.get('/v1/me/export', async (request) => {

@@ -1,4 +1,4 @@
-import { AVOIDS, GOALS, LEVELS, PLACES, SEXES, type Avoid, type Profile } from '@besa7a/core';
+import { AVOIDS, GOALS, LEVELS, PLACES, SEXES, SPORTS, type Profile } from '@besa7a/core';
 import { StyleSheet, Switch, View } from 'react-native';
 import { useStore } from './store';
 import { space, useColors } from './theme';
@@ -30,6 +30,9 @@ interface Props {
 
 const options = <T extends string>(values: readonly T[], labels: Record<T, string>) =>
   values.map((value) => ({ value, label: labels[value] }));
+
+const toggled = <T,>(list: readonly T[], item: T): T[] =>
+  list.includes(item) ? list.filter((other) => other !== item) : [...list, item];
 
 export function GoalFields({ draft, change, label }: Props & { label?: string }) {
   const { t } = useStore();
@@ -109,6 +112,13 @@ export function TrainFields({ draft, change }: Props) {
         selected={[draft.daysPerWeek]}
         onPress={(daysPerWeek) => change({ daysPerWeek })}
       />
+      <Choices
+        multiple
+        label={t.fields.sports}
+        options={options(SPORTS, t.sports)}
+        selected={draft.sports}
+        onPress={(sport) => change({ sports: toggled(draft.sports, sport) })}
+      />
     </>
   );
 }
@@ -116,12 +126,6 @@ export function TrainFields({ draft, change }: Props) {
 export function FoodFields({ draft, change, label }: Props & { label?: string }) {
   const { t } = useStore();
   const colors = useColors();
-  const toggle = (item: Avoid) =>
-    change({
-      avoid: draft.avoid.includes(item)
-        ? draft.avoid.filter((other) => other !== item)
-        : [...draft.avoid, item],
-    });
   return (
     <>
       <Choices
@@ -129,7 +133,7 @@ export function FoodFields({ draft, change, label }: Props & { label?: string })
         label={label}
         options={options(AVOIDS, t.avoids)}
         selected={draft.avoid}
-        onPress={toggle}
+        onPress={(item) => change({ avoid: toggled(draft.avoid, item) })}
       />
       <Card>
         <Row>

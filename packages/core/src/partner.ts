@@ -1,8 +1,9 @@
 import { addDays } from './dates';
 import { planFood, type Food } from './food';
 import { readiness, type Readiness } from './readiness';
+import { shapeOf } from './shape';
 import type { Day, Profile, Week } from './types';
-import { planWorkout, type Workout } from './workout';
+import { hasSport, planWorkout, type Workout } from './workout';
 
 export interface Today {
   date: string;
@@ -52,12 +53,13 @@ export function planToday(profile: Profile, date: string, days: Day[]): Today {
 export function planWeek(profile: Profile, date: string, days: Day[]): Week {
   const byDate = new Map(days.map((day) => [day.date, day]));
   return {
+    shape: shapeOf(days),
     workoutsGoal: profile.daysPerWeek,
     days: [6, 5, 4, 3, 2, 1, 0].map((ago) => {
       const day = byDate.get(addDays(date, -ago)) ?? emptyDay(addDays(date, -ago));
       return {
         date: day.date,
-        workout: day.workout?.kind ?? null,
+        workout: day.workout?.kind ?? (hasSport(day) ? 'sport' : null),
         mealsEaten: Object.values(day.meals).filter((meal) => meal.eaten).length,
         sleepMinutes: day.sleepMinutes ?? null,
         steps: day.steps ?? null,

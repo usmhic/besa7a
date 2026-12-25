@@ -25,11 +25,29 @@ pnpm ios --device        # needs an Apple developer account for the HealthKit pe
 pnpm android --device
 ```
 
-Then open **Me → Watch**. The app asks for read access and syncs each time you open it. Simulators
-have no watch: add values by hand in the Health or Health Connect app.
+Then open **Me → Health apps**. Simulators have no data: add some by hand in the Health or Health Connect app.
 
 Two store rules to plan for: Google Play asks for a declaration for each Health Connect permission, and
 both stores want a public privacy policy.
+
+## Health apps
+
+Besa7a reads daily totals from the phone's shared health store, whatever app or watch wrote them:
+
+- **iPhone:** Apple Health.
+- **Android:** Health Connect. Switch sharing on inside the other app first, such as Garmin Connect, Fitbit
+  or Samsung Health. What each app shares is up to that app.
+
+**Anything else** that can send a web request works too, such as an iPhone Shortcut, Tasker or a script. Make a
+key in **Me → Health apps → Another app**, then send any of these numbers, once a day or as often as you like:
+
+```bash
+curl -X PUT https://your-server/v1/health \
+  -H "Authorization: Bearer $BESA7A_KEY" -H "Content-Type: application/json" \
+  -d '{"days":[{"date":"2026-01-31","sleepMinutes":430,"restingHr":58,"hrvMs":52,"steps":8200,"activeKcal":420,"sportMinutes":45,"weightKg":71.5}]}'
+```
+
+The key can only add numbers. Making a new one ends the old one.
 
 ## Settings
 
@@ -43,6 +61,11 @@ both stores want a public privacy policy.
 | `TRUST_PROXY`         | false   | `true` behind a reverse proxy, so limits see the real address         |
 | `EXPO_PUBLIC_API_URL` | none    | Built into the app: where the API is. Empty for the web app in Docker |
 
+## Website
+
+`pnpm site` builds the project page from `docs/site` into `docs/site/dist`. A push to `main` publishes it on
+GitHub Pages; in the repository settings, **Pages → Source** must be **GitHub Actions**.
+
 ## Put it on a server
 
 Build the `Dockerfile`, give it `DATABASE_URL` with a password and `TRUST_PROXY=true`, put HTTPS in front,
@@ -52,16 +75,17 @@ and back up the database. One container is enough. With several, sign-in limits 
 
 Send `Authorization: Bearer <token>`. Errors are `{ "error": "code" }`.
 
-| Call                                    | What it does                                                    |
-| --------------------------------------- | --------------------------------------------------------------- |
-| `POST /v1/accounts`                     | A new, nameless account: `{ token }`                            |
-| `POST /v1/sessions`                     | Sign in with `{ email, password }`: `{ token }`                 |
-| `DELETE /v1/sessions/current`           | Sign out                                                        |
-| `GET /v1/me`                            | Profile, email, date of the latest watch data                   |
-| `PUT /v1/me/profile`                    | Save the answers behind the plan                                |
-| `PUT /v1/me/login`                      | Add an email and password                                       |
-| `GET /v1/me/export`, `DELETE /v1/me`    | Everything stored; delete everything                            |
-| `GET /v1/today?date=`, `/v1/week?date=` | The plan for a day; the seven days up to it                     |
-| `PATCH /v1/days/:date`                  | Tick or change `feel`, `workout`, `meals`, `weightKg`; new plan |
-| `PUT /v1/health`                        | Daily totals from a watch, up to 31 days                        |
-| `GET /healthz`                          | Is it up?                                                       |
+| Call                                    | What it does                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------------- |
+| `POST /v1/accounts`                     | A new, nameless account: `{ token }`                                            |
+| `POST /v1/sessions`                     | Sign in with `{ email, password }`: `{ token }`                                 |
+| `DELETE /v1/sessions/current`           | Sign out                                                                        |
+| `GET /v1/me`                            | Profile, email, date of the latest watch data                                   |
+| `PUT /v1/me/profile`                    | Save the answers behind the plan                                                |
+| `PUT /v1/me/login`                      | Add an email and password                                                       |
+| `POST /v1/me/health-key`                | A key that can only call `PUT /v1/health`: `{ token }`                          |
+| `GET /v1/me/export`, `DELETE /v1/me`    | Everything stored; delete everything                                            |
+| `GET /v1/today?date=`, `/v1/week?date=` | The plan for a day; the seven days up to it                                     |
+| `PATCH /v1/days/:date`                  | Tick or change `feel`, `workout`, `meals`, `sleepMinutes`, `weightKg`; new plan |
+| `PUT /v1/health`                        | Daily totals from any app, up to 31 days                                        |
+| `GET /healthz`                          | Is it up?                                                                       |

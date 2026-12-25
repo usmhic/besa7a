@@ -1,7 +1,7 @@
 import type { DISHES } from '../dishes';
 import type { FoodNote, Portion } from '../food';
 import type { ReadinessLevel, ReadinessReason } from '../readiness';
-import type { Avoid, Effort, Feel, Goal, Slot, WorkoutKind } from '../types';
+import type { Avoid, Effort, Feel, Goal, Slot, Sport, WorkoutKind } from '../types';
 import type { ExerciseId, WorkoutNote } from '../workout';
 
 export interface Messages {
@@ -54,6 +54,7 @@ export interface Messages {
     | 'days'
     | 'place'
     | 'level'
+    | 'sports'
     | 'avoid'
     | 'fasting'
     | 'fastingHint'
@@ -85,18 +86,27 @@ export interface Messages {
     | 'restHint'
     | 'howWasIt'
     | 'wellDone'
-    | 'stopIfPain',
+    | 'stopIfPain'
+    | 'recorded'
+    | 'or',
     string
   >;
   kinds: Record<WorkoutKind, string>;
   efforts: Record<Effort, string>;
   workoutNotes: Record<WorkoutNote, string>;
+  /** The one next thing, on top of the Today screen. */
+  now: Record<'title' | 'later' | 'allDone' | 'allDoneBody', string>;
+  sports: Record<Sport, string>;
+  sleepTitle: string;
+  sleeps: Record<'bad' | 'short' | 'good', string>;
   eat: Record<'title' | 'swap' | 'eaten' | 'about' | 'estimates', string>;
   slots: Record<Slot, string>;
   portions: Record<Portion, string>;
   foodNotes: Record<FoodNote, string>;
   week: Record<
     | 'title'
+    | 'level'
+    | 'left'
     | 'workouts'
     | 'sleep'
     | 'steps'
@@ -116,6 +126,11 @@ export interface Messages {
     | 'lastSync'
     | 'nothing'
     | 'phoneOnly'
+    | 'other'
+    | 'otherBody'
+    | 'otherMake'
+    | 'otherAddress'
+    | 'otherKey'
     | 'unavailable'
     | 'privacy',
     string
@@ -138,7 +153,8 @@ export interface Messages {
     | 'delete'
     | 'deleteWarning'
     | 'deleteConfirm'
-    | 'source',
+    | 'source'
+    | 'licence',
     string
   >;
   errors: Record<
@@ -173,10 +189,10 @@ export const en: Messages = {
     hourShort: 'h',
     minuteShort: 'min',
   },
-  tabs: { today: 'Today', week: 'Week', me: 'Me' },
+  tabs: { today: 'Today', week: 'Shape', me: 'Me' },
   welcome: {
-    title: 'What to do today. What to eat today.',
-    body: 'Besa7a reads your watch, adjusts both, and stays out of your way.',
+    title: 'Get in shape without thinking about it.',
+    body: 'Besa7a tells you what to train and what to eat, right now. Gym first, your sports in between.',
     start: 'Start',
     haveAccount: 'I already have an account',
     goalTitle: 'What do you want?',
@@ -200,11 +216,12 @@ export const en: Messages = {
     days: 'Days a week',
     place: 'Where',
     level: 'Experience',
+    sports: 'Sports you like',
     avoid: 'I don’t eat',
     fasting: 'I’m fasting (Ramadan)',
     fastingHint: 'Meals become ftour, dinner and suhoor. Training stays light.',
   },
-  goals: { lose: 'Lose weight', fit: 'Stay fit', muscle: 'Build muscle' },
+  goals: { lose: 'Lose weight', fit: 'Get in shape', muscle: 'Build muscle' },
   sexes: { female: 'Woman', male: 'Man', other: 'Rather not say' },
   places: { home: 'At home', gym: 'At the gym' },
   levels: { new: 'I’m starting', regular: 'I train already' },
@@ -222,6 +239,7 @@ export const en: Messages = {
   reasons: {
     unwell: 'You feel unwell. If it lasts, see a doctor.',
     tired: 'You said you’re tired.',
+    bigDay: 'You did a lot of sport yesterday.',
     great: 'You feel great.',
     sleepVeryShort: 'You slept very little.',
     sleepShort: 'You slept a bit short.',
@@ -248,15 +266,38 @@ export const en: Messages = {
     howWasIt: 'How was it?',
     wellDone: 'Besa7a! Well done.',
     stopIfPain: 'Stop if something hurts.',
+    recorded: 'Seen by your health app.',
+    or: 'or',
   },
-  kinds: { strength: 'Full body', walk: 'Easy walk', rest: 'Stretch and breathe' },
+  kinds: { strength: 'Full body', sport: 'Sport', walk: 'Easy walk', rest: 'Stretch and breathe' },
   efforts: { easy: 'Easy', right: 'Just right', hard: 'Too hard' },
   workoutNotes: {
     lighter: 'One round less than usual.',
+    sportDay: 'A day for fun. Any of your sports counts.',
     welcomeBack: 'Welcome back. We start a little lower.',
     restDay: 'Your muscles grow on days like this.',
     afterFtour: 'Best one or two hours after ftour.',
   },
+  now: {
+    title: 'Now',
+    later: 'A bit later',
+    allDone: 'All done for today',
+    allDoneBody: 'Rest well. Tomorrow is already planned.',
+  },
+  sports: {
+    football: 'Football',
+    running: 'Running',
+    swimming: 'Swimming',
+    cycling: 'Cycling',
+    boxing: 'Boxing',
+    padel: 'Padel',
+    basketball: 'Basketball',
+    hiking: 'Hiking',
+    dance: 'Dance',
+    yoga: 'Yoga',
+  },
+  sleepTitle: 'How did you sleep?',
+  sleeps: { bad: 'Badly', short: 'A bit short', good: 'Well' },
   eat: {
     title: 'Eat',
     swap: 'Something else',
@@ -280,8 +321,8 @@ export const en: Messages = {
     double: 'Double plate',
   },
   foodNotes: {
-    fromWatch: 'Based on what your watch says you burn.',
-    estimated: 'Connect a watch for a closer estimate.',
+    fromWatch: 'Based on the energy your health app says you burn.',
+    estimated: 'Connect a health app for a closer estimate.',
     movedALot: 'You moved a lot today: have an extra snack.',
     trendLess: 'A bit less, to match how your weight is moving.',
     trendMore: 'A bit more, to match how your weight is moving.',
@@ -289,6 +330,8 @@ export const en: Messages = {
   },
   week: {
     title: 'Last 7 days',
+    level: 'Level {n}',
+    left: '{n} more sessions to level {next}',
     workouts: 'Workouts',
     sleep: 'Sleep, average',
     steps: 'Steps, average',
@@ -299,15 +342,22 @@ export const en: Messages = {
     none: 'No data',
   },
   watch: {
-    title: 'Watch',
-    body: 'Sleep, pulse, steps and energy adjust your day. Any watch or band works if its app shares with {source}.',
+    title: 'Health apps',
+    body: 'Sleep, pulse, steps, energy and sport adjust your day. Any watch or app works if it shares with {source}, such as Garmin Connect or Fitbit.',
     connect: 'Connect {source}',
     connected: 'Connected to {source}',
     sync: 'Sync now',
     lastSync: 'Latest data: {date}',
     nothing:
-      'No data found yet. Check that your watch’s app shares with {source}, and that Besa7a may read it.',
-    phoneOnly: 'Connect your watch from the Besa7a app on your phone. It then shows here too.',
+      'No data found yet. Check that your health app shares with {source}, and that Besa7a may read it.',
+    phoneOnly:
+      'Connect your health apps from the Besa7a app on your phone. Their data then shows here too.',
+    other: 'Another app',
+    otherBody:
+      'Any app or automation that can send a web request can add your daily numbers. It can only add them, never read your plan.',
+    otherMake: 'Make a key',
+    otherAddress: 'Address',
+    otherKey: 'Key, shown once. A new key replaces it.',
     unavailable: 'Health Connect is missing or needs an update on this phone.',
     privacy: 'Besa7a stores one total per day, never the detail, and never shares it.',
   },
@@ -330,6 +380,8 @@ export const en: Messages = {
     deleteWarning: 'This removes your plan, your history and your account for good.',
     deleteConfirm: 'Yes, delete',
     source: 'Source code',
+    licence:
+      'Besa7a is free software under the AGPL-3.0. You can use it, study it, change it and share it.',
   },
   errors: {
     network: 'Can’t reach Besa7a. Check your connection.',

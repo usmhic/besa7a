@@ -15,7 +15,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { errorKey } from './api';
 import { useStore } from './store';
-import { fonts, radius, space, useColors } from './theme';
+import { brand, fonts, radius, space, useColors } from './theme';
 
 const SIZES = {
   title: { fontSize: 30, lineHeight: 42, fontFamily: fonts.bold },
@@ -95,7 +95,8 @@ export const Row = ({ style, ...props }: ViewProps) => (
 interface ButtonProps {
   label: string;
   onPress: () => unknown;
-  kind?: 'primary' | 'plain' | 'danger';
+  /** The `onDark` ones sit on aubergine, in light and dark mode alike. */
+  kind?: 'primary' | 'plain' | 'danger' | 'onDark' | 'onDarkPlain';
   disabled?: boolean;
 }
 
@@ -116,8 +117,17 @@ export function Button({ label, onPress, kind = 'primary', disabled }: ButtonPro
       setBusy(false);
     }
   };
-  const color =
-    kind === 'primary' ? colors.onPrimary : kind === 'danger' ? colors.danger : colors.ink;
+  const color = {
+    primary: colors.onPrimary,
+    plain: colors.ink,
+    danger: colors.danger,
+    onDark: brand.ink,
+    onDarkPlain: '#ffffff',
+  }[kind];
+  const fills: Partial<Record<typeof kind, string>> = {
+    primary: colors.primary,
+    onDark: brand.lime,
+  };
   return (
     <View style={styles.stretch}>
       {error ? (
@@ -132,7 +142,7 @@ export function Button({ label, onPress, kind = 'primary', disabled }: ButtonPro
         onPress={press}
         style={({ pressed }) => [
           styles.button,
-          kind === 'primary' && { backgroundColor: colors.primary },
+          { backgroundColor: fills[kind] },
           { opacity: disabled ? 0.4 : pressed ? 0.75 : 1 },
         ]}
       >

@@ -1,4 +1,12 @@
-import { FEELS, type Meal } from '@besa7a/core';
+import {
+  FEELS,
+  whatNow,
+  type DayPatch,
+  type Locale,
+  type Meal,
+  type Messages,
+  type Workout,
+} from '@besa7a/core';
 import { router } from 'expo-router';
 import { type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -36,6 +44,7 @@ export default function Today() {
           {t.common.offline}
         </Text>
       ) : null}
+      <NowCard />
       <Ready />
       <Move />
       <Eat />
@@ -43,62 +52,171 @@ export default function Today() {
   );
 }
 
-/** How the body is doing, in one word, and why. */
+/** The one next thing, so nobody has to think. Everything below it is detail. */
+function NowCard() {
+  const { t, today, locale } = useStore();
+  const { workout } = today!;
+  const now = whatNow(today!, new Date().getHours());
+  const later = now.kind === 'meal' && now.later;
+  let title = t.now.allDone;
+  let detail = t.now.allDoneBody;
+  if (now.kind === 'meal') {
+    title = dishName(now.meal, t);
+    detail = mealFacts(now.meal, t, locale);
+  }
+  if (now.kind === 'workout') {
+    title = workoutTitle(workout, t);
+    detail = `${workout.minutes} ${t.common.min}`;
+  }
+  return (
+    <View style={styles.hero}>
+      {now.kind === 'done' ? null : (
+        <Text size="strong" color="#e3d3ea">
+          {[
+            later ? t.now.later : t.now.title,
+            now.kind === 'meal' ? t.slots[now.meal.slot] : t.move.title,
+          ].join(' · ')}
+        </Text>
+      )}
+      <View>
+        <Text size="title" color={brand.lime}>
+          {title}
+        </Text>
+        <Text color="#ffffff">{detail}</Text>
+      </View>
+      {now.kind === 'meal' && !later ? <NowMeal meal={now.meal} /> : null}
+      {now.kind === 'workout' ? <WorkoutButton onDark /> : null}
+    </View>
+  );
+}
+
+function NowMeal({ meal }: { meal: Meal }) {
+  const { t, update } = useStore();
+  return (
+    <Row>
+      <Button
+        kind="onDarkPlain"
+        label={t.eat.swap}
+        onPress={() => update({ meals: { [meal.slot]: { dish: meal.next } } })}
+      />
+      <Button kind="onDark" label={t.eat.eaten} onPress={() => update(ticked(meal, true))} />
+    </Row>
+  );
+}
+
+/** How the body is doing, in a few words, and why. */
 function Ready() {
   const { t, today, locale, update } = useStore();
+  const colors = useColors();
   const { ready, signals, feel } = today!;
   const facts: [IconName, string][] = [];
   if (signals.sleepMinutes) facts.push(['moon', sleep(signals.sleepMinutes, t)]);
   if (signals.restingHr) facts.push(['heart', number(Math.round(signals.restingHr), locale)]);
   if (signals.steps) facts.push(['steps', number(signals.steps, locale)]);
   return (
-    <View style={styles.hero}>
+    <Card>
       <View>
-        <Text size="title" color={brand.lime}>
-          {t.ready[ready.level]}
+        <Text size="heading">{t.ready[ready.level]}</Text>
+        <Text color={colors.muted}>
+          {ready.reasons.map((reason) => t.reasons[reason]).join(' ')}
         </Text>
-        <Text color="#ffffff">{ready.reasons.map((reason) => t.reasons[reason]).join(' ')}</Text>
       </View>
       {facts.length > 0 ? (
         <Row style={styles.facts}>
           {facts.map(([icon, text]) => (
             <Row key={icon} style={styles.fact}>
-              <Icon name={icon} color={brand.lime} size={18} />
-              <Text size="strong" color="#ffffff">
-                {text}
-              </Text>
+              <Icon name={icon} color={colors.muted} size={18} />
+              <Text size="strong">{text}</Text>
             </Row>
           ))}
         </Row>
       ) : null}
-      <View style={styles.feel}>
-        <Text size="small" color="#e3d3ea">
-          {t.feelTitle}
-        </Text>
-        <Row style={styles.feels} accessibilityRole="radiogroup" accessibilityLabel={t.feelTitle}>
-          {FEELS.map((value) => {
-            const on = feel === value;
-            return (
-              <Pressable
-                key={value}
-                accessibilityRole="radio"
-                aria-checked={on}
-                onPress={() => {
-                  tapped();
-                  // A second tap takes it back.
-                  void update({ feel: on ? null : value });
-                }}
-                style={[styles.feelChoice, on && { backgroundColor: brand.lime }]}
-              >
-                <Text size="small" center color={on ? brand.ink : '#ffffff'}>
-                  {t.feels[value]}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </Row>
-      </View>
+      {signals.sleepMinutes ? null : (
+        <Quick
+          label={t.sleepTitle}
+          options={SLEEPS.map(([value]) => ({ value, label: t.sleeps[value] }))}
+          selected={null}
+          onPress={(value) => update({ sleepMinutes: new Map(SLEEPS).get(value) })}
+        />
+      )}
+      <Quick
+        label={t.feelTitle}
+        options={FEELS.map((value) => ({ value, label: t.feels[value] }))}
+        selected={feel ?? null}
+        // A second tap takes it back.
+        onPress={(value) => update({ feel: feel === value ? null : value })}
+      />
+    </Card>
+  );
+}
+
+/** Rough answers are enough: only the difference between short and fine changes the day. */
+const SLEEPS: ['bad' | 'short' | 'good', number][] = [
+  ['bad', 270],
+  ['short', 330],
+  ['good', 450],
+];
+
+/** One question, one tap, all answers in a row. */
+function Quick<T extends string>(props: {
+  label: string;
+  options: { value: T; label: string }[];
+  selected: T | null;
+  onPress: (value: T) => Promise<void>;
+}) {
+  const colors = useColors();
+  return (
+    <View style={styles.quick}>
+      <Text size="small" color={colors.muted}>
+        {props.label}
+      </Text>
+      <Row style={styles.answers} accessibilityRole="radiogroup" accessibilityLabel={props.label}>
+        {props.options.map(({ value, label }) => {
+          const on = props.selected === value;
+          return (
+            <Pressable
+              key={value}
+              accessibilityRole="radio"
+              aria-checked={on}
+              onPress={() => {
+                tapped();
+                void props.onPress(value);
+              }}
+              style={[styles.answer, { backgroundColor: on ? colors.primary : colors.soft }]}
+            >
+              <Text size="small" center color={on ? colors.onPrimary : colors.ink}>
+                {label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </Row>
     </View>
+  );
+}
+
+const dishName = (meal: Meal, t: Messages) => t.dishes[meal.dish as keyof Messages['dishes']] ?? '';
+const mealFacts = (meal: Meal, t: Messages, locale: Locale) =>
+  `${t.portions[meal.portion]} · ${number(meal.kcal, locale)} ${t.common.kcal}`;
+/** The dish goes along, so the history keeps what was really eaten. */
+const ticked = (meal: Meal, eaten: boolean): DayPatch => ({
+  meals: { [meal.slot]: { eaten, dish: meal.dish } },
+});
+const workoutTitle = ({ kind, sports }: Workout, t: Messages) =>
+  kind === 'sport' && sports[0] ? t.sports[sports[0]] : t.kinds[kind];
+
+function WorkoutButton({ onDark }: { onDark?: boolean }) {
+  const { t, today, update } = useStore();
+  const { kind } = today!.workout;
+  const strength = kind === 'strength';
+  return (
+    <Button
+      kind={onDark ? 'onDark' : 'primary'}
+      label={strength ? t.move.start : t.move.done}
+      onPress={() =>
+        strength ? router.push('/workout') : update({ workout: { kind, effort: 'right' } })
+      }
+    />
   );
 }
 
@@ -107,45 +225,46 @@ function Move() {
   const colors = useColors();
   const { workout } = today!;
   const strength = workout.kind === 'strength';
+  // The button is already in the card on top then.
+  const isNext = whatNow(today!, new Date().getHours()).kind === 'workout';
   const facts = [`${workout.minutes} ${t.common.min}`];
-  if (strength && workout.rounds > 1) {
-    facts.push(fill(t.move.rounds, { n: workout.rounds }));
-  }
+  if (strength && workout.rounds > 1) facts.push(fill(t.move.rounds, { n: workout.rounds }));
+  const others = workout.sports.slice(1).map((sport) => t.sports[sport]);
   return (
     <Section title={t.move.title}>
       <Row>
         <View style={styles.fill}>
-          <Text size="strong">{t.kinds[workout.kind]}</Text>
+          <Text size="strong">{workoutTitle(workout, t)}</Text>
           <Text size="small" color={colors.muted}>
             {facts.join(' · ')}
           </Text>
+          {others.length > 0 ? (
+            <Text size="small" color={colors.muted}>
+              {`${t.move.or} ${others.join(' · ')}`}
+            </Text>
+          ) : null}
         </View>
         {workout.done ? <Tick on label={t.move.done} /> : null}
       </Row>
-      <View>
-        {workout.items.map((item) => (
-          <Text key={item.id} size="small" color={colors.muted}>
-            {strength
-              ? t.exercises[item.id][0]
-              : `${t.exercises[item.id][0]}, ${amount(item, t)}. ${t.exercises[item.id][1]}`}
-          </Text>
-        ))}
-      </View>
+      {workout.items.length > 0 ? (
+        <View>
+          {workout.items.map((item) => (
+            <Text key={item.id} size="small" color={colors.muted}>
+              {strength
+                ? t.exercises[item.id][0]
+                : `${t.exercises[item.id][0]}, ${amount(item, t)}. ${t.exercises[item.id][1]}`}
+            </Text>
+          ))}
+        </View>
+      ) : null}
       {workout.notes.length > 0 && !workout.done ? (
         <Text size="small">{workout.notes.map((note) => t.workoutNotes[note]).join(' ')}</Text>
       ) : null}
-      {workout.done ? (
+      {workout.recorded ? <Text size="small">{t.move.recorded}</Text> : null}
+      {workout.done && !workout.recorded ? (
         <Button kind="plain" label={t.move.undo} onPress={() => update({ workout: null })} />
-      ) : (
-        <Button
-          label={strength ? t.move.start : t.move.done}
-          onPress={() =>
-            strength
-              ? router.push('/workout')
-              : update({ workout: { kind: workout.kind, effort: 'right' } })
-          }
-        />
-      )}
+      ) : null}
+      {workout.done || isNext ? null : <WorkoutButton />}
     </Section>
   );
 }
@@ -175,7 +294,7 @@ function Eat() {
 function MealRow({ meal }: { meal: Meal }) {
   const { t, locale, update } = useStore();
   const colors = useColors();
-  const name = t.dishes[meal.dish as keyof typeof t.dishes];
+  const name = dishName(meal, t);
   return (
     <Row>
       <Pressable
@@ -184,8 +303,7 @@ function MealRow({ meal }: { meal: Meal }) {
         accessibilityLabel={`${t.slots[meal.slot]}: ${name}. ${t.eat.eaten}`}
         onPress={() => {
           tapped();
-          // The dish goes along, so the history keeps what was really eaten.
-          void update({ meals: { [meal.slot]: { eaten: !meal.eaten, dish: meal.dish } } });
+          void update(ticked(meal, !meal.eaten));
         }}
         style={[styles.row, styles.fill]}
       >
@@ -196,7 +314,7 @@ function MealRow({ meal }: { meal: Meal }) {
           </Text>
           <Text size="strong">{name}</Text>
           <Text size="small" color={colors.muted}>
-            {`${t.portions[meal.portion]} · ${number(meal.kcal, locale)} ${t.common.kcal}`}
+            {mealFacts(meal, t, locale)}
           </Text>
         </View>
       </Pressable>
@@ -246,15 +364,14 @@ const styles = StyleSheet.create({
   hero: { backgroundColor: brand.aubergine, borderRadius: radius, padding: space.l, gap: space.l },
   facts: { flexWrap: 'wrap', columnGap: space.l, rowGap: space.s },
   fact: { gap: space.s },
-  feel: { gap: space.s },
-  feels: { gap: space.s },
-  feelChoice: {
+  quick: { gap: space.s },
+  answers: { gap: space.s },
+  answer: {
     flex: 1,
     minHeight: 44,
     justifyContent: 'center',
     borderRadius: 14,
     paddingHorizontal: 4,
-    backgroundColor: '#5a2b70',
   },
   tick: {
     width: 30,

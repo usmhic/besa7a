@@ -5,27 +5,31 @@
   </picture>
 </h1>
 
-**The gym partner that keeps it simple: today's workout and today's food, adjusted by your watch.**
+**Get in shape without thinking about it.** Besa7a tells you what to train and what to eat, right now.
+
+[Website](https://usmhic.github.io/besa7a/) · [Guide](docs/guide.md) · [How it decides](docs/how-it-decides.md) · [Licence](#licence)
 
 _Besa7a_ (بصحّة, "with health") is what you say in Morocco to someone who has just eaten, or just
-trained. The app does the same two things: it tells you what to do today and what to eat today. Your
-watch's data changes both, and each change comes with one sentence that says why.
+trained. The app does the same two things.
 
-| Today                                  | Workout                               | Week                              | Arabic                                                       |
-| -------------------------------------- | ------------------------------------- | --------------------------------- | ------------------------------------------------------------ |
-| ![Today's plan](docs/images/today.png) | ![A workout](docs/images/workout.png) | ![The week](docs/images/week.png) | ![Today, in Arabic, right to left](docs/images/today-ar.png) |
+| Now                                                    | Workout                               | Shape                                    | Arabic                                                       |
+| ------------------------------------------------------ | ------------------------------------- | ---------------------------------------- | ------------------------------------------------------------ |
+| ![The next thing to do, on top](docs/images/today.png) | ![A workout](docs/images/workout.png) | ![Level and week](docs/images/shape.png) | ![Today, in Arabic, right to left](docs/images/today-ar.png) |
 
 ## What it does
 
-- **One workout.** Full body, at home or at the gym, two to five days a week. No fixed weekdays: miss
-  a day and you do the next one. Say "easy", "just right" or "too hard" and the next one follows.
-- **A few meals.** Everyday Moroccan food, sized for you. Tap to tick, tap to swap, leave out what you
-  don't eat. Fasting mode turns meals into ftour, dinner and suhoor.
-- **Your watch adjusts both.** Sleep, resting pulse, heart rate variability, steps, energy and weight
-  come from Apple Health or Health Connect, so any watch that shares with them works.
-- **No sign-up.** Four short questions and you have a plan. Add an email later to keep it.
-- **Works in a basement gym.** Without a connection, what you tick is kept and sent later.
-- **English, French, Spanish and Arabic**, light and dark.
+- **It says what now.** Breakfast, workout, lunch: one thing at a time, on top of the screen.
+- **Gym first.** Two to five full-body sessions a week, or at home. No fixed weekdays: miss a day and you
+  do the next one. Say "easy", "just right" or "too hard" and the next one follows.
+- **Your sports in between.** Pick football, padel, swimming and others; they fill free days and count.
+- **Food without counting.** Everyday Moroccan meals, sized for you. Tap to tick, tap to swap, leave out
+  what you don't eat. Fasting mode turns meals into ftour, dinner and suhoor.
+- **You see it grow.** Every session brings the next level closer. A week off takes nothing away.
+- **It adjusts to your day.** After a short night the workout is lighter, and it says why. Tell it with one
+  tap, or let a health app do it.
+- **Any health app, if you want.** Apple Health and Health Connect, with every watch and app that shares with
+  them. Anything else can [send its numbers with a key](docs/guide.md#health-apps).
+- **No sign-up**, works without a connection, in English, French, Spanish and Arabic, light and dark.
 
 Besa7a gives general advice for healthy adults. It is not medical advice. [How it decides](docs/how-it-decides.md)
 lists every rule.
@@ -38,7 +42,7 @@ You need Docker.
 docker compose up --build --wait     # then open http://localhost:4000
 ```
 
-A browser cannot read a watch. For that, run the app on a phone: see the [guide](docs/guide.md#the-phone-app).
+A browser cannot read Apple Health or Health Connect. For that, run the app on a phone: see the [guide](docs/guide.md#the-phone-app).
 
 ## What is inside
 
@@ -66,5 +70,9 @@ docs/           The guide, the rules, the brand, and the project page (docs/site
 
 ## Licence
 
-[AGPL-3.0-or-later](LICENSE), or a [commercial licence](LICENSING.md). Contributions need the short
-[contributor agreement](CLA.md). Please report security problems [privately](SECURITY.md).
+Copyright © 2026 Oussama Hichou and contributors.
+
+Besa7a is free software under the [AGPL-3.0-or-later](LICENSE): use it, change it, host it, and share your
+changes under the same licence. To keep changes private, there is a [commercial licence](LICENSING.md).
+The name and logo are not part of either. See [contributing](CONTRIBUTING.md) to help, and
+[security](SECURITY.md) to report a problem privately.

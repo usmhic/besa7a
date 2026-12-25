@@ -2,10 +2,15 @@ import type { Day, DayPatch, MealLog, Profile, Signals, Slot } from '@besa7a/cor
 import type { Db } from './db';
 import { hashToken, newToken } from './secrets';
 
+/** `health` can add daily numbers and nothing else. */
+export type Scope = 'full' | 'health';
+
 export interface Account {
   id: string;
   email: string | null;
   profile: Profile | null;
+  /** What the token in use may do. */
+  scope: Scope;
 }
 
 interface DayRow {
@@ -15,6 +20,7 @@ interface DayRow {
   hrv_ms: number | null;
   steps: number | null;
   active_kcal: number | null;
+  sport_minutes: number | null;
   weight_kg: number | null;
   feel: Day['feel'];
   workout: Day['workout'];
@@ -28,6 +34,7 @@ const toDay = (row: DayRow): Day => ({
   hrvMs: row.hrv_ms,
   steps: row.steps,
   activeKcal: row.active_kcal,
+  sportMinutes: row.sport_minutes,
   weightKg: row.weight_kg,
   feel: row.feel,
   workout: row.workout,
@@ -49,13 +56,21 @@ export class Store {
     return this.createSession(rows[0]!.id);
   }
 
-  async createSession(accountId: string): Promise<string> {
+  async createSession(accountId: string, scope: Scope = 'full'): Promise<string> {
     const token = newToken();
-    await this.db.query('INSERT INTO sessions (token_hash, account_id) VALUES ($1, $2)', [
-      hashToken(token),
+    await this.db.query(
+      'INSERT INTO sessions (token_hash, account_id, scope) VALUES ($1, $2, $3)',
+      [hashToken(token), accountId, scope],
+    );
+    return token;
+  }
+
+  /** One key per person: a new one ends the old one. */
+  async createHealthKey(accountId: string): Promise<string> {
+    await this.db.query("DELETE FROM sessions WHERE account_id = $1 AND scope = 'health'", [
       accountId,
     ]);
-    return token;
+    return this.createSession(accountId, 'health');
   }
 
   async deleteSession(token: string): Promise<void> {
@@ -66,7 +81,7 @@ export class Store {
   async accountByToken(token: string): Promise<Account | null> {
     const hash = hashToken(token);
     const { rows } = await this.db.query<Account & { stale: boolean }>(
-      `SELECT a.id, a.email, a.profile, s.used_on < current_date AS stale
+      `SELECT a.id, a.email, a.profile, s.scope, s.used_on < current_date AS stale
          FROM sessions s JOIN accounts a ON a.id = s.account_id
         WHERE s.token_hash = $1 AND s.used_on > current_date - 180`,
       [hash],
@@ -78,7 +93,7 @@ export class Store {
         hash,
       ]);
     }
-    return { id: found.id, email: found.email, profile: found.profile };
+    return { id: found.id, email: found.email, profile: found.profile, scope: found.scope };
   }
 
   async loginByEmail(email: string): Promise<{ id: string; password_hash: string } | null> {
@@ -121,12 +136,12 @@ export class Store {
     return rows.map(toDay);
   }
 
-  /** What the plan needs: recent days in full, and older ones only if there was training. */
+  /** What the plan needs: recent days in full, and older ones only if there was training or sport. */
   async daysForPlan(accountId: string, date: string): Promise<Day[]> {
     const { rows } = await this.db.query<DayRow>(
       `SELECT * FROM days
         WHERE account_id = $1 AND date <= $2
-          AND (date > $2::date - 90 OR workout IS NOT NULL)
+          AND (date > $2::date - 90 OR workout IS NOT NULL OR sport_minutes IS NOT NULL)
         ORDER BY date`,
       [accountId, date],
     );
@@ -150,8 +165,10 @@ export class Store {
         'INSERT INTO days (account_id, date) VALUES ($1, $2) ON CONFLICT DO NOTHING',
         [accountId, date],
       );
-      const { rows } = await client.query<Pick<DayRow, 'feel' | 'workout' | 'weight_kg' | 'meals'>>(
-        `SELECT feel, workout, weight_kg, meals FROM days
+      const { rows } = await client.query<
+        Pick<DayRow, 'feel' | 'workout' | 'weight_kg' | 'sleep_minutes' | 'meals'>
+      >(
+        `SELECT feel, workout, weight_kg, sleep_minutes, meals FROM days
           WHERE account_id = $1 AND date = $2 FOR UPDATE`,
         [accountId, date],
       );
@@ -161,7 +178,8 @@ export class Store {
         meals[slot] = { ...meals[slot], ...log };
       }
       await client.query(
-        `UPDATE days SET feel = $3, workout = $4, weight_kg = $5, meals = $6
+        `UPDATE days SET feel = $3, workout = $4, weight_kg = $5, sleep_minutes = $6,
+                meals = $7
           WHERE account_id = $1 AND date = $2`,
         [
           accountId,
@@ -169,6 +187,7 @@ export class Store {
           patch.feel === undefined ? day.feel : patch.feel,
           patch.workout === undefined ? day.workout : patch.workout,
           patch.weightKg ?? day.weight_kg,
+          patch.sleepMinutes ?? day.sleep_minutes,
           meals,
         ],
       );
@@ -185,16 +204,19 @@ export class Store {
   async saveSignals(accountId: string, days: (Signals & { date: string })[]): Promise<void> {
     await this.db.query(
       `INSERT INTO days AS d (account_id, date, sleep_minutes, resting_hr, hrv_ms, steps,
-                              active_kcal, weight_kg, synced_at)
-       SELECT $1, date, "sleepMinutes", "restingHr", "hrvMs", steps, "activeKcal", "weightKg", now()
+                              active_kcal, sport_minutes, weight_kg, synced_at)
+       SELECT $1, date, "sleepMinutes", "restingHr", "hrvMs", steps, "activeKcal",
+              "sportMinutes", "weightKg", now()
          FROM jsonb_to_recordset($2::jsonb) AS x(date date, "sleepMinutes" integer,
-              "restingHr" real, "hrvMs" real, steps integer, "activeKcal" real, "weightKg" real)
+              "restingHr" real, "hrvMs" real, steps integer, "activeKcal" real,
+              "sportMinutes" integer, "weightKg" real)
        ON CONFLICT (account_id, date) DO UPDATE SET
          sleep_minutes = coalesce(excluded.sleep_minutes, d.sleep_minutes),
          resting_hr = coalesce(excluded.resting_hr, d.resting_hr),
          hrv_ms = coalesce(excluded.hrv_ms, d.hrv_ms),
          steps = coalesce(excluded.steps, d.steps),
          active_kcal = coalesce(excluded.active_kcal, d.active_kcal),
+         sport_minutes = coalesce(excluded.sport_minutes, d.sport_minutes),
          weight_kg = coalesce(excluded.weight_kg, d.weight_kg),
          synced_at = now()`,
       [accountId, JSON.stringify(days)],

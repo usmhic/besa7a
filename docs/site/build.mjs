@@ -6,6 +6,7 @@ const root = new URL('../../', import.meta.url);
 const texts = JSON.parse(await readFile(new URL('texts.json', here), 'utf8'));
 const css = await readFile(new URL('style.css', here), 'utf8');
 const font = 'node_modules/@expo-google-fonts/readex-pro/';
+const repo = 'https://github.com/usmhic/besa7a';
 const dist = new URL('dist/', here);
 
 const escape = (text) =>
@@ -49,14 +50,14 @@ function page(locale) {
 <main>
 <section class="hero">
 <div><h1>${t.title}</h1><p>${t.lead}</p>
-<a class="button" href="https://github.com/usmhic/besa7a">${t.code}</a></div>
+<a class="button" href="${repo}">${t.code}</a></div>
 ${shot(ar ? 'today-ar' : 'today', t.todayAlt)}
 </section>
 <section><h2>${t.how}</h2><ol>${[1, 2, 3].map(point).join('')}</ol></section>
 <section class="name"><h2>${t.name}</h2><p>${t.nameText}</p></section>
 <section><h2>${t.promise}</h2><ul>${[4, 5, 6].map(point).join('')}</ul></section>
 </main>
-<footer><p>${t.medical}</p><p>${t.licence}</p></footer>
+<footer><p>${t.medical}</p><p>© 2026 Oussama Hichou. ${t.licence} <a href="${repo}/blob/main/LICENSE">${t.licenceLink}</a> · <a href="${repo}/blob/main/LICENSING.md">${t.commercial}</a></p></footer>
 </body>
 </html>
 `;

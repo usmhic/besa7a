@@ -23,6 +23,7 @@ const profile: Profile = {
   daysPerWeek: 3,
   place: 'gym',
   level: 'new',
+  sports: ['swimming', 'padel'],
   avoid: [],
   fasting: false,
 };
@@ -43,6 +44,7 @@ await store.saveSignals(
     restingHr: 62 + wobble(ago, 2),
     hrvMs: 48 + wobble(ago, 5),
     steps: ago === 0 ? 3120 : 8200 + wobble(ago, 2600),
+    sportMinutes: ago > 0 && ago % 7 === 4 ? 50 : null,
     activeKcal: ago === 0 ? 120 : 380 + wobble(ago, 110),
     weightKg: ago % 3 === 0 ? Math.round((71.2 + ago * 0.045) * 10) / 10 : null,
   })),
