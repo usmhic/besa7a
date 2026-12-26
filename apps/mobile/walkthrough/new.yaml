@@ -40,6 +40,9 @@ name: Someone new
     visible: 'Ready to go'
     timeout: 30000
 - takeScreenshot: 07-today
+- scrollUntilVisible:
+    element: 'Great'
+    direction: DOWN
 - tapOn: 'Great'
 - scrollUntilVisible:
     element: 'Lunch: .*'

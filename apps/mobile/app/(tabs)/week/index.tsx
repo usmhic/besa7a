@@ -64,7 +64,10 @@ export default function WeekScreen() {
           <View style={[styles.bar, { width: `${Math.max(4, week.shape.progress * 100)}%` }]} />
         </View>
         <Text color="#ffffff">
-          {fill(t.week.left, { n: week.shape.left, next: week.shape.level + 1 })}
+          {fill(week.shape.left === 1 ? t.week.lastOne : t.week.left, {
+            n: week.shape.left,
+            next: week.shape.level + 1,
+          })}
         </Text>
       </View>
       <Card>

@@ -266,6 +266,7 @@ export const fr: Messages = {
     title: '7 derniers jours',
     level: 'Niveau {n}',
     left: 'Encore {n} séances avant le niveau {next}',
+    lastOne: 'Encore une séance avant le niveau {next}',
     workouts: 'Séances',
     sleep: 'Sommeil, moyenne',
     steps: 'Pas, moyenne',

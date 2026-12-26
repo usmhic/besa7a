@@ -128,6 +128,7 @@ export interface Messages {
     | 'title'
     | 'level'
     | 'left'
+    | 'lastOne'
     | 'workouts'
     | 'sleep'
     | 'steps'
@@ -445,6 +446,7 @@ export const en: Messages = {
     title: 'Last 7 days',
     level: 'Level {n}',
     left: '{n} more sessions to level {next}',
+    lastOne: 'One more session to level {next}',
     workouts: 'Workouts',
     sleep: 'Sleep, average',
     steps: 'Steps, average',

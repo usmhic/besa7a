@@ -249,6 +249,7 @@ export const ar: Messages = {
     title: 'آخر 7 أيام',
     level: 'المستوى {n}',
     left: 'جلسات متبقية حتى المستوى {next}: {n}',
+    lastOne: 'جلسة واحدة متبقية حتى المستوى {next}',
     workouts: 'التمارين',
     sleep: 'متوسط النوم',
     steps: 'متوسط الخطوات',
