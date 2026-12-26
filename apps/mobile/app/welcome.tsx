@@ -11,6 +11,7 @@ import {
   FoodFields,
   fromDraft,
   GoalFields,
+  HealthFields,
   TrainFields,
   type Draft,
 } from '../src/profile-fields';
@@ -30,12 +31,15 @@ const EMPTY: Draft = {
   level: 'new',
   sports: [],
   avoid: [],
+  conditions: [],
+  sugarMedicine: false,
   fasting: false,
 };
 const STEPS = [
   'goalTitle',
   'bodyTitle',
   'trainTitle',
+  'healthTitle',
   'foodTitle',
 ] as const satisfies readonly (keyof Messages['welcome'])[];
 
@@ -121,6 +125,7 @@ export default function Welcome() {
           ))}
         </Row>
         <Text size="title">{t.welcome[title]}</Text>
+        {title === 'healthTitle' ? <Text color={colors.muted}>{t.welcome.healthHint}</Text> : null}
         {last ? <Text color={colors.muted}>{t.welcome.foodHint}</Text> : null}
       </View>
       {/* A new form for each step starts at its top. */}
@@ -130,13 +135,8 @@ export default function Welcome() {
           <BodyFields draft={draft} change={change} footer={t.welcome.bodyHint} />
         ) : null}
         {step === 2 ? <TrainFields draft={draft} change={change} /> : null}
-        {last ? (
-          <FoodFields
-            draft={draft}
-            change={change}
-            footer={`${t.welcome.medical}\n\n${t.welcome.consent}`}
-          />
-        ) : null}
+        {title === 'healthTitle' ? <HealthFields draft={draft} change={change} /> : null}
+        {last ? <FoodFields draft={draft} change={change} footer={t.welcome.consent} /> : null}
       </Form>
     </Page>
   );

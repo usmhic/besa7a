@@ -37,6 +37,11 @@ of them. Fasting days are never more than light.
 - **Progress.** "Easy" moves you up a step, "just right" half a step, "too hard" one step down. Steps
   go 8, 10, 12 times, then a harder version, then more weight. After two weeks away you start 3 steps lower.
 
+## Health conditions
+
+Type 2 diabetes, high blood pressure, high cholesterol, fatty liver, worn knees and low iron change the meals, the
+training and what is said each day. [All of it, with sources](health.md).
+
 ## Your level
 
 Every gym or sport day counts as one session. Level 2 takes 2 sessions, level 3 takes 3 more, then 4, and so

@@ -12,4 +12,7 @@ for walk in new member; do
   "$RUNNER_TEMP/maestro/bin/maestro" test --env PASSWORD="$SEED_DEMO_PASSWORD" \
     --debug-output "debug-$walk" --flatten-debug-output "../apps/mobile/walkthrough/$walk.yaml" || failed=1
 done
+# A small contact sheet in the log, for those who cannot download the artifact.
+python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" install --quiet pillow
+"$RUNNER_TEMP/py/bin/python" ../scripts/contact-sheet.py . || true
 exit $failed

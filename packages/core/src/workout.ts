@@ -1,3 +1,11 @@
+import {
+  finisherMinutes,
+  gentleSports,
+  hasSoreKnees,
+  liftsLight,
+  needsCardio,
+  WALK_MINUTES,
+} from './care';
 import { dayNumber } from './dates';
 import type { Readiness } from './readiness';
 import type { Day, Effort, Profile, Sport, WorkoutKind } from './types';
@@ -42,7 +50,8 @@ export interface ExerciseItem {
   loaded: boolean;
 }
 
-export type WorkoutNote = 'lighter' | 'welcomeBack' | 'restDay' | 'sportDay' | 'afterFtour';
+export type WorkoutNote =
+  'lighter' | 'welcomeBack' | 'restDay' | 'sportDay' | 'afterFtour' | 'brisk' | 'gentleKnees';
 
 export interface Workout {
   kind: WorkoutKind;
@@ -84,6 +93,12 @@ const LADDERS: Record<Profile['place'], Record<Pattern, Ladder>> = {
   },
 };
 
+/** Strong thighs help sore knees; deep and split ones hurt them. */
+const KNEE_LADDERS: Record<Profile['place'], Partial<Record<Pattern, Ladder>>> = {
+  home: { squat: ['chairSquat'], lunge: ['stepUp'] },
+  gym: { squat: ['legPress'], lunge: ['stepUp'] },
+};
+
 /** Two full-body sessions that alternate. Miss a day and you simply do the next one. */
 const SESSIONS: Pattern[][] = [
   ['squat', 'push', 'pull', 'core'],
@@ -113,6 +128,7 @@ const LOADED = new Set<ExerciseId>([
 /** Getting heavier makes no sense for these: they only get longer. */
 const NO_LOAD = new Set<ExerciseId>(['plank', 'deadBug', 'pushup']);
 
+const LIGHT_EXTRA_REPS = 5;
 const MAX_STEP = 14;
 const isStrength = (day: Day) => day.workout?.kind === 'strength';
 
@@ -181,6 +197,7 @@ export function planWorkout(
   history: Day[],
   ready: Readiness,
 ): Workout {
+  const sports = gentleSports(profile);
   // Once a session is logged the card keeps showing what was done.
   const kind: WorkoutKind =
     today.workout?.kind ??
@@ -188,7 +205,7 @@ export function planWorkout(
       ? 'rest'
       : isTrainingDay(today.date, profile.daysPerWeek, history)
         ? 'strength'
-        : ready.level === 'full' && profile.sports.length > 0 && isSportDay(today.date, history)
+        : ready.level === 'full' && sports.length > 0 && isSportDay(today.date, history)
           ? 'sport'
           : 'walk');
   const recorded = !today.workout && (kind === 'sport' || kind === 'walk') && hasSport(today);
@@ -203,16 +220,16 @@ export function planWorkout(
     return { ...common, rounds: 1, minutes: 7, items, notes };
   }
   if (kind === 'sport') {
-    const { sports } = profile;
     const first = dayNumber(today.date) % Math.max(1, sports.length);
     const rotated = [...sports.slice(first), ...sports.slice(0, first)];
     notes.unshift('sportDay');
     return { ...common, rounds: 1, minutes: 45, items: [], sports: rotated, notes };
   }
   if (kind === 'walk') {
-    const minutes = ready.level === 'light' ? 20 : 30;
-    notes.unshift('restDay');
-    const items = [minutesItem('easyWalk', minutes)];
+    const minutes = ready.level === 'light' ? 20 : WALK_MINUTES;
+    const brisk = ready.level === 'full' && needsCardio(profile);
+    notes.unshift(brisk ? 'brisk' : 'restDay');
+    const items = [minutesItem(brisk ? 'briskWalk' : 'easyWalk', minutes)];
     return { ...common, rounds: 1, minutes, items, notes };
   }
 
@@ -228,10 +245,24 @@ export function planWorkout(
     rounds -= 1;
     notes.unshift('lighter');
   }
-  const ladders = LADDERS[profile.place];
-  const items = SESSIONS[past.length % 2]!.map((pattern) => strengthItem(ladders[pattern], step));
-  const finisher =
-    profile.goal === 'lose' && ready.level === 'full' ? minutesItem('briskWalk', 10) : null;
+  if (hasSoreKnees(profile)) notes.push('gentleKnees');
+  const ladders = {
+    ...LADDERS[profile.place],
+    ...(hasSoreKnees(profile) ? KNEE_LADDERS[profile.place] : {}),
+  };
+  const items = SESSIONS[past.length % 2]!.map((pattern) =>
+    strengthItem(ladders[pattern], step),
+  ).map((item) =>
+    liftsLight(profile) && item.loaded
+      ? { ...item, amount: item.amount + LIGHT_EXTRA_REPS, heavier: false }
+      : item,
+  );
+  const walk = needsCardio(profile)
+    ? finisherMinutes(profile.daysPerWeek)
+    : profile.goal === 'lose'
+      ? 10
+      : 0;
+  const finisher = walk > 0 && ready.level === 'full' ? minutesItem('briskWalk', walk) : null;
   // About 1¾ minutes per set with its rest, plus five to warm up.
   const minutes = Math.round((5 + rounds * items.length * 1.75 + (finisher?.amount ?? 0)) / 5) * 5;
   return { ...common, rounds, minutes, items, finisher, notes };

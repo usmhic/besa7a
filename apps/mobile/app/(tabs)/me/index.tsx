@@ -46,6 +46,9 @@ export default function MeScreen() {
           <Line label={t.fields.goal} value={t.goals[profile.goal]} />
           <Line label={t.fields.place} value={t.places[profile.place]} />
           <Line label={t.fields.days} value={String(profile.daysPerWeek)} />
+          {profile.conditions.length > 0 ? (
+            <Action label={t.care.guide} onPress={() => router.push('/health')} />
+          ) : null}
           <Action label={t.me.edit} onPress={() => router.push('/plan')} />
         </Section>
         <HealthSection run={run} />

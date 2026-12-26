@@ -43,6 +43,7 @@ function Screens() {
         <Stack.Protected guard={hasPlan}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t.tabs.today }} />
           <Stack.Screen name="plan" options={{ title: t.me.plan }} />
+          <Stack.Screen name="health" options={{ title: t.care.title }} />
           <Stack.Screen name="other-app" options={{ title: t.watch.other }} />
           <Stack.Screen name="keep" options={sheet} />
           <Stack.Screen name="meal/[slot]" options={sheet} />

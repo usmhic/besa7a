@@ -27,6 +27,8 @@ const PERSON = {
   level: 'new',
   sports: ['swimming', 'padel'],
   avoid: [],
+  conditions: [],
+  sugarMedicine: false,
 };
 const HISTORY = [2, 5, 7, 9, 12, 14, 16].map((ago) => ({
   date: addDays(DATE, -ago),

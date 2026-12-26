@@ -37,7 +37,8 @@ const SIGNED_OUT = {
 };
 
 /** Renamed when a plan's shape changes, so an updated app never reads an old one. */
-const TODAY = 'today.2';
+const TODAY = 'today.3';
+const ME = 'me.2';
 
 /**
  * Everything the app knows and does, without React or a phone: who is signed in, today's plan, and
@@ -62,7 +63,7 @@ export class Partner {
     this.state = { ...this.state, ...change };
     const { storage } = this.parts;
     if ('today' in change) void storage.write(TODAY, change.today);
-    if ('me' in change) void storage.write('me', change.me);
+    if ('me' in change) void storage.write(ME, change.me);
     this.listeners.forEach((listener) => listener());
   }
 
@@ -71,7 +72,7 @@ export class Partner {
     const { storage, date } = this.parts;
     const [token, me, today, pending, connected] = await Promise.all([
       storage.readToken(),
-      storage.read<Me>('me'),
+      storage.read<Me>(ME),
       storage.read<Today>(TODAY),
       storage.read<Pending[]>('pending'),
       storage.read<boolean>('watch'),

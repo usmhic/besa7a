@@ -25,6 +25,8 @@ const profile: Profile = {
   level: 'new',
   sports: ['swimming', 'padel'],
   avoid: [],
+  conditions: [],
+  sugarMedicine: false,
   fasting: false,
 };
 

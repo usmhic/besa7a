@@ -28,6 +28,8 @@ trained. The app does the same two things.
 - **Your sports in between.** Pick football, padel, swimming and others; they fill free days and count.
 - **Food without counting.** Everyday Moroccan meals, sized for you. Tap a meal to see everything else it could be, leave out
   what you don't eat. Fasting mode turns meals into ftour, dinner and suhoor.
+- **It looks after your health.** Type 2 diabetes, high blood pressure, high cholesterol, fatty liver, worn knees, low
+  iron: meals and training adapt, with [every source written down](docs/health.md).
 - **You see it grow.** Every session brings the next level closer. A week off takes nothing away.
 - **It adjusts to your day.** After a short night the workout is lighter, and it says why. Tell it with one
   tap, or let a health app do it.
@@ -35,7 +37,7 @@ trained. The app does the same two things.
   them. Anything else can [send its numbers with a key](docs/guide.md#health-apps).
 - **No sign-up**, works without a connection, in English, French, Spanish and Arabic, light and dark.
 
-Besa7a gives general advice for healthy adults. It is not medical advice. [How it decides](docs/how-it-decides.md)
+Besa7a gives general advice for adults. It does not replace a doctor or a medicine, and no doctor has reviewed its rules yet. [How it decides](docs/how-it-decides.md)
 lists every rule.
 
 ## Try it
@@ -60,6 +62,7 @@ docs/           The guide, the rules, the brand, and the project page (docs/site
 
 - [Guide](docs/guide.md): develop, run on a phone, settings, API, put it on a server
 - [Architecture](docs/architecture.md): how it is built, and how far it goes
+- [Health conditions](docs/health.md): what changes, and the medical sources
 - [How it decides](docs/how-it-decides.md): every rule, in plain words
 - [Brand](docs/brand.md)
 - [AGENTS.md](AGENTS.md): short version for AI assistants and people in a hurry

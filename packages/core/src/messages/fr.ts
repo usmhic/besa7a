@@ -36,10 +36,13 @@ export const fr: Messages = {
     foodTitle: 'Que ne manges-tu pas ?',
     foodHint: 'Touche ce qu’il faut enlever. Rien, c’est bien aussi.',
     finish: 'Créer mon plan',
+    healthTitle: 'As-tu l’un de ces problèmes ?',
+    healthHint:
+      'Seulement ce qu’un médecin t’a dit. Tes repas et ton entraînement s’adaptent. Rien, c’est bien aussi.',
     medical:
-      'Besa7a donne des conseils généraux pour adultes en bonne santé, pas un avis médical. Parle d’abord à un médecin si tu es enceinte, as un problème de santé, prends un traitement ou as eu un trouble alimentaire.',
+      'Besa7a donne des conseils généraux pour adultes. Il ne remplace ni ton médecin ni tes médicaments. Suis plutôt le plan de ton médecin si tu es enceinte ou si tu as un diabète de type 1, une maladie des reins ou du cœur, une cirrhose ou un trouble alimentaire.',
     consent:
-      'En continuant, tu acceptes que tes réponses soient gardées sur le serveur Besa7a pour créer ton plan. Tu peux tout supprimer à tout moment.',
+      'En continuant, tu acceptes que tes réponses, y compris tes problèmes de santé, soient gardées sur le serveur Besa7a pour créer ton plan. Tu peux tout supprimer à tout moment.',
   },
   fields: {
     goal: 'Objectif',
@@ -51,6 +54,9 @@ export const fr: Messages = {
     place: 'Où',
     level: 'Expérience',
     sports: 'Sports que tu aimes',
+    conditions: 'Ma santé',
+    sugarMedicine: 'Je prends de l’insuline ou des comprimés qui peuvent faire baisser mon sucre',
+    sugarHint: 'Pas sûr ? Laisse activé et demande à ton pharmacien.',
     avoid: 'Je ne mange pas',
     fasting: 'Je jeûne (Ramadan)',
     fastingHint: 'Les repas deviennent ftour, dîner et shour. L’effort reste léger.',
@@ -125,7 +131,7 @@ export const fr: Messages = {
   kinds: {
     strength: 'Corps entier',
     sport: 'Sport',
-    walk: 'Marche tranquille',
+    walk: 'Marche',
     rest: 'S’étirer et respirer',
   },
   efforts: { easy: 'Facile', right: 'Parfait', hard: 'Trop dur' },
@@ -134,6 +140,8 @@ export const fr: Messages = {
     sportDay: 'Un jour pour s’amuser. Tous tes sports comptent.',
     welcomeBack: 'Content de te revoir. On reprend un peu plus bas.',
     restDay: 'Tes muscles se construisent les jours comme celui-ci.',
+    brisk: 'Marche assez vite pour pouvoir parler, mais pas chanter.',
+    gentleKnees: 'Ces exercices ménagent tes genoux.',
     afterFtour: 'Idéalement une à deux heures après le ftour.',
   },
   now: {
@@ -186,7 +194,73 @@ export const fr: Messages = {
     movedALot: 'Tu as beaucoup bougé : prends une collation en plus.',
     trendLess: 'Un peu moins, pour suivre l’évolution de ton poids.',
     trendMore: 'Un peu plus, pour suivre l’évolution de ton poids.',
+    noLossMedicine:
+      'Ce plan ne réduit pas les calories : manger moins avec ton traitement peut faire baisser ton sucre. Prévois la perte de poids avec ton médecin.',
     noLossNeeded: 'Ton poids est déjà léger, donc ce plan le garde stable.',
+  },
+  care: {
+    title: 'Ta santé',
+    guide: 'Mon guide',
+    eat: 'Manger',
+    move: 'Bouger',
+    sleep: 'Dormir',
+    doctor: 'Médecin',
+    sleepText:
+      '7 heures ou plus par nuit. Trop peu de sommeil, nuit après nuit, est lié au diabète et à l’hypertension.',
+    sources: 'D’où ça vient',
+  },
+  careAlerts: {
+    sugarBeforeSport:
+      'Avant de t’entraîner, mesure ton sucre. Sous 0,90 g/L (5 mmol/L), mange d’abord quelque chose de sucré et attends qu’il remonte.',
+    pressureBeforeWeights:
+      'Souffle en soulevant et ne bloque jamais ta respiration. Pas de poids si ta tension dépasse 18/11. Au-dessus de 16/10, demande d’abord à ton médecin.',
+    fastingSugar:
+      'Vois ton médecin avant de jeûner avec un diabète. Romps le jeûne si ton sucre est sous 0,70 ou au-dessus de 3 g/L (3,9 ou 16,6 mmol/L), ou si tu te sens mal. Au ftour, une ou deux dattes suffisent, quelle que soit l’assiette.',
+    fastingMedicine:
+      'Demande à ton médecin ou ton pharmacien quand prendre tes médicaments pendant le jeûne.',
+  },
+  conditions: {
+    diabetes: {
+      name: 'Diabète de type 2',
+      eat: 'De l’eau à la place des boissons sucrées. La moitié de l’assiette en légumes, puis légumes secs, poisson ou poulet, et un peu de pain complet.',
+      move: 'Jamais plus de deux jours sans bouger. Si tu restes longtemps assis, lève-toi et marche un peu toutes les demi-heures.',
+      doctor:
+        'Tremblements, sueurs, vertiges ? Mesure ton sucre. Sous 0,70 g/L (3,9 mmol/L), prends tout de suite quelque chose de sucré.',
+    },
+    pressure: {
+      name: 'Hypertension',
+      eat: 'Moins d’une cuillère à café de sel par jour en tout. Le pain, les olives, le fromage et les conserves comptent aussi.',
+      move: 'Marche d’un bon pas presque tous les jours. À la salle, choisis plus léger et fais plus de répétitions.',
+      doctor:
+        'Continue ton traitement, même quand tu te sens bien. Douleur dans la poitrine ou du mal à respirer ? Appelle les secours tout de suite.',
+    },
+    cholesterol: {
+      name: 'Cholestérol élevé',
+      eat: 'De l’huile d’olive à la place du beurre et du smen. Légumes secs, avoine, fruits et légumes chaque jour.',
+      move: 'Vise 150 minutes de marche rapide ou de sport par semaine. Ton plan est construit autour de ça.',
+      doctor:
+        'Manger mieux et bouger aident ton traitement, sans le remplacer. Ne l’arrête jamais sans demander.',
+    },
+    liver: {
+      name: 'Foie gras',
+      eat: 'Ni boissons sucrées ni alcool. Des légumes, des légumes secs, du poisson et de l’huile d’olive.',
+      move: 'Bouger réduit la graisse du foie, même quand ton poids ne change pas.',
+      doctor:
+        'En cas de surpoids, perdre 5 % de ton poids aide déjà ton foie, et 7 à 10 % encore plus. Vas-y doucement.',
+    },
+    knees: {
+      name: 'Genoux usés (arthrose)',
+      eat: 'En cas de surpoids, chaque kilo perdu aide tes genoux.',
+      move: 'Un peu de douleur au début est normal. Continue régulièrement, et ça va en général mieux.',
+      doctor: 'Vois un médecin si un genou est chaud et gonflé, ou s’aggrave vite.',
+    },
+    iron: {
+      name: 'Manque de fer (anémie)',
+      eat: 'Légumes secs, lentilles, poisson ou viande chaque jour, avec du citron, de la tomate ou une orange. Thé et café entre les repas, pas pendant.',
+      move: 'Fatigue ? Dis-le, et la journée devient plus légère.',
+      doctor:
+        'L’alimentation seule ne soigne pas l’anémie. Un médecin cherche la cause et peut te donner du fer.',
+    },
   },
   week: {
     title: '7 derniers jours',

@@ -1,4 +1,13 @@
-import { AVOIDS, GOALS, LEVELS, PLACES, SEXES, SPORTS, type Profile } from '@besa7a/core';
+import {
+  AVOIDS,
+  CONDITIONS,
+  GOALS,
+  LEVELS,
+  PLACES,
+  SEXES,
+  SPORTS,
+  type Profile,
+} from '@besa7a/core';
 import { NumberField, Pick, Section, Toggle } from './native/form';
 import { useLanguage } from './store';
 import { toNumber } from './ui';
@@ -123,6 +132,39 @@ export function TrainFields({ draft, change }: Props) {
           />
         ))}
       </Section>
+    </>
+  );
+}
+
+export function HealthFields({ draft, change, title }: Props & { title?: string }) {
+  const { t } = useLanguage();
+  return (
+    <>
+      <Section title={title} footer={t.welcome.medical}>
+        {CONDITIONS.map((condition) => (
+          <Toggle
+            key={condition}
+            label={t.conditions[condition].name}
+            on={draft.conditions.includes(condition)}
+            onChange={(on) =>
+              change({
+                conditions: toggled(draft.conditions, condition),
+                // The careful answer until they say otherwise.
+                ...(condition === 'diabetes' ? { sugarMedicine: on } : {}),
+              })
+            }
+          />
+        ))}
+      </Section>
+      {draft.conditions.includes('diabetes') ? (
+        <Section footer={t.fields.sugarHint}>
+          <Toggle
+            label={t.fields.sugarMedicine}
+            on={draft.sugarMedicine}
+            onChange={(sugarMedicine) => change({ sugarMedicine })}
+          />
+        </Section>
+      ) : null}
     </>
   );
 }

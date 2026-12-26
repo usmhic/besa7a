@@ -8,6 +8,7 @@ import {
   FoodFields,
   fromDraft,
   GoalFields,
+  HealthFields,
   toDraft,
   TrainFields,
   type Draft,
@@ -42,6 +43,7 @@ export default function Plan() {
         <PageTitle>{t.me.plan}</PageTitle>
         <GoalFields draft={draft} change={change} title={t.fields.goal} />
         <TrainFields draft={draft} change={change} />
+        <HealthFields draft={draft} change={change} title={t.fields.conditions} />
         <FoodFields draft={draft} change={change} title={t.fields.avoid} />
         <BodyFields draft={draft} change={change} />
       </Form>

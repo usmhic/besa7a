@@ -77,7 +77,7 @@ async function setFasting(page, fasting) {
   if (!reply.ok()) throw new Error(`Could not change the plan: ${reply.status()}`);
 }
 
-// Someone new: no account, four short questions, a plan.
+// Someone new: no account, five short questions, a plan.
 const fresh = await open('en-GB', 8);
 await fresh.getByRole('button', { name: 'Start' }).waitFor();
 await shoot(fresh, 'welcome');
@@ -93,11 +93,22 @@ await fresh.getByRole('button', { name: 'Next' }).click();
 await fresh.getByRole('switch', { name: 'Football' }).click();
 await shoot(fresh, 'training', 1500);
 await fresh.getByRole('button', { name: 'Next' }).click();
+await fresh.getByRole('switch', { name: 'Type 2 diabetes' }).click();
+await fresh.getByRole('switch', { name: 'High blood pressure' }).click();
+await shoot(fresh, 'health', 1100);
+await fresh.getByRole('button', { name: 'Next' }).click();
 await fresh.getByRole('switch', { name: 'Nuts' }).click();
 await shoot(fresh, 'food');
 await fresh.getByRole('button', { name: 'Make my plan' }).click();
 await fresh.getByText('Ready to go').waitFor();
 await fresh.getByText('Now · Breakfast').waitFor();
+await fresh.getByText('Your health').waitFor();
+await fresh.getByText('Before you train, check your sugar.').waitFor();
+await shoot(fresh, 'today-health', 1500);
+await fresh.getByRole('button', { name: 'My guide' }).click();
+await fresh.getByText('7 hours or more a night.').waitFor();
+await shoot(fresh, 'guide', 1500);
+await fresh.getByRole('button', { name: 'Back' }).click();
 await fresh.getByRole('button', { name: 'Eaten' }).click();
 await fresh.getByText('Now · Move').waitFor();
 await fresh.getByRole('button', { name: 'Start' }).click();

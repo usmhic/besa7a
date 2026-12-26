@@ -143,12 +143,14 @@ function Progress(props: { steps: Step[]; index: number; rounds: number; onClose
 }
 
 function ExerciseStep({ item, first }: { item: ExerciseItem; first: boolean }) {
-  const { t } = useStore();
+  const { t, today } = useStore();
   const colors = useColors();
   const calm = useCalm();
   const [playing, setPlaying] = useState(false);
   useEffect(() => setPlaying(!calm), [calm]);
   const stop = useCallback(() => setPlaying(false), []);
+  // What must be known before starting, for someone with a condition.
+  const alerts = today?.care?.alerts ?? [];
   const [name, how] = t.exercises[item.id];
   const seconds = secondsOf(item);
   const hints = [
@@ -180,6 +182,13 @@ function ExerciseStep({ item, first }: { item: ExerciseItem; first: boolean }) {
       </View>
       {seconds ? <Timer seconds={seconds} /> : null}
       <Text>{how}</Text>
+      {first
+        ? alerts.map((alert) => (
+            <Text key={alert} size="strong">
+              {t.careAlerts[alert]}
+            </Text>
+          ))
+        : null}
       <Text size="small" color={colors.muted}>
         {hints.join(' ')}
       </Text>

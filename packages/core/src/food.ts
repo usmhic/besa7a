@@ -1,10 +1,17 @@
+import { takesSugarMedicine } from './care';
 import { dayNumber } from './dates';
 import { dishById, dishesFor } from './dishes';
 import { mean, present } from './signals';
 import { SLOTS, type Day, type Goal, type Profile, type Slot } from './types';
 
 export type FoodNote =
-  'fromWatch' | 'estimated' | 'movedALot' | 'trendLess' | 'trendMore' | 'noLossNeeded';
+  | 'fromWatch'
+  | 'estimated'
+  | 'movedALot'
+  | 'trendLess'
+  | 'trendMore'
+  | 'noLossNeeded'
+  | 'noLossMedicine';
 
 export type Portion = 'small' | 'normal' | 'large' | 'double';
 
@@ -117,9 +124,16 @@ export function planFood(profile: Profile, today: Day, history: Day[]): Food {
       : resting * (1.35 + 0.04 * profile.daysPerWeek);
   notes.push(usualBurn != null ? 'fromWatch' : 'estimated');
 
-  // Below a healthy weight there is nothing to lose, whatever the goal says.
-  const goal: Goal = profile.goal === 'lose' && bmi(profile, weight) < 20 ? 'fit' : profile.goal;
-  if (goal !== profile.goal) notes.push('noLossNeeded');
+  let { goal } = profile;
+  if (goal === 'lose' && bmi(profile, weight) < 20) {
+    // Below a healthy weight there is nothing to lose, whatever the goal says.
+    goal = 'fit';
+    notes.push('noLossNeeded');
+  } else if (goal === 'lose' && takesSugarMedicine(profile)) {
+    // Eating less on the same dose can make blood sugar drop. That is for a doctor to plan.
+    goal = 'fit';
+    notes.push('noLossMedicine');
+  }
 
   let target = spent;
   if (goal === 'lose') target -= Math.min(500, spent * 0.15);
@@ -141,7 +155,7 @@ export function planFood(profile: Profile, today: Day, history: Day[]): Food {
   if (movedALot) shares.push(['extra', EXTRA_SNACK_KCAL] as const);
 
   const meals = shares.map(([slot, kcal]): Meal => {
-    const dishes = dishesFor(slot, profile.avoid);
+    const dishes = dishesFor(slot, profile.avoid, profile.conditions);
     const log = today.meals[slot];
     const chosen = dishById(log?.dish);
     let index = chosen ? dishes.findIndex((dish) => dish.id === chosen.id) : -1;

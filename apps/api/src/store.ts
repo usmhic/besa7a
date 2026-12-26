@@ -1,4 +1,12 @@
-import type { Day, DayPatch, MealLog, Profile, Signals, Slot } from '@besa7a/core';
+import {
+  profileSchema,
+  type Day,
+  type DayPatch,
+  type MealLog,
+  type Profile,
+  type Signals,
+  type Slot,
+} from '@besa7a/core';
 import type { Db } from './db';
 import { hashToken, newToken } from './secrets';
 
@@ -93,7 +101,9 @@ export class Store {
         hash,
       ]);
     }
-    return { id: found.id, email: found.email, profile: found.profile, scope: found.scope };
+    // Questions added after someone answered get their default.
+    const profile = found.profile && profileSchema.parse(found.profile);
+    return { id: found.id, email: found.email, profile, scope: found.scope };
   }
 
   async loginByEmail(email: string): Promise<{ id: string; password_hash: string } | null> {

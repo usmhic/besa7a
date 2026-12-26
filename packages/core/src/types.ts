@@ -18,6 +18,15 @@ export const SPORTS = [
 export const LEVELS = ['new', 'regular'] as const;
 export const SEXES = ['female', 'male', 'other'] as const;
 export const AVOIDS = ['meat', 'fish', 'dairy', 'egg', 'gluten', 'nuts'] as const;
+/** Common conditions that everyday food, movement and sleep are known to help. See docs/health.md. */
+export const CONDITIONS = [
+  'diabetes',
+  'pressure',
+  'cholesterol',
+  'liver',
+  'knees',
+  'iron',
+] as const;
 export const FEELS = ['great', 'ok', 'tired', 'unwell'] as const;
 export const EFFORTS = ['easy', 'right', 'hard'] as const;
 export const SLOTS = ['breakfast', 'lunch', 'snack', 'dinner', 'ftour', 'suhoor', 'extra'] as const;
@@ -26,6 +35,7 @@ export const WORKOUT_KINDS = ['strength', 'sport', 'walk', 'rest'] as const;
 export type Goal = (typeof GOALS)[number];
 export type Sport = (typeof SPORTS)[number];
 export type Avoid = (typeof AVOIDS)[number];
+export type Condition = (typeof CONDITIONS)[number];
 export type Feel = (typeof FEELS)[number];
 export type Effort = (typeof EFFORTS)[number];
 export type Slot = (typeof SLOTS)[number];
@@ -53,6 +63,10 @@ export const profileSchema = z.object({
   /** Sports to enjoy on days without gym. */
   sports: z.array(z.enum(SPORTS)).max(SPORTS.length).default([]),
   avoid: z.array(z.enum(AVOIDS)).max(AVOIDS.length).default([]),
+  /** Told by a doctor. Besa7a adapts to them and never guesses them. */
+  conditions: z.array(z.enum(CONDITIONS)).max(CONDITIONS.length).default([]),
+  /** Insulin, or tablets that can make blood sugar drop too low. */
+  sugarMedicine: z.boolean().default(false),
   /** Meals become ftour, dinner and suhoor, and training stays light. */
   fasting: z.boolean().default(false),
 });

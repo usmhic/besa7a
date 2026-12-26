@@ -20,6 +20,8 @@ const profile: Profile = {
   level: 'new',
   sports: ['running'],
   avoid: ['meat'],
+  conditions: [],
+  sugarMedicine: false,
   fasting: false,
 };
 const settings = {
@@ -245,6 +247,21 @@ describe('account', () => {
     expect([await me(one), await me(one), await me(one)]).toEqual([200, 200, 429]);
     expect(await me(two)).toBe(200);
     await small.close();
+  });
+
+  it('still plans for someone who answered before health conditions were asked', async () => {
+    const token = await person();
+    const { conditions: _, sugarMedicine: __, ...old } = profile;
+    await db.query(
+      `UPDATE accounts SET profile = $1
+        WHERE id = (SELECT account_id FROM sessions ORDER BY created_at DESC LIMIT 1)`,
+      [old],
+    );
+    const headers = { authorization: `Bearer ${token}` };
+    expect((await app.inject({ url: '/v1/me', headers })).json().profile.conditions).toEqual([]);
+    const plan = await app.inject({ url: `/v1/today?date=${today}`, headers });
+    expect(plan.statusCode).toBe(200);
+    expect(plan.json().care).toBeNull();
   });
 
   it('cleans up what no longer counts, and nothing else', async () => {

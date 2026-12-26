@@ -28,6 +28,10 @@ name: Someone new
 - tapOn: 'Football'
 - takeScreenshot: 05-training
 - tapOn: 'Next'
+- assertVisible: 'Do you have one of these.'
+- tapOn: 'Type 2 diabetes'
+- takeScreenshot: 05-health
+- tapOn: 'Next'
 - assertVisible: 'What don.t you eat.'
 - tapOn: 'Nuts'
 - takeScreenshot: 06-food

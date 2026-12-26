@@ -1,8 +1,9 @@
+import type { CareAlert, CarePart } from '../care';
 import type { Muscle } from '../moves';
 import type { DISHES } from '../dishes';
 import type { FoodNote, Portion } from '../food';
 import type { ReadinessLevel, ReadinessReason } from '../readiness';
-import type { Avoid, Effort, Feel, Goal, Slot, Sport, WorkoutKind } from '../types';
+import type { Avoid, Condition, Effort, Feel, Goal, Slot, Sport, WorkoutKind } from '../types';
 import type { ExerciseId, WorkoutNote } from '../workout';
 
 export interface Messages {
@@ -42,6 +43,8 @@ export interface Messages {
     | 'foodTitle'
     | 'foodHint'
     | 'finish'
+    | 'healthTitle'
+    | 'healthHint'
     | 'medical'
     | 'consent',
     string
@@ -58,6 +61,9 @@ export interface Messages {
     | 'avoid'
     | 'fasting'
     | 'fastingHint'
+    | 'conditions'
+    | 'sugarMedicine'
+    | 'sugarHint'
     | 'goal',
     string
   >;
@@ -112,6 +118,12 @@ export interface Messages {
   slots: Record<Slot, string>;
   portions: Record<Portion, string>;
   foodNotes: Record<FoodNote, string>;
+  care: Record<
+    'title' | 'guide' | 'eat' | 'move' | 'sleep' | 'doctor' | 'sleepText' | 'sources',
+    string
+  >;
+  careAlerts: Record<CareAlert, string>;
+  conditions: Record<Condition, Record<'name' | CarePart, string>>;
   week: Record<
     | 'title'
     | 'level'
@@ -210,10 +222,12 @@ export const en: Messages = {
     foodTitle: 'What don’t you eat?',
     foodHint: 'Tap anything to leave out. Nothing is fine too.',
     finish: 'Make my plan',
+    healthTitle: 'Do you have one of these?',
+    healthHint: 'Only what a doctor told you. Your meals and training adapt. Nothing is fine too.',
     medical:
-      'Besa7a gives general advice for healthy adults, not medical advice. Talk to a doctor first if you are pregnant, have a health condition, take medication or have had an eating disorder.',
+      'Besa7a gives general advice for adults. It does not replace your doctor or your medicine. Follow your doctor’s plan instead if you are pregnant or have type 1 diabetes, kidney or heart disease, cirrhosis or an eating disorder.',
     consent:
-      'By continuing you agree that your answers are stored on the Besa7a server to make your plan. You can delete everything at any time.',
+      'By continuing you agree that your answers, health conditions included, are stored on the Besa7a server to make your plan. You can delete everything at any time.',
   },
   fields: {
     goal: 'Goal',
@@ -225,6 +239,9 @@ export const en: Messages = {
     place: 'Where',
     level: 'Experience',
     sports: 'Sports you like',
+    conditions: 'My health',
+    sugarMedicine: 'I take insulin or tablets that can make my sugar drop',
+    sugarHint: 'Not sure? Leave this on and ask your pharmacist.',
     avoid: 'I don’t eat',
     fasting: 'I’m fasting (Ramadan)',
     fastingHint: 'Meals become ftour, dinner and suhoor. Training stays light.',
@@ -296,13 +313,15 @@ export const en: Messages = {
     core: 'Belly',
     hips: 'Hips',
   },
-  kinds: { strength: 'Full body', sport: 'Sport', walk: 'Easy walk', rest: 'Stretch and breathe' },
+  kinds: { strength: 'Full body', sport: 'Sport', walk: 'Walk', rest: 'Stretch and breathe' },
   efforts: { easy: 'Easy', right: 'Just right', hard: 'Too hard' },
   workoutNotes: {
     lighter: 'One round less than usual.',
     sportDay: 'A day for fun. Any of your sports counts.',
     welcomeBack: 'Welcome back. We start a little lower.',
     restDay: 'Your muscles grow on days like this.',
+    brisk: 'Walk fast enough that you can talk but not sing.',
+    gentleKnees: 'These exercises are kind to your knees.',
     afterFtour: 'Best one or two hours after ftour.',
   },
   now: {
@@ -355,7 +374,72 @@ export const en: Messages = {
     movedALot: 'You moved a lot today: have an extra snack.',
     trendLess: 'A bit less, to match how your weight is moving.',
     trendMore: 'A bit more, to match how your weight is moving.',
+    noLossMedicine:
+      'This plan does not cut calories, because eating less with your medicine can make your sugar drop. Plan weight loss with your doctor.',
     noLossNeeded: 'You’re at a light weight already, so this plan keeps it steady.',
+  },
+  care: {
+    title: 'Your health',
+    guide: 'My guide',
+    eat: 'Eat',
+    move: 'Move',
+    sleep: 'Sleep',
+    doctor: 'Doctor',
+    sleepText:
+      '7 hours or more a night. Too little sleep, night after night, is linked to diabetes and high blood pressure.',
+    sources: 'Where this comes from',
+  },
+  careAlerts: {
+    sugarBeforeSport:
+      'Before you train, check your sugar. Under 90 mg/dL (5 mmol/L), eat something sweet first and wait until it is higher.',
+    pressureBeforeWeights:
+      'Breathe out as you lift, and never hold your breath. No weights if your blood pressure is above 180/110. Above 160/100, ask your doctor first.',
+    fastingSugar:
+      'Agree with your doctor before fasting with diabetes. Break your fast if your sugar is under 70 or above 300 mg/dL (3.9 or 16.6 mmol/L), or if you feel unwell. At ftour, one or two dates are enough, however big the plate.',
+    fastingMedicine: 'Ask your doctor or pharmacist when to take your medicine while fasting.',
+  },
+  conditions: {
+    diabetes: {
+      name: 'Type 2 diabetes',
+      eat: 'Water instead of sweet drinks. Vegetables on half the plate, then beans, fish or chicken, and a little wholegrain bread.',
+      move: 'Never more than two days without moving. When you sit for long, get up and walk a little every half hour.',
+      doctor:
+        'Shaky, sweating or dizzy? Check your sugar. Under 70 mg/dL (3.9 mmol/L), take something sweet right away.',
+    },
+    pressure: {
+      name: 'High blood pressure',
+      eat: 'Less than a teaspoon of salt a day in all. Bread, olives, cheese and tins count too.',
+      move: 'Walk briskly on most days. At the gym, choose lighter weights and do more repetitions.',
+      doctor:
+        'Keep taking your medicine, even when you feel well. Chest pain or trouble breathing? Call for help at once.',
+    },
+    cholesterol: {
+      name: 'High cholesterol',
+      eat: 'Olive oil instead of butter and smen. Beans, oats, fruit and vegetables every day.',
+      move: 'Aim for 150 minutes of brisk walking or sport a week. Your plan is built around that.',
+      doctor:
+        'Food and sport help your medicine, they do not replace it. Never stop it without asking.',
+    },
+    liver: {
+      name: 'Fatty liver',
+      eat: 'No sweet drinks and no alcohol. Vegetables, beans, fish and olive oil.',
+      move: 'Moving lowers the fat in your liver, even when your weight stays the same.',
+      doctor:
+        'If you are overweight, losing 5% of your weight already helps your liver, and 7 to 10% helps more. Take it slowly.',
+    },
+    knees: {
+      name: 'Worn knees (osteoarthritis)',
+      eat: 'If you are overweight, any weight you lose helps your knees.',
+      move: 'A little pain at the start is normal. Keep going regularly and it usually gets better.',
+      doctor: 'See a doctor if a knee is hot and swollen, or gets worse quickly.',
+    },
+    iron: {
+      name: 'Low iron (anaemia)',
+      eat: 'Beans, lentils, fish or meat every day, with lemon, tomato or an orange. Tea and coffee between meals, not with them.',
+      move: 'Tired? Say so, and the day gets lighter.',
+      doctor:
+        'Food alone does not treat anaemia. A doctor looks for the cause and can give you iron.',
+    },
   },
   week: {
     title: 'Last 7 days',

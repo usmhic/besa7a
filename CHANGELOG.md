@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Health conditions: type 2 diabetes, high blood pressure, high cholesterol, fatty liver, worn knees and low iron. Meals
+  and training adapt, safety advice comes first, and every rule has its source in `docs/health.md`.
 - The phone's own controls everywhere: tab bar, headers, sheets, forms, buttons and alerts, with SwiftUI on iPhone and
   Material 3 on Android.
 - A workout shows one exercise at a time, with a timer, a rest between rounds, and a screen that stays on.

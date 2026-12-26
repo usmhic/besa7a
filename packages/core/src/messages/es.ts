@@ -36,10 +36,13 @@ export const es: Messages = {
     foodTitle: '¿Qué no comes?',
     foodHint: 'Toca lo que quieras quitar. Nada también vale.',
     finish: 'Crear mi plan',
+    healthTitle: '¿Tienes algo de esto?',
+    healthHint:
+      'Solo lo que te ha dicho un médico. Tus comidas y tu entreno se adaptan. Nada también vale.',
     medical:
-      'Besa7a da consejos generales para adultos sanos, no consejo médico. Habla antes con un médico si estás embarazada, tienes un problema de salud, tomas medicación o has tenido un trastorno alimentario.',
+      'Besa7a da consejos generales para adultos. No sustituye a tu médico ni a tu medicación. Sigue el plan de tu médico si estás embarazada o tienes diabetes tipo 1, una enfermedad del riñón o del corazón, cirrosis o un trastorno alimentario.',
     consent:
-      'Al continuar aceptas que tus respuestas se guarden en el servidor de Besa7a para crear tu plan. Puedes borrarlo todo cuando quieras.',
+      'Al continuar aceptas que tus respuestas, incluidos tus problemas de salud, se guarden en el servidor de Besa7a para crear tu plan. Puedes borrarlo todo cuando quieras.',
   },
   fields: {
     goal: 'Objetivo',
@@ -51,6 +54,9 @@ export const es: Messages = {
     place: 'Dónde',
     level: 'Experiencia',
     sports: 'Deportes que te gustan',
+    conditions: 'Mi salud',
+    sugarMedicine: 'Tomo insulina o pastillas que pueden bajarme el azúcar',
+    sugarHint: '¿No lo sabes? Déjalo activado y pregunta en la farmacia.',
     avoid: 'No como',
     fasting: 'Estoy ayunando (Ramadán)',
     fastingHint: 'Las comidas pasan a ser ftour, cena y suhur. El entreno es suave.',
@@ -125,7 +131,7 @@ export const es: Messages = {
   kinds: {
     strength: 'Cuerpo entero',
     sport: 'Deporte',
-    walk: 'Paseo tranquilo',
+    walk: 'Caminata',
     rest: 'Estirar y respirar',
   },
   efforts: { easy: 'Fácil', right: 'En su punto', hard: 'Muy duro' },
@@ -134,6 +140,8 @@ export const es: Messages = {
     sportDay: 'Un día para disfrutar. Cualquiera de tus deportes cuenta.',
     welcomeBack: 'Qué bien verte de nuevo. Empezamos un poco más abajo.',
     restDay: 'Los músculos crecen en días como este.',
+    brisk: 'Camina tan rápido que puedas hablar, pero no cantar.',
+    gentleKnees: 'Estos ejercicios cuidan tus rodillas.',
     afterFtour: 'Mejor una o dos horas después del ftour.',
   },
   now: {
@@ -186,7 +194,72 @@ export const es: Messages = {
     movedALot: 'Hoy te has movido mucho: toma un tentempié extra.',
     trendLess: 'Un poco menos, según cómo va tu peso.',
     trendMore: 'Un poco más, según cómo va tu peso.',
+    noLossMedicine:
+      'Este plan no recorta calorías, porque comer menos con tu medicación puede bajarte el azúcar. Planea la pérdida de peso con tu médico.',
     noLossNeeded: 'Ya tienes un peso ligero, así que este plan lo mantiene.',
+  },
+  care: {
+    title: 'Tu salud',
+    guide: 'Mi guía',
+    eat: 'Comer',
+    move: 'Moverse',
+    sleep: 'Dormir',
+    doctor: 'Médico',
+    sleepText:
+      '7 horas o más por noche. Dormir poco, noche tras noche, se asocia con la diabetes y la tensión alta.',
+    sources: 'De dónde sale esto',
+  },
+  careAlerts: {
+    sugarBeforeSport:
+      'Antes de entrenar, mide tu azúcar. Por debajo de 90 mg/dL (5 mmol/L), come primero algo dulce y espera a que suba.',
+    pressureBeforeWeights:
+      'Suelta el aire al levantar y nunca aguantes la respiración. Nada de pesas si tu tensión pasa de 180/110. Por encima de 160/100, pregunta antes a tu médico.',
+    fastingSugar:
+      'Habla con tu médico antes de ayunar con diabetes. Rompe el ayuno si tu azúcar está por debajo de 70 o por encima de 300 mg/dL (3,9 o 16,6 mmol/L), o si te sientes mal. En el ftour, uno o dos dátiles bastan, sea cual sea el plato.',
+    fastingMedicine:
+      'Pregunta a tu médico o farmacéutico cuándo tomar tu medicación durante el ayuno.',
+  },
+  conditions: {
+    diabetes: {
+      name: 'Diabetes tipo 2',
+      eat: 'Agua en lugar de bebidas dulces. Verdura en medio plato, luego legumbres, pescado o pollo, y un poco de pan integral.',
+      move: 'Nunca más de dos días sin moverte. Si pasas mucho tiempo sentado, levántate y camina un poco cada media hora.',
+      doctor:
+        '¿Temblores, sudor, mareo? Mide tu azúcar. Por debajo de 70 mg/dL (3,9 mmol/L), toma algo dulce enseguida.',
+    },
+    pressure: {
+      name: 'Tensión alta',
+      eat: 'Menos de una cucharadita de sal al día en total. El pan, las aceitunas, el queso y las latas también cuentan.',
+      move: 'Camina a buen paso casi todos los días. En el gimnasio, elige menos peso y haz más repeticiones.',
+      doctor:
+        'Sigue con tu medicación aunque te sientas bien. ¿Dolor en el pecho o te cuesta respirar? Pide ayuda de inmediato.',
+    },
+    cholesterol: {
+      name: 'Colesterol alto',
+      eat: 'Aceite de oliva en lugar de mantequilla y smen. Legumbres, avena, fruta y verdura cada día.',
+      move: 'Busca 150 minutos de caminata rápida o deporte por semana. Tu plan se construye en torno a eso.',
+      doctor:
+        'La comida y el deporte ayudan a tu medicación, no la sustituyen. Nunca la dejes sin preguntar.',
+    },
+    liver: {
+      name: 'Hígado graso',
+      eat: 'Ni bebidas dulces ni alcohol. Verduras, legumbres, pescado y aceite de oliva.',
+      move: 'Moverte reduce la grasa del hígado, aunque tu peso no cambie.',
+      doctor:
+        'Si tienes sobrepeso, perder un 5 % de tu peso ya ayuda a tu hígado, y un 7 a 10 % ayuda más. Ve poco a poco.',
+    },
+    knees: {
+      name: 'Rodillas desgastadas (artrosis)',
+      eat: 'Si tienes sobrepeso, cada kilo que pierdas ayuda a tus rodillas.',
+      move: 'Un poco de dolor al principio es normal. Sigue con regularidad y suele mejorar.',
+      doctor: 'Ve al médico si una rodilla está caliente e hinchada, o empeora rápido.',
+    },
+    iron: {
+      name: 'Falta de hierro (anemia)',
+      eat: 'Legumbres, lentejas, pescado o carne cada día, con limón, tomate o una naranja. Té y café entre comidas, no con ellas.',
+      move: '¿Cansancio? Dilo, y el día se hace más ligero.',
+      doctor: 'La comida sola no cura la anemia. Un médico busca la causa y puede darte hierro.',
+    },
   },
   week: {
     title: 'Últimos 7 días',

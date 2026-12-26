@@ -7,6 +7,7 @@ export * from './session';
 export * from './dishes';
 export * from './food';
 export * from './partner';
+export { CARE_PARTS, planCare, type Care, type CareAlert, type CarePart } from './care';
 export * from './shape';
 export * from './now';
 export * from './messages';

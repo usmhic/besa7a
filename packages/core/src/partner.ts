@@ -1,3 +1,4 @@
+import { planCare, type Care } from './care';
 import { addDays } from './dates';
 import { planFood, type Food } from './food';
 import { readiness, type Readiness } from './readiness';
@@ -11,6 +12,8 @@ export interface Today {
   ready: Readiness;
   workout: Workout;
   food: Food;
+  /** Only for someone with a condition. */
+  care: Care | null;
   signals: {
     sleepMinutes: number | null;
     restingHr: number | null;
@@ -36,12 +39,14 @@ function split(date: string, days: Day[]): { today: Day; history: Day[] } {
 export function planToday(profile: Profile, date: string, days: Day[]): Today {
   const { today, history } = split(date, days);
   const ready = readiness(today, history, profile.fasting);
+  const workout = planWorkout(profile, today, history, ready);
   return {
     date,
     feel: today.feel ?? null,
     ready,
-    workout: planWorkout(profile, today, history, ready),
+    workout,
     food: planFood(profile, today, history),
+    care: planCare(profile, date, workout.kind),
     signals: {
       sleepMinutes: today.sleepMinutes ?? null,
       restingHr: today.restingHr ?? null,

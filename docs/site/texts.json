@@ -103,8 +103,8 @@
           "text": "“You slept a bit short. One round less than usual.” Every change comes with its reason."
         },
         {
-          "title": "Works in the basement",
-          "text": "No signal at the gym? Your ticks are kept and sent later."
+          "title": "It knows your health",
+          "text": "Diabetes, blood pressure, cholesterol, fatty liver, knees or low iron: meals and training adapt to you, with published medical sources."
         },
         {
           "title": "Your data stays yours",
@@ -186,7 +186,7 @@
         },
         {
           "title": "Is it medical advice?",
-          "text": "No. It gives general advice for healthy adults, 18 and over. If you are pregnant, ill or have had an eating disorder, talk to a doctor first."
+          "text": "No. It gives general advice for adults, 18 and over, and does not replace your doctor or your medicine. Its health rules follow published guidelines, but no doctor has reviewed them yet. If you are pregnant or have type 1 diabetes, kidney or heart disease, cirrhosis or an eating disorder, follow your doctor’s plan instead."
         },
         {
           "title": "How does it decide?",
@@ -325,8 +325,8 @@
           "text": "« Tu as un peu manqué de sommeil. Un tour de moins que d’habitude. » Chaque changement vient avec sa raison."
         },
         {
-          "title": "Marche au sous-sol",
-          "text": "Pas de réseau à la salle ? Ce que tu coches est gardé et envoyé plus tard."
+          "title": "Il connaît ta santé",
+          "text": "Diabète, tension, cholestérol, foie gras, genoux ou manque de fer : repas et entraînement s’adaptent à toi, avec des sources médicales publiées."
         },
         {
           "title": "Tes données restent à toi",
@@ -408,7 +408,7 @@
         },
         {
           "title": "C’est un avis médical ?",
-          "text": "Non. Ce sont des conseils généraux pour adultes en bonne santé, dès 18 ans. En cas de grossesse, de maladie ou de trouble alimentaire passé, parles-en d’abord à un médecin."
+          "text": "Non. Ce sont des conseils généraux pour adultes, dès 18 ans, qui ne remplacent ni ton médecin ni tes médicaments. Les règles de santé suivent des recommandations publiées, mais aucun médecin ne les a encore relues. En cas de grossesse, de diabète de type 1, de maladie des reins ou du cœur, de cirrhose ou de trouble alimentaire, suis plutôt le plan de ton médecin."
         },
         {
           "title": "Comment il décide ?",
@@ -547,8 +547,8 @@
           "text": "«Has dormido un poco menos. Una ronda menos de lo normal.» Cada cambio trae su razón."
         },
         {
-          "title": "Funciona en el sótano",
-          "text": "¿Sin cobertura en el gimnasio? Lo que marcas se guarda y se envía después."
+          "title": "Conoce tu salud",
+          "text": "Diabetes, tensión, colesterol, hígado graso, rodillas o falta de hierro: comidas y entreno se adaptan a ti, con fuentes médicas publicadas."
         },
         {
           "title": "Tus datos son tuyos",
@@ -630,7 +630,7 @@
         },
         {
           "title": "¿Es consejo médico?",
-          "text": "No. Son consejos generales para adultos sanos, desde los 18 años. Si hay embarazo, enfermedad o un trastorno alimentario pasado, habla antes con un médico."
+          "text": "No. Son consejos generales para adultos, desde los 18 años, y no sustituyen a tu médico ni a tu medicación. Las reglas de salud siguen guías publicadas, pero ningún médico las ha revisado todavía. Si estás embarazada o tienes diabetes tipo 1, una enfermedad del riñón o del corazón, cirrosis o un trastorno alimentario, sigue el plan de tu médico."
         },
         {
           "title": "¿Cómo decide?",
@@ -765,8 +765,8 @@
           "text": "«كان نومك قصيرًا بعض الشيء. جولة أقل من المعتاد.» كل تغيير يأتي مع سببه."
         },
         {
-          "title": "يعمل بلا شبكة",
-          "text": "لا إشارة في النادي؟ ما تؤشّره يُحفظ ويُرسل لاحقًا."
+          "title": "يراعي صحتك",
+          "text": "السكري أو الضغط أو الكوليسترول أو الكبد الدهني أو الركبتان أو نقص الحديد: تتكيّف الوجبات والتمارين معك، بمصادر طبية منشورة."
         },
         {
           "title": "بياناتك لك",
@@ -848,7 +848,7 @@
         },
         {
           "title": "هل هذه استشارة طبية؟",
-          "text": "لا. هي نصائح عامة للبالغين الأصحّاء من 18 سنة فما فوق. في حالة الحمل أو المرض أو اضطراب أكل سابق، استشر طبيبًا أولًا."
+          "text": "لا. هي نصائح عامة للبالغين من 18 سنة فما فوق، ولا تغني عن طبيبك ولا عن دوائك. تتبع قواعد الصحة إرشادات منشورة، لكن لم يراجعها طبيب بعد. في حالة الحمل أو السكري من النوع الأول أو مرض في الكلى أو القلب أو تشمّع الكبد أو اضطراب الأكل، اتبع خطة طبيبك."
         },
         {
           "title": "كيف يقرّر؟",

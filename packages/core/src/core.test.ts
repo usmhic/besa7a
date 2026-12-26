@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addDays,
   AVOIDS,
+  CONDITIONS,
   dishesFor,
   isTrainingDay,
   LOCALES,
@@ -39,6 +40,8 @@ const profile: Profile = {
   level: 'regular',
   sports: [],
   avoid: [],
+  conditions: [],
+  sugarMedicine: false,
   fasting: false,
 };
 const day = (ago: number, facts: Partial<Day> = {}): Day => ({
@@ -199,7 +202,7 @@ describe('food', () => {
 
   it('always has a choice, even for someone who avoids everything', () => {
     for (const slot of SLOTS) {
-      expect(dishesFor(slot, AVOIDS).length, slot).toBeGreaterThanOrEqual(2);
+      expect(dishesFor(slot, AVOIDS, CONDITIONS).length, slot).toBeGreaterThanOrEqual(2);
     }
   });
   it('never serves what you avoid', () => {
@@ -390,5 +393,83 @@ describe('meal options', () => {
         protein: meal.protein,
       });
     }
+  });
+});
+
+describe('health conditions', () => {
+  const living = (extra: Partial<Profile>) => ({ ...profile, ...extra });
+  const month = (extra: Partial<Profile>) =>
+    Array.from({ length: 30 }, (_, i) => planToday(living(extra), addDays(DATE, i), []));
+  const dishes = (extra: Partial<Profile>) =>
+    new Set(month(extra).flatMap(({ food }) => food.meals.map(({ dish }) => dish)));
+
+  it('changes nothing for someone without one', () => {
+    expect(planToday(profile, DATE, []).care).toBeNull();
+  });
+  it('leaves out what does not suit, also as something else to eat', () => {
+    expect(dishes({ conditions: ['diabetes'] })).not.toContain('datesAlmonds');
+    expect(dishes({ conditions: ['diabetes'] })).not.toContain('chickenRiceSalad');
+    expect(dishes({ conditions: ['pressure'] })).not.toContain('tunaPotatoEgg');
+    expect(dishes({ conditions: ['cholesterol'] })).not.toContain('keftaEggTagine');
+    const [day] = month({ conditions: ['pressure'] });
+    const options = day!.food.meals.flatMap((meal) => meal.options.map(({ dish }) => dish));
+    expect(options).not.toContain('jbenCucumber');
+  });
+  it('reaches 150 minutes of brisk walking in a week, however often you train', () => {
+    for (const daysPerWeek of [2, 3, 4, 5]) {
+      const history: Day[] = [];
+      let minutes = 0;
+      for (let i = 0; i < 7; i++) {
+        const date = addDays(DATE, i);
+        const { workout } = planToday(
+          living({ conditions: ['diabetes'], daysPerWeek }),
+          date,
+          history,
+        );
+        for (const item of [...workout.items, ...(workout.finisher ? [workout.finisher] : [])]) {
+          if (item.id === 'briskWalk') minutes += item.amount;
+        }
+        history.push({ date, meals: {}, workout: { kind: workout.kind, effort: 'right' } });
+      }
+      expect(minutes, `${daysPerWeek} days`).toBeGreaterThanOrEqual(150);
+    }
+  });
+  it('does not cut calories for someone whose medicine can make sugar drop', () => {
+    const food = (sugarMedicine: boolean) =>
+      planToday(living({ goal: 'lose', conditions: ['diabetes'], sugarMedicine }), DATE, []).food;
+    expect(food(true).notes).toContain('noLossMedicine');
+    expect(food(true).kcal).toBeGreaterThan(food(false).kcal);
+  });
+  it('says what is dangerous every time, not in turn', () => {
+    const sugar = { conditions: ['diabetes'], sugarMedicine: true } satisfies Partial<Profile>;
+    for (const { care, workout } of month(sugar)) {
+      expect(care!.alerts.includes('sugarBeforeSport')).toBe(workout.kind !== 'rest');
+    }
+    for (const { care } of month({ ...sugar, fasting: true })) {
+      expect(care!.alerts).toContain('fastingSugar');
+    }
+    for (const { care, workout } of month({ conditions: ['pressure'] })) {
+      expect(care!.alerts.includes('pressureBeforeWeights')).toBe(workout.kind === 'strength');
+    }
+  });
+  it('spares sore knees', () => {
+    const days = month({ conditions: ['knees'], sports: ['football', 'swimming'], place: 'gym' });
+    const moves = days.flatMap(({ workout }) => workout.items.map(({ id }) => id));
+    expect(moves).toContain('legPress');
+    for (const move of ['splitSquat', 'reverseLunge', 'gobletSquat']) {
+      expect(moves).not.toContain(move);
+    }
+    expect(days.flatMap(({ workout }) => workout.sports)).not.toContain('football');
+  });
+  it('gives light weights and more repetitions with high blood pressure', () => {
+    const item = (extra: Partial<Profile>) =>
+      month({ ...extra, place: 'gym' })
+        .flatMap(({ workout }) => workout.items)
+        .find(({ loaded }) => loaded)!;
+    expect(item({ conditions: ['pressure'] }).amount).toBeGreaterThan(item({}).amount);
+  });
+  it('goes through every tip of every condition', () => {
+    const tips = month({ conditions: ['liver', 'iron'] }).map(({ care }) => care!.tip);
+    expect(new Set(tips.map(({ condition, part }) => condition + part)).size).toBe(6);
   });
 });
