@@ -26,8 +26,7 @@ export interface Messages {
     | 'proteinShort'
     | 'kg'
     | 'cm'
-    | 'hourShort'
-    | 'minuteShort',
+    | 'hourShort',
     string
   >;
   tabs: Record<'today' | 'week' | 'me', string>;
@@ -78,13 +77,11 @@ export interface Messages {
     | 'undo'
     | 'rounds'
     | 'roundOf'
-    | 'nextRound'
     | 'finish'
     | 'warmup'
     | 'finisher'
     | 'heavier'
     | 'loadHint'
-    | 'restHint'
     | 'howWasIt'
     | 'wellDone'
     | 'stopIfPain'
@@ -199,7 +196,6 @@ export const en: Messages = {
     kg: 'kg',
     cm: 'cm',
     hourShort: 'h',
-    minuteShort: 'min',
   },
   tabs: { today: 'Today', week: 'Shape', me: 'Me' },
   welcome: {
@@ -268,13 +264,11 @@ export const en: Messages = {
     undo: 'Undo',
     rounds: '{n} rounds',
     roundOf: 'Round {n} of {total}',
-    nextRound: 'Round done',
     finish: 'Finish',
     warmup: 'Warm up first: walk or climb stairs for 5 minutes.',
     finisher: 'To finish',
     heavier: 'a bit heavier than last time',
     loadHint: 'Pick a weight that leaves you 2 more in the tank.',
-    restHint: 'Rest 1 minute when you need it.',
     howWasIt: 'How was it?',
     wellDone: 'Besa7a! Well done.',
     stopIfPain: 'Stop if something hurts.',
