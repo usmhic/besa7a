@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- The phone's own controls everywhere: tab bar, headers, sheets, forms, buttons and alerts, with SwiftUI on iPhone and
+  Material 3 on Android.
+- A workout shows one exercise at a time, with a timer, a rest between rounds, and a screen that stays on.
+- Tap a meal for a big picture and all the other dishes it could be, each with its own portion.
+- The API can run in several copies. Sign-in limits hold across them, and other limits count per person (`RATE_LIMIT`),
+  not per address.
 - Every exercise is shown in 3D: a person who does the movement, with the working muscles lit up. Every dish is
   shown as a full plate.
 - While fasting, the workout now comes before dinner, one or two hours after ftour.

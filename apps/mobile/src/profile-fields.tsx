@@ -1,8 +1,7 @@
 import { AVOIDS, GOALS, LEVELS, PLACES, SEXES, SPORTS, type Profile } from '@besa7a/core';
-import { StyleSheet, Switch, View } from 'react-native';
-import { useStore } from './store';
-import { space, useColors } from './theme';
-import { Card, Choices, Field, Row, Text, toNumber } from './ui';
+import { NumberField, Pick, Section, Toggle } from './native/form';
+import { useLanguage } from './store';
+import { toNumber } from './ui';
 
 /** A profile while it is being typed: numbers are still text. */
 export type Draft = Omit<Profile, 'birthYear' | 'heightCm' | 'weightKg'> &
@@ -34,128 +33,126 @@ const options = <T extends string>(values: readonly T[], labels: Record<T, strin
 const toggled = <T,>(list: readonly T[], item: T): T[] =>
   list.includes(item) ? list.filter((other) => other !== item) : [...list, item];
 
-export function GoalFields({ draft, change, label }: Props & { label?: string }) {
-  const { t } = useStore();
+export function GoalFields({ draft, change, title }: Props & { title?: string }) {
+  const { t } = useLanguage();
   return (
-    <Choices
-      label={label}
-      options={options(GOALS, t.goals)}
-      selected={[draft.goal]}
-      onPress={(goal) => change({ goal })}
-    />
+    <Section title={title}>
+      <Pick
+        open
+        options={options(GOALS, t.goals)}
+        selected={draft.goal}
+        onSelect={(goal) => change({ goal })}
+      />
+    </Section>
   );
 }
 
-export function BodyFields({ draft, change }: Props) {
-  const { t } = useStore();
+export function BodyFields({ draft, change, footer }: Props & { footer?: string }) {
+  const { t } = useLanguage();
   return (
     <>
-      <Choices
-        label={t.fields.sex}
-        options={options(SEXES, t.sexes)}
-        selected={[draft.sex]}
-        onPress={(sex) => change({ sex })}
-      />
-      <Field
-        label={t.fields.birthYear}
-        value={draft.birthYear}
-        onChangeText={(birthYear) => change({ birthYear })}
-        inputMode="numeric"
-        maxLength={4}
-        placeholder="1995"
-      />
-      <Row style={styles.pair}>
-        <Field
+      <Section footer={footer}>
+        <NumberField
+          label={t.fields.birthYear}
+          value={draft.birthYear}
+          onChange={(birthYear) => change({ birthYear })}
+          maxLength={4}
+          placeholder="1995"
+        />
+        <NumberField
           label={t.fields.height}
           suffix={t.common.cm}
           value={draft.heightCm}
-          onChangeText={(heightCm) => change({ heightCm })}
-          inputMode="numeric"
+          onChange={(heightCm) => change({ heightCm })}
           maxLength={3}
           placeholder="170"
-          style={styles.half}
         />
-        <Field
+        <NumberField
+          decimal
           label={t.fields.weight}
           suffix={t.common.kg}
           value={draft.weightKg}
-          onChangeText={(weightKg) => change({ weightKg })}
-          inputMode="decimal"
+          onChange={(weightKg) => change({ weightKg })}
           maxLength={5}
           placeholder="70"
-          style={styles.half}
         />
-      </Row>
+      </Section>
+      <Section title={t.fields.sex}>
+        <Pick
+          open
+          options={options(SEXES, t.sexes)}
+          selected={draft.sex}
+          onSelect={(sex) => change({ sex })}
+        />
+      </Section>
     </>
   );
 }
 
 export function TrainFields({ draft, change }: Props) {
-  const { t } = useStore();
+  const { t } = useLanguage();
   return (
     <>
-      <Choices
-        label={t.fields.place}
-        options={options(PLACES, t.places)}
-        selected={[draft.place]}
-        onPress={(place) => change({ place })}
-      />
-      <Choices
-        label={t.fields.level}
-        options={options(LEVELS, t.levels)}
-        selected={[draft.level]}
-        onPress={(level) => change({ level })}
-      />
-      <Choices
-        label={t.fields.days}
-        options={[2, 3, 4, 5].map((value) => ({ value, label: String(value) }))}
-        selected={[draft.daysPerWeek]}
-        onPress={(daysPerWeek) => change({ daysPerWeek })}
-      />
-      <Choices
-        multiple
-        label={t.fields.sports}
-        options={options(SPORTS, t.sports)}
-        selected={draft.sports}
-        onPress={(sport) => change({ sports: toggled(draft.sports, sport) })}
-      />
-    </>
-  );
-}
-
-export function FoodFields({ draft, change, label }: Props & { label?: string }) {
-  const { t } = useStore();
-  const colors = useColors();
-  return (
-    <>
-      <Choices
-        multiple
-        label={label}
-        options={options(AVOIDS, t.avoids)}
-        selected={draft.avoid}
-        onPress={(item) => change({ avoid: toggled(draft.avoid, item) })}
-      />
-      <Card>
-        <Row>
-          <View style={styles.half}>
-            <Text size="strong">{t.fields.fasting}</Text>
-            <Text size="small" color={colors.muted}>
-              {t.fields.fastingHint}
-            </Text>
-          </View>
-          <Switch
-            accessibilityLabel={t.fields.fasting}
-            value={draft.fasting}
-            onValueChange={(fasting) => change({ fasting })}
-            trackColor={{ true: colors.primary, false: colors.line }}
+      <Section>
+        <Pick
+          label={t.fields.place}
+          options={options(PLACES, t.places)}
+          selected={draft.place}
+          onSelect={(place) => change({ place })}
+        />
+        <Pick
+          label={t.fields.level}
+          options={options(LEVELS, t.levels)}
+          selected={draft.level}
+          onSelect={(level) => change({ level })}
+        />
+        <Pick
+          label={t.fields.days}
+          options={[2, 3, 4, 5].map((value) => ({ value, label: String(value) }))}
+          selected={draft.daysPerWeek}
+          onSelect={(daysPerWeek) => change({ daysPerWeek })}
+        />
+      </Section>
+      <Section title={t.fields.sports}>
+        {SPORTS.map((sport) => (
+          <Toggle
+            key={sport}
+            label={t.sports[sport]}
+            on={draft.sports.includes(sport)}
+            onChange={() => change({ sports: toggled(draft.sports, sport) })}
           />
-        </Row>
-      </Card>
+        ))}
+      </Section>
     </>
   );
 }
 
-const styles = StyleSheet.create({
-  pair: { alignItems: 'flex-end', gap: space.m },
-  half: { flex: 1, minWidth: 0 },
-});
+export function FoodFields({
+  draft,
+  change,
+  title,
+  footer,
+}: Props & { title?: string; footer?: string }) {
+  const { t } = useLanguage();
+  return (
+    <>
+      <Section title={title} footer={footer}>
+        {AVOIDS.map((item) => (
+          <Toggle
+            key={item}
+            label={t.avoids[item]}
+            on={draft.avoid.includes(item)}
+            onChange={() => change({ avoid: toggled(draft.avoid, item) })}
+          />
+        ))}
+      </Section>
+      <Section footer={t.fields.fastingHint}>
+        <Toggle
+          label={t.fields.fasting}
+          on={draft.fasting}
+          onChange={(fasting) => change({ fasting })}
+        />
+      </Section>
+    </>
+  );
+}

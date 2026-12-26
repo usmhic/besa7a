@@ -1,0 +1,59 @@
+# Someone new, on a real iPhone or Android simulator. Run by .github/workflows/native.yml.
+appId: ma.besa7a.app
+name: Someone new
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible: 'Start'
+    timeout: 60000
+- takeScreenshot: 01-welcome
+- tapOn: 'Start'
+- assertVisible: 'What do you want?'
+- tapOn: 'Build muscle'
+- takeScreenshot: 02-goal
+- tapOn: 'Next'
+- assertVisible: 'About you'
+- tapOn: '1995|Year of birth'
+- inputText: '1996'
+- takeScreenshot: 03-body
+- tapOn: '170|Height'
+- inputText: '178'
+- tapOn: '70|Weight'
+- inputText: '71.5'
+- takeScreenshot: 04-body-filled
+- tapOn: 'Next'
+- assertVisible: 'How do you train?'
+- tapOn: 'Football'
+- takeScreenshot: 05-training
+- tapOn: 'Next'
+- assertVisible: 'What don.t you eat.'
+- tapOn: 'Nuts'
+- takeScreenshot: 06-food
+- tapOn: 'Make my plan'
+- extendedWaitUntil:
+    visible: 'Ready to go'
+    timeout: 30000
+- takeScreenshot: 07-today
+- tapOn: 'Great'
+- scrollUntilVisible:
+    element: 'Lunch: .*'
+    direction: DOWN
+- takeScreenshot: 08-eat
+- tapOn: 'Lunch: .*'
+- assertVisible: 'Or have'
+- takeScreenshot: 09-meal
+- tapOn: 'Eaten'
+- tapOn: 'Me'
+- assertVisible: 'Change my plan'
+- takeScreenshot: 10-me
+- scrollUntilVisible:
+    element: 'Delete everything'
+    direction: DOWN
+- tapOn: 'Delete everything'
+- takeScreenshot: 11-alert
+- tapOn: 'Yes, delete'
+- extendedWaitUntil:
+    visible: 'Start'
+    timeout: 20000

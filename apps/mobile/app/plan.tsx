@@ -1,5 +1,7 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
+import { Platform } from 'react-native';
+import { Form } from '../src/native/form';
+import { leave } from '../src/native/sheet';
 import {
   BodyFields,
   bodyIsFilled,
@@ -11,18 +13,20 @@ import {
   type Draft,
 } from '../src/profile-fields';
 import { useStore } from '../src/store';
-import { Button, Row, Screen, Text } from '../src/ui';
+import { Button, Page, PageTitle, Row } from '../src/ui';
 
 export default function Plan() {
   const { t, me, saveProfile } = useStore();
   const [draft, setDraft] = useState(() => toDraft(me!.profile!));
   const change = (part: Partial<Draft>) => setDraft((now) => ({ ...now, ...part }));
-  const close = () => router.replace('/me');
+  const close = () => leave('/me');
   return (
-    <Screen
+    <Page
       footer={
         <Row>
-          <Button kind="plain" label={t.common.cancel} onPress={close} />
+          {Platform.OS === 'web' ? (
+            <Button kind="plain" label={t.common.cancel} onPress={close} />
+          ) : null}
           <Button
             label={t.common.save}
             disabled={!bodyIsFilled(draft)}
@@ -34,11 +38,13 @@ export default function Plan() {
         </Row>
       }
     >
-      <Text size="title">{t.me.plan}</Text>
-      <GoalFields draft={draft} change={change} label={t.fields.goal} />
-      <TrainFields draft={draft} change={change} />
-      <FoodFields draft={draft} change={change} label={t.fields.avoid} />
-      <BodyFields draft={draft} change={change} />
-    </Screen>
+      <Form>
+        <PageTitle>{t.me.plan}</PageTitle>
+        <GoalFields draft={draft} change={change} title={t.fields.goal} />
+        <TrainFields draft={draft} change={change} />
+        <FoodFields draft={draft} change={change} title={t.fields.avoid} />
+        <BodyFields draft={draft} change={change} />
+      </Form>
+    </Page>
   );
 }

@@ -5,7 +5,18 @@ import pg from 'pg';
 pg.types.setTypeParser(pg.types.builtins.DATE, (value) => value);
 
 export type Db = pg.Pool;
-export const connect = (url: string): Db => new pg.Pool({ connectionString: url });
+export function connect(url: string, size = 10): Db {
+  const db = new pg.Pool({
+    connectionString: url,
+    max: size,
+    // Better a clear error than a phone that waits.
+    connectionTimeoutMillis: 5000,
+    statement_timeout: 10_000,
+  });
+  // An idle connection that the database closed. The pool opens a new one when needed.
+  db.on('error', (error) => console.error('Database connection lost:', error.message));
+  return db;
+}
 
 const FOLDER = new URL('../migrations/', import.meta.url);
 

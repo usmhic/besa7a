@@ -1,8 +1,9 @@
 import { type ReactNode, useState } from 'react';
 import {
-  ActivityIndicator,
+  KeyboardAvoidingView,
   Platform,
   Pressable,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text as NativeText,
@@ -14,26 +15,19 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { errorKey } from './api';
-import { useStore } from './store';
-import { brand, fonts, radius, space, useColors } from './theme';
-
-const SIZES = {
-  title: { fontSize: 30, lineHeight: 42, fontFamily: fonts.bold },
-  heading: { fontSize: 21, lineHeight: 32, fontFamily: fonts.bold },
-  strong: { fontSize: 16, lineHeight: 26, fontFamily: fonts.medium },
-  body: { fontSize: 16, lineHeight: 26, fontFamily: fonts.regular },
-  small: { fontSize: 14, lineHeight: 22, fontFamily: fonts.regular },
-};
+import { Press } from './native/press';
+import { useLanguage } from './store';
+import { brand, radius, space, type, useColors } from './theme';
 
 interface AppTextProps extends TextProps {
-  size?: keyof typeof SIZES;
+  size?: keyof typeof type;
   color?: string;
   center?: boolean;
 }
 
 /** Text that follows the app's language, whatever the phone's own direction is. */
 export function Text({ size = 'body', color, center, style, ...props }: AppTextProps) {
-  const { rtl } = useStore();
+  const { rtl } = useLanguage();
   const colors = useColors();
   return (
     <NativeText
@@ -42,7 +36,7 @@ export function Text({ size = 'body', color, center, style, ...props }: AppTextP
         props.accessibilityRole ?? (size === 'title' || size === 'heading' ? 'header' : undefined)
       }
       style={[
-        SIZES[size],
+        type[size],
         {
           color: color ?? colors.ink,
           textAlign: center ? 'center' : rtl ? 'right' : 'left',
@@ -54,29 +48,73 @@ export function Text({ size = 'body', color, center, style, ...props }: AppTextP
   );
 }
 
-export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
+interface PageProps {
+  children: ReactNode;
+  /** Stays in place under the content. */
+  footer?: ReactNode;
+  /** Set by screens without a native header, which already keeps clear of the notch. */
+  bare?: boolean;
+}
+
+/** A page that does not scroll by itself: for forms, which do. */
+export function Page({ children, footer, bare = Platform.OS === 'web' }: PageProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { rtl } = useStore();
-  const direction = rtl ? 'rtl' : 'ltr';
+  const { rtl } = useLanguage();
   return (
-    <View style={[styles.fill, { backgroundColor: colors.background, direction }]}>
-      <ScrollView
-        style={styles.fill}
-        keyboardShouldPersistTaps="handled"
-        automaticallyAdjustKeyboardInsets
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + space.l }]}
-      >
-        {children}
-      </ScrollView>
+    <KeyboardAvoidingView
+      enabled={footer != null && Platform.OS !== 'web'}
+      behavior="padding"
+      style={[
+        styles.fill,
+        {
+          backgroundColor: colors.background,
+          direction: rtl ? 'rtl' : 'ltr',
+          paddingTop: bare ? insets.top + space.m : 0,
+        },
+      ]}
+    >
+      {children}
       {footer ? (
         <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, space.m) }]}>
           {footer}
         </View>
       ) : null}
-    </View>
+    </KeyboardAvoidingView>
   );
 }
+
+export function Screen(props: PageProps & { onRefresh?: () => Promise<void> }) {
+  const { children, onRefresh, ...page } = props;
+  const [refreshing, setRefreshing] = useState(false);
+  const refresh = () => {
+    setRefreshing(true);
+    void onRefresh!()
+      .catch(() => undefined)
+      .finally(() => setRefreshing(false));
+  };
+  return (
+    <Page {...page}>
+      <ScrollView
+        style={styles.fill}
+        contentInsetAdjustmentBehavior="automatic"
+        keyboardShouldPersistTaps="handled"
+        refreshControl={
+          onRefresh && Platform.OS !== 'web' ? (
+            <RefreshControl refreshing={refreshing} onRefresh={refresh} />
+          ) : undefined
+        }
+        contentContainerStyle={styles.content}
+      >
+        {children}
+      </ScrollView>
+    </Page>
+  );
+}
+
+/** The name of a page. On phones the native header says it. */
+export const PageTitle = ({ children }: { children: string }) =>
+  Platform.OS === 'web' ? <Text size="title">{children}</Text> : null;
 
 export const Card = ({ style, ...props }: ViewProps) => {
   const colors = useColors();
@@ -103,7 +141,7 @@ interface ButtonProps {
 /** Shows that it is working, blocks a second tap, and says what went wrong. */
 export function Button({ label, onPress, kind = 'primary', disabled }: ButtonProps) {
   const colors = useColors();
-  const { t } = useStore();
+  const { t } = useLanguage();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const press = async () => {
@@ -135,25 +173,14 @@ export function Button({ label, onPress, kind = 'primary', disabled }: ButtonPro
           {error}
         </Text>
       ) : null}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ disabled: disabled || busy, busy }}
-        disabled={disabled || busy}
-        onPress={press}
-        style={({ pressed }) => [
-          styles.button,
-          { backgroundColor: fills[kind] },
-          { opacity: disabled ? 0.4 : pressed ? 0.75 : 1 },
-        ]}
-      >
-        {busy ? (
-          <ActivityIndicator color={color} />
-        ) : (
-          <Text size="strong" color={color} center>
-            {label}
-          </Text>
-        )}
-      </Pressable>
+      <Press
+        label={label}
+        onPress={() => void press()}
+        color={color}
+        fill={fills[kind]}
+        disabled={disabled ?? false}
+        busy={busy}
+      />
     </View>
   );
 }
@@ -211,7 +238,7 @@ export function Field({
   ...props
 }: TextInputProps & { label: string; suffix?: string }) {
   const colors = useColors();
-  const { rtl } = useStore();
+  const { rtl } = useLanguage();
   const [focused, setFocused] = useState(false);
   return (
     <View style={[styles.group, styles.stretch, style]}>
@@ -253,6 +280,7 @@ const styles = StyleSheet.create({
     maxWidth: 560,
     alignSelf: 'center',
     paddingHorizontal: space.l,
+    paddingTop: space.s,
     paddingBottom: space.xl,
     gap: space.l,
   },
@@ -266,13 +294,6 @@ const styles = StyleSheet.create({
   },
   card: { borderRadius: radius, borderWidth: 1, padding: space.l, gap: space.m },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.m },
-  button: {
-    minHeight: 54,
-    borderRadius: 27,
-    paddingHorizontal: space.l,
-    paddingVertical: space.s,
-    justifyContent: 'center',
-  },
   group: { gap: space.s },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
   choice: {
@@ -287,8 +308,8 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
     minHeight: 50,
-    fontFamily: fonts.regular,
-    fontSize: 17,
+    ...type.body,
+    lineHeight: undefined,
     // The frame around the field shows the focus instead.
     ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}),
   },

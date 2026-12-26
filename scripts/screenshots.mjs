@@ -90,10 +90,10 @@ await fresh.getByLabel('Height').fill('178');
 await fresh.getByLabel('Weight').fill('71,5');
 await shoot(fresh, 'body');
 await fresh.getByRole('button', { name: 'Next' }).click();
-await fresh.getByRole('checkbox', { name: 'Football' }).click();
-await shoot(fresh, 'training', 1000);
+await fresh.getByRole('switch', { name: 'Football' }).click();
+await shoot(fresh, 'training', 1500);
 await fresh.getByRole('button', { name: 'Next' }).click();
-await fresh.getByRole('checkbox', { name: 'Nuts' }).click();
+await fresh.getByRole('switch', { name: 'Nuts' }).click();
 await shoot(fresh, 'food');
 await fresh.getByRole('button', { name: 'Make my plan' }).click();
 await fresh.getByText('Ready to go').waitFor();
@@ -101,34 +101,72 @@ await fresh.getByText('Now · Breakfast').waitFor();
 await fresh.getByRole('button', { name: 'Eaten' }).click();
 await fresh.getByText('Now · Move').waitFor();
 await fresh.getByRole('button', { name: 'Start' }).click();
-await shoot(fresh, 'workout', 1000);
-await fresh.getByRole('button', { name: 'Round done' }).click();
-await fresh.getByRole('button', { name: 'Finish' }).click();
+await shoot(fresh, 'workout');
+// One exercise at a time, with a rest between rounds. Leaving halfway asks first.
+await fresh.getByRole('button', { name: 'Done' }).click();
+fresh.once('dialog', (dialog) => dialog.dismiss());
+await fresh.getByRole('button', { name: 'Close' }).click();
+let rested = false;
+for (let step = 0; step < 40; step++) {
+  if (await fresh.getByText('How was it?').isVisible()) break;
+  const skip = fresh.getByRole('button', { name: 'Skip' });
+  if (await skip.isVisible()) {
+    if (!rested) await shoot(fresh, 'rest');
+    rested = true;
+    await skip.click();
+  } else {
+    await fresh.getByRole('button', { name: /^(Done|Finish)$/ }).click();
+  }
+}
+if (!rested) problems.push('en: a session of several rounds has no rest');
 await fresh.getByRole('button', { name: 'Just right' }).click();
 await fresh.getByText('Besa7a! Well done.').waitFor();
 await shoot(fresh, 'well-done');
 await fresh.getByRole('button', { name: 'Close' }).click();
 await fresh.getByRole('button', { name: 'Undo' }).waitFor();
-await fresh.getByRole('checkbox', { name: /^Lunch/ }).click();
-await fresh.getByRole('button', { name: 'Dinner: Something else' }).click();
+const ticks = fresh.getByRole('checkbox', { name: /^Eaten/ });
+await ticks.nth(1).click();
+// Another dinner, picked from the pictures.
+await fresh.getByRole('button', { name: /^Dinner: / }).click();
+await fresh.getByText('Or have').waitFor();
+await shoot(fresh, 'meal');
+const dish = fresh.getByRole('heading').filter({ visible: true }).first();
+const dinner = await dish.textContent();
+// After "Eaten" come the other dishes.
+await fresh.getByRole('button').filter({ visible: true }).nth(1).click();
+await fresh.waitForTimeout(300);
+if ((await dish.textContent()) === dinner) {
+  problems.push('en: picking another dish changed nothing');
+}
+await fresh.getByRole('button', { name: 'Close' }).click();
 await fresh.waitForTimeout(500);
 await fresh.reload();
-await fresh.getByRole('checkbox', { name: /^Lunch/, checked: true }).waitFor();
+await ticks
+  .nth(1)
+  .and(fresh.getByRole('checkbox', { checked: true }))
+  .waitFor();
 // No connection: a tap still counts, and is sent once the network is back.
 await fresh.context().setOffline(true);
-await fresh.getByRole('checkbox', { name: /^Snack/ }).click();
+await ticks.nth(2).click();
 await fresh.getByText('No connection').waitFor();
 await fresh.context().setOffline(false);
 await fresh.getByRole('radio', { name: 'Great' }).click();
 await fresh.getByText('No connection').waitFor({ state: 'detached' });
 await fresh.reload();
-await fresh.getByRole('checkbox', { name: /^Snack/, checked: true }).waitFor();
+await ticks
+  .nth(2)
+  .and(fresh.getByRole('checkbox', { checked: true }))
+  .waitFor();
 await fresh.getByRole('tab', { name: 'Me' }).click();
 await fresh.getByRole('button', { name: 'Another app' }).click();
 await fresh.getByRole('button', { name: 'Make a key' }).click();
 await fresh.getByText('/v1/health').waitFor();
+await fresh.getByRole('button', { name: 'Back' }).click();
+await fresh.getByRole('button', { name: 'Keep my plan' }).click();
+await fresh.getByLabel('Password').waitFor();
+await fresh.getByRole('button', { name: 'Close' }).click();
+fresh.once('dialog', (dialog) => dialog.accept());
 await fresh.getByRole('button', { name: 'Delete everything' }).click();
-await fresh.getByRole('button', { name: 'Yes, delete' }).click();
 await fresh.getByRole('button', { name: 'Start' }).waitFor();
 
 // Five weeks in, with a watch, after a short night.
@@ -140,7 +178,7 @@ await page.getByRole('tab', { name: 'Shape' }).click();
 await page.getByText('Last 7 days').waitFor();
 await shoot(page, 'shape', 1060);
 await page.getByRole('tab', { name: 'Me' }).click();
-await shoot(page, 'me', 1300);
+await shoot(page, 'me', 1900);
 
 // The same person in each language: pictures for the website, plus two for the README.
 for (const [locale, tag] of Object.entries({

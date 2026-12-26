@@ -1,22 +1,17 @@
-import {
-  FEELS,
-  whatNow,
-  type DayPatch,
-  type Locale,
-  type Meal,
-  type Messages,
-  type Workout,
-} from '@besa7a/core';
+import { FEELS, otherDish, whatNow, type Meal, type Messages, type Workout } from '@besa7a/core';
 import { router } from 'expo-router';
 import { useCallback, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
-import { amount, dayName, fill, number, sleep } from '../../src/format';
-import { tapped } from '../../src/haptics';
-import { Icon, Mark, type IconName } from '../../src/icons';
-import { Exercise, Plate, useCalm } from '../../src/pictures';
-import { useStore } from '../../src/store';
-import { brand, radius, space, useColors } from '../../src/theme';
-import { Button, Card, Row, Screen, Text } from '../../src/ui';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { amount, dayName, fill, number, sleep } from '../../../src/format';
+import { tapped } from '../../../src/haptics';
+import { Icon, Mark, type IconName } from '../../../src/icons';
+import { dishName, servingFacts, ticked } from '../../../src/meals';
+import { Segments } from '../../../src/native/segments';
+import type { SegmentsProps } from '../../../src/native/types';
+import { Exercise, Plate, useCalm } from '../../../src/pictures';
+import { useStore } from '../../../src/store';
+import { brand, radius, space, useColors } from '../../../src/theme';
+import { Button, Card, Row, Screen, Text } from '../../../src/ui';
 
 export default function Today() {
   const { t, today, locale, offline, refresh } = useStore();
@@ -29,17 +24,22 @@ export default function Today() {
       </Screen>
     );
   }
+  const date = dayName(today.date, locale, 'long');
   return (
-    <Screen>
-      <Row>
-        <Mark size={44} />
-        <View style={styles.fill}>
-          <Text size="heading">{t.greeting}</Text>
-          <Text size="small" color={colors.muted}>
-            {dayName(today.date, locale, 'long')}
-          </Text>
-        </View>
-      </Row>
+    <Screen onRefresh={refresh}>
+      {Platform.OS === 'web' ? (
+        <Row>
+          <Mark size={44} />
+          <View style={styles.fill}>
+            <Text size="heading">{t.greeting}</Text>
+            <Text size="small" color={colors.muted}>
+              {date}
+            </Text>
+          </View>
+        </Row>
+      ) : (
+        <Text color={colors.muted}>{date}</Text>
+      )}
       {offline ? (
         <Text size="small" color={colors.muted} accessibilityLiveRegion="polite">
           {t.common.offline}
@@ -66,7 +66,7 @@ function NowCard() {
   let detail = t.now.allDoneBody;
   if (now.kind === 'meal') {
     title = dishName(now.meal, t);
-    detail = mealFacts(now.meal, t, locale);
+    detail = servingFacts(now.meal, t, locale);
   }
   if (now.kind === 'workout') {
     title = workoutTitle(workout, t);
@@ -83,9 +83,14 @@ function NowCard() {
         </Text>
       )}
       {now.kind === 'meal' ? (
-        <View style={styles.picture}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={title}
+          onPress={() => openMeal(now.meal)}
+          style={styles.picture}
+        >
           <Plate dish={now.meal.dish} size={210} />
-        </View>
+        </Pressable>
       ) : null}
       {now.kind === 'workout' && workout.items[0] ? (
         <View style={styles.picture}>
@@ -111,7 +116,7 @@ function NowMeal({ meal }: { meal: Meal }) {
       <Button
         kind="onDarkPlain"
         label={t.eat.swap}
-        onPress={() => update({ meals: { [meal.slot]: { dish: meal.next } } })}
+        onPress={() => update({ meals: { [meal.slot]: { dish: otherDish(meal) } } })}
       />
       <Button kind="onDark" label={t.eat.eaten} onPress={() => update(ticked(meal, true))} />
     </Row>
@@ -150,15 +155,14 @@ function Ready() {
           label={t.sleepTitle}
           options={SLEEPS.map(([value]) => ({ value, label: t.sleeps[value] }))}
           selected={null}
-          onPress={(value) => update({ sleepMinutes: new Map(SLEEPS).get(value) })}
+          onSelect={(value) => void update({ sleepMinutes: new Map(SLEEPS).get(value) })}
         />
       )}
       <Quick
         label={t.feelTitle}
         options={FEELS.map((value) => ({ value, label: t.feels[value] }))}
         selected={feel ?? null}
-        // A second tap takes it back.
-        onPress={(value) => update({ feel: feel === value ? null : value })}
+        onSelect={(value) => void update({ feel: value })}
       />
     </Card>
   );
@@ -172,50 +176,19 @@ const SLEEPS: ['bad' | 'short' | 'good', number][] = [
 ];
 
 /** One question, one tap, all answers in a row. */
-function Quick<T extends string>(props: {
-  label: string;
-  options: { value: T; label: string }[];
-  selected: T | null;
-  onPress: (value: T) => Promise<void>;
-}) {
+function Quick<T extends string>(props: SegmentsProps<T>) {
   const colors = useColors();
   return (
     <View style={styles.quick}>
       <Text size="small" color={colors.muted}>
         {props.label}
       </Text>
-      <Row style={styles.answers} accessibilityRole="radiogroup" accessibilityLabel={props.label}>
-        {props.options.map(({ value, label }) => {
-          const on = props.selected === value;
-          return (
-            <Pressable
-              key={value}
-              accessibilityRole="radio"
-              aria-checked={on}
-              onPress={() => {
-                tapped();
-                void props.onPress(value);
-              }}
-              style={[styles.answer, { backgroundColor: on ? colors.primary : colors.soft }]}
-            >
-              <Text size="small" center color={on ? colors.onPrimary : colors.ink}>
-                {label}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </Row>
+      <Segments {...props} />
     </View>
   );
 }
 
-const dishName = (meal: Meal, t: Messages) => t.dishes[meal.dish as keyof Messages['dishes']] ?? '';
-const mealFacts = (meal: Meal, t: Messages, locale: Locale) =>
-  `${t.portions[meal.portion]} · ${number(meal.kcal, locale)} ${t.common.kcal}`;
-/** The dish goes along, so the history keeps what was really eaten. */
-const ticked = (meal: Meal, eaten: boolean): DayPatch => ({
-  meals: { [meal.slot]: { eaten, dish: meal.dish } },
-});
+const openMeal = ({ slot }: Meal) => router.push({ pathname: '/meal/[slot]', params: { slot } });
 const workoutTitle = ({ kind, sports }: Workout, t: Messages) =>
   kind === 'sport' && sports[0] ? t.sports[sports[0]] : t.kinds[kind];
 
@@ -310,6 +283,7 @@ function Eat() {
   );
 }
 
+/** The row opens the meal, the circle ticks it. */
 function MealRow({ meal }: { meal: Meal }) {
   const { t, locale, update } = useStore();
   const colors = useColors();
@@ -317,22 +291,13 @@ function MealRow({ meal }: { meal: Meal }) {
   return (
     <Row>
       <Pressable
-        accessibilityRole="checkbox"
-        aria-checked={meal.eaten}
-        accessibilityLabel={`${t.slots[meal.slot]}: ${name}. ${t.eat.eaten}`}
-        onPress={() => {
-          tapped();
-          void update(ticked(meal, !meal.eaten));
-        }}
-        style={[styles.row, styles.fill]}
+        accessibilityRole="button"
+        accessibilityLabel={`${t.slots[meal.slot]}: ${name}`}
+        onPress={() => openMeal(meal)}
+        style={({ pressed }) => [styles.row, styles.fill, pressed && styles.pressed]}
       >
-        <View>
-          <View style={meal.eaten && styles.eaten}>
-            <Plate dish={meal.dish} size={76} />
-          </View>
-          <View style={styles.badge}>
-            <Tick on={meal.eaten} />
-          </View>
+        <View style={meal.eaten && styles.eaten}>
+          <Plate dish={meal.dish} size={76} />
         </View>
         <View style={styles.fill}>
           <Text size="small" color={colors.muted}>
@@ -340,23 +305,23 @@ function MealRow({ meal }: { meal: Meal }) {
           </Text>
           <Text size="strong">{name}</Text>
           <Text size="small" color={colors.muted}>
-            {mealFacts(meal, t, locale)}
+            {servingFacts(meal, t, locale)}
           </Text>
         </View>
       </Pressable>
-      {meal.eaten ? null : (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`${t.slots[meal.slot]}: ${t.eat.swap}`}
-          onPress={() => {
-            tapped();
-            void update({ meals: { [meal.slot]: { dish: meal.next } } });
-          }}
-          style={[styles.swap, { backgroundColor: colors.soft }]}
-        >
-          <Icon name="swap" color={colors.ink} size={20} />
-        </Pressable>
-      )}
+      <Pressable
+        accessibilityRole="checkbox"
+        aria-checked={meal.eaten}
+        accessibilityLabel={`${t.eat.eaten}: ${name}`}
+        hitSlop={8}
+        onPress={() => {
+          tapped();
+          void update(ticked(meal, !meal.eaten));
+        }}
+        style={styles.target}
+      >
+        <Tick on={meal.eaten} />
+      </Pressable>
     </Row>
   );
 }
@@ -390,34 +355,19 @@ const styles = StyleSheet.create({
   items: { gap: space.s },
   thumb: { backgroundColor: brand.aubergine, borderRadius: 12, overflow: 'hidden' },
   eaten: { opacity: 0.45 },
-  // The tick sits on the edge of the plate.
-  badge: { position: 'absolute', bottom: -6, end: -8 },
+  pressed: { opacity: 0.6 },
+  target: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   fill: { flex: 1, minWidth: 0 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.m },
   hero: { backgroundColor: brand.aubergine, borderRadius: radius, padding: space.l, gap: space.l },
   facts: { flexWrap: 'wrap', columnGap: space.l, rowGap: space.s },
   fact: { gap: space.s },
   quick: { gap: space.s },
-  answers: { gap: space.s },
-  answer: {
-    flex: 1,
-    minHeight: 44,
-    justifyContent: 'center',
-    borderRadius: 14,
-    paddingHorizontal: 4,
-  },
   tick: {
     width: 30,
     height: 30,
     borderRadius: 15,
     borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  swap: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },

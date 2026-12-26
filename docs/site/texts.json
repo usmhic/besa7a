@@ -61,11 +61,11 @@
         },
         {
           "title": "Train",
-          "text": "Four exercises, round by round. Say if it was easy or too hard, and the next one follows."
+          "text": "Four exercises, one at a time, with a timer for the rests. Say if it was easy or too hard, and the next one follows."
         },
         {
           "title": "Eat",
-          "text": "Everyday Moroccan food, sized for you. Tap to tick it, tap to swap it."
+          "text": "Everyday Moroccan food, sized for you. Tap a meal to see everything else it could be."
         },
         {
           "title": "See it grow",
@@ -283,11 +283,11 @@
         },
         {
           "title": "S’entraîner",
-          "text": "Quatre exercices, tour par tour. Dis si c’était facile ou trop dur, et la suite s’adapte."
+          "text": "Quatre exercices, un à la fois, avec un minuteur pour les pauses. Dis si c’était facile ou trop dur, et la suite s’adapte."
         },
         {
           "title": "Manger",
-          "text": "Des plats marocains de tous les jours, à ta mesure. Une touche pour cocher, une pour changer."
+          "text": "La cuisine marocaine de tous les jours, à ta mesure. Touche un repas pour voir tout ce qu’il pourrait être."
         },
         {
           "title": "Progresser",
@@ -505,11 +505,11 @@
         },
         {
           "title": "Entrenar",
-          "text": "Cuatro ejercicios, ronda a ronda. Di si fue fácil o demasiado duro y lo siguiente se adapta."
+          "text": "Cuatro ejercicios, de uno en uno, con un temporizador para los descansos. Di si fue fácil o muy duro, y el siguiente se adapta."
         },
         {
           "title": "Comer",
-          "text": "Comida marroquí de todos los días, a tu medida. Un toque para marcar y otro para cambiar."
+          "text": "Comida marroquí de cada día, a tu medida. Toca una comida para ver todo lo que podría ser."
         },
         {
           "title": "Mejorar",
@@ -723,11 +723,11 @@
         },
         {
           "title": "التمرين",
-          "text": "أربعة تمارين، جولة بعد جولة. قل إن كان سهلًا أو صعبًا جدًا، فيتكيّف ما بعده."
+          "text": "أربعة تمارين، واحدًا تلو الآخر، مع مؤقّت للاستراحة. قل إن كان سهلًا أو صعبًا جدًا، والتالي يتكيّف."
         },
         {
           "title": "الأكل",
-          "text": "أكل مغربي يومي على قدرك. لمسة للتأشير ولمسة للتغيير."
+          "text": "أكل مغربي يومي بمقدار يناسبك. اضغط على وجبة لترى كل ما يمكن أن يحلّ محلها."
         },
         {
           "title": "التقدّم",

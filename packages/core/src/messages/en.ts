@@ -91,7 +91,15 @@ export interface Messages {
     | 'recorded'
     | 'play'
     | 'pause'
-    | 'or',
+    | 'or'
+    | 'rest'
+    | 'skip'
+    | 'upNext'
+    | 'timer'
+    | 'leave'
+    | 'leaveBody'
+    | 'leaveYes'
+    | 'keepOn',
     string
   >;
   muscles: Record<Muscle, string>;
@@ -103,7 +111,7 @@ export interface Messages {
   sports: Record<Sport, string>;
   sleepTitle: string;
   sleeps: Record<'bad' | 'short' | 'good', string>;
-  eat: Record<'title' | 'swap' | 'eaten' | 'about' | 'estimates', string>;
+  eat: Record<'title' | 'swap' | 'eaten' | 'about' | 'estimates' | 'choose' | 'notEaten', string>;
   slots: Record<Slot, string>;
   portions: Record<Portion, string>;
   foodNotes: Record<FoodNote, string>;
@@ -274,6 +282,14 @@ export const en: Messages = {
     play: 'Show the movement',
     pause: 'Pause',
     or: 'or',
+    rest: 'Rest',
+    skip: 'Skip',
+    upNext: 'Next: {name}',
+    timer: 'Start the timer',
+    leave: 'Stop this workout?',
+    leaveBody: 'What you did in this session is not saved.',
+    leaveYes: 'Stop',
+    keepOn: 'Keep going',
   },
   muscles: {
     thighs: 'Thighs',
@@ -319,6 +335,8 @@ export const en: Messages = {
     title: 'Eat',
     swap: 'Something else',
     eaten: 'Eaten',
+    choose: 'Or have',
+    notEaten: 'Not eaten after all',
     about: 'About {kcal} kcal and {protein} g of protein today',
     estimates: 'Portions and calories are estimates.',
   },
@@ -364,7 +382,7 @@ export const en: Messages = {
     connect: 'Connect {source}',
     connected: 'Connected to {source}',
     sync: 'Sync now',
-    lastSync: 'Latest data: {date}',
+    lastSync: 'Latest data',
     nothing:
       'No data found yet. Check that your health app shares with {source}, and that Besa7a may read it.',
     phoneOnly:

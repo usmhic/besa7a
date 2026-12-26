@@ -1,20 +1,11 @@
 import type { Me, Messages, Profile, Today, Week, DayPatch } from '@besa7a/core';
 import { Platform } from 'react-native';
+import { ApiError } from './api-error';
 import type { DaySignals } from './health/types';
 
 /** On the web the API serves the app, so an empty address means "the same place". */
 export const BASE =
   process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'web' ? '' : 'http://localhost:4000');
-
-export class ApiError extends Error {
-  constructor(
-    /** 0 when the server could not be reached. */
-    readonly status: number,
-    readonly code: string,
-  ) {
-    super(code);
-  }
-}
 
 const TEXTS: Record<string, keyof Messages['errors']> = {
   network: 'network',
@@ -71,3 +62,4 @@ export const api = {
   sendHealth: (token: string, days: DaySignals[]) =>
     call<void>(token, 'PUT', '/v1/health', { days }),
 };
+export type Api = typeof api;

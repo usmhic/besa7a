@@ -2,13 +2,13 @@ import { localDate, mean, present, type Week } from '@besa7a/core';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { api } from '../../src/api';
-import { dayName, fill, number, sleep } from '../../src/format';
-import { Icon } from '../../src/icons';
-import { useStore } from '../../src/store';
-import { brand, radius, space, useColors } from '../../src/theme';
-import { Button, Card, Field, Row, Screen, Text, toNumber } from '../../src/ui';
-import { WeightLine } from '../../src/weight-line';
+import { api } from '../../../src/api';
+import { dayName, fill, number, sleep } from '../../../src/format';
+import { Icon } from '../../../src/icons';
+import { useStore } from '../../../src/store';
+import { brand, radius, space, useColors } from '../../../src/theme';
+import { Button, Card, Field, Row, Screen, Text, toNumber } from '../../../src/ui';
+import { WeightLine } from '../../../src/weight-line';
 
 export default function WeekScreen() {
   const { t, locale, token, today, update } = useStore();
@@ -55,7 +55,7 @@ export default function WeekScreen() {
   ];
 
   return (
-    <Screen>
+    <Screen onRefresh={load}>
       <View style={styles.hero}>
         <Text size="title" color={brand.lime}>
           {fill(t.week.level, { n: week.shape.level })}
@@ -117,7 +117,7 @@ export default function WeekScreen() {
             inputMode="decimal"
             maxLength={5}
           />
-          <View>
+          <View style={styles.save}>
             <Button
               label={t.common.save}
               disabled={!(toNumber(weight) >= 35 && toNumber(weight) <= 300)}
@@ -149,5 +149,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   fact: { justifyContent: 'space-between' },
+  save: { minWidth: 120 },
   add: { alignItems: 'flex-end', gap: space.s },
 });

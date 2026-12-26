@@ -1,0 +1,181 @@
+import { FieldGroup, Host } from '@expo/ui';
+import {
+  Column,
+  OutlinedTextField,
+  RadioButton,
+  Row,
+  Switch,
+  Text,
+  useNativeState,
+} from '@expo/ui/jetpack-compose';
+import {
+  clickable,
+  defaultMinSize,
+  fillMaxWidth,
+  selectable,
+  selectableGroup,
+  toggleable,
+  weight,
+} from '@expo/ui/jetpack-compose/modifiers';
+import type { ReactNode } from 'react';
+import { useColors } from '../theme';
+import { useLayoutDirection } from './host';
+import { SegmentRow } from './segments.android';
+import type {
+  ActionProps,
+  LineProps,
+  NumberFieldProps,
+  PickProps,
+  SectionProps,
+  ToggleProps,
+} from './types';
+
+/** The grouped cards of the Android settings. */
+export function Form({ children }: { children: ReactNode }) {
+  const colors = useColors();
+  return (
+    <Host style={{ flex: 1 }} layoutDirection={useLayoutDirection()} seedColor={colors.primary}>
+      <FieldGroup style={{ backgroundColor: colors.background }}>{children}</FieldGroup>
+    </Host>
+  );
+}
+
+export function Section({ title, footer, children }: SectionProps) {
+  const colors = useColors();
+  return (
+    <FieldGroup.Section title={title}>
+      {children}
+      {footer ? (
+        <FieldGroup.SectionFooter>
+          <Text color={colors.muted} style={{ typography: 'bodySmall' }}>
+            {footer}
+          </Text>
+        </FieldGroup.SectionFooter>
+      ) : null}
+    </FieldGroup.Section>
+  );
+}
+
+const Label = ({ children, color }: { children: string; color?: string }) => (
+  <Text color={color} style={{ typography: 'bodyLarge' }}>
+    {children}
+  </Text>
+);
+
+export function Pick<T extends string | number>(props: PickProps<T>) {
+  const colors = useColors();
+  if (!props.open) {
+    return (
+      <Column verticalArrangement={{ spacedBy: 8 }} modifiers={[fillMaxWidth()]}>
+        {props.label ? <Label>{props.label}</Label> : null}
+        <SegmentRow {...props} label={props.label ?? ''} />
+      </Column>
+    );
+  }
+  return (
+    <Column modifiers={[fillMaxWidth(), selectableGroup()]}>
+      {props.label ? <Label>{props.label}</Label> : null}
+      {props.options.map(({ value, label }) => (
+        <Row
+          key={value}
+          verticalAlignment="center"
+          horizontalArrangement={{ spacedBy: 12 }}
+          modifiers={[
+            fillMaxWidth(),
+            defaultMinSize({ minHeight: 52 }),
+            selectable(value === props.selected, () => props.onSelect(value), 'radioButton'),
+          ]}
+        >
+          <RadioButton
+            selected={value === props.selected}
+            colors={{ selectedColor: colors.primary }}
+          />
+          <Label>{label}</Label>
+        </Row>
+      ))}
+    </Column>
+  );
+}
+
+export function Toggle({ label, on, onChange }: ToggleProps) {
+  const colors = useColors();
+  return (
+    <Row
+      verticalAlignment="center"
+      modifiers={[
+        fillMaxWidth(),
+        defaultMinSize({ minHeight: 40 }),
+        toggleable(on, () => onChange(!on), { role: 'switch' }),
+      ]}
+    >
+      <Text style={{ typography: 'bodyLarge' }} modifiers={[weight(1)]}>
+        {label}
+      </Text>
+      <Switch
+        value={on}
+        colors={{ checkedTrackColor: colors.primary, checkedThumbColor: colors.onPrimary }}
+      />
+    </Row>
+  );
+}
+
+export function NumberField(props: NumberFieldProps) {
+  const colors = useColors();
+  const text = useNativeState(props.value);
+  return (
+    <OutlinedTextField
+      value={text}
+      onValueChange={props.onChange}
+      maxLength={props.maxLength}
+      singleLine
+      keyboardOptions={{ keyboardType: props.decimal ? 'decimal' : 'number', imeAction: 'next' }}
+      colors={{
+        focusedIndicatorColor: colors.primary,
+        focusedLabelColor: colors.primary,
+        cursorColor: colors.primary,
+      }}
+      modifiers={[fillMaxWidth()]}
+    >
+      <OutlinedTextField.Label>
+        <Text>{props.label}</Text>
+      </OutlinedTextField.Label>
+      <OutlinedTextField.Placeholder>
+        <Text>{props.placeholder}</Text>
+      </OutlinedTextField.Placeholder>
+      {props.suffix ? (
+        <OutlinedTextField.Suffix>
+          <Text>{props.suffix}</Text>
+        </OutlinedTextField.Suffix>
+      ) : null}
+    </OutlinedTextField>
+  );
+}
+
+export function Action({ label, onPress, danger, disabled }: ActionProps) {
+  const colors = useColors();
+  const color = disabled ? colors.muted : danger ? colors.danger : colors.primary;
+  return (
+    <Row
+      verticalAlignment="center"
+      modifiers={[
+        fillMaxWidth(),
+        defaultMinSize({ minHeight: 40 }),
+        ...(disabled ? [] : [clickable(() => void onPress())]),
+      ]}
+    >
+      <Label color={color}>{label}</Label>
+    </Row>
+  );
+}
+
+export function Line({ label, value }: LineProps) {
+  const colors = useColors();
+  return (
+    <Row verticalAlignment="center" modifiers={[fillMaxWidth(), defaultMinSize({ minHeight: 40 })]}>
+      <Text style={{ typography: 'bodyLarge' }} modifiers={[weight(1)]}>
+        {label}
+      </Text>
+      <Label color={colors.muted}>{value}</Label>
+    </Row>
+  );
+}

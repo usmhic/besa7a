@@ -105,6 +105,14 @@ export const es: Messages = {
     play: 'Ver el movimiento',
     pause: 'Pausa',
     or: 'o',
+    rest: 'Descanso',
+    skip: 'Saltar',
+    upNext: 'Después: {name}',
+    timer: 'Iniciar el temporizador',
+    leave: '¿Parar la sesión?',
+    leaveBody: 'Lo que has hecho en esta sesión no se guardará.',
+    leaveYes: 'Parar',
+    keepOn: 'Seguir',
   },
   muscles: {
     thighs: 'Muslos',
@@ -155,6 +163,8 @@ export const es: Messages = {
     title: 'Comer',
     swap: 'Otra cosa',
     eaten: 'Comido',
+    choose: 'O mejor',
+    notEaten: 'Al final no lo he comido',
     about: 'Unas {kcal} kcal y {protein} g de proteína hoy',
     estimates: 'Las porciones y las calorías son estimaciones.',
   },
@@ -200,7 +210,7 @@ export const es: Messages = {
     connect: 'Conectar {source}',
     connected: 'Conectado a {source}',
     sync: 'Sincronizar',
-    lastSync: 'Últimos datos: {date}',
+    lastSync: 'Últimos datos',
     nothing:
       'Aún no hay datos. Comprueba que tu app de salud comparte con {source} y que Besa7a puede leerlos.',
     phoneOnly:

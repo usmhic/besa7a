@@ -8,17 +8,27 @@ export type FoodNote =
 
 export type Portion = 'small' | 'normal' | 'large' | 'double';
 
-export interface Meal {
-  slot: Slot;
+/** A dish with the portion that fits this person and this meal. */
+export interface Serving {
   dish: string;
   portion: Portion;
   /** How much of a normal plate, in quarters. */
   plates: number;
   kcal: number;
   protein: number;
+}
+
+export interface Meal extends Serving {
+  slot: Slot;
   eaten: boolean;
-  /** The dish you get by tapping "something else". */
-  next: string;
+  /** Everything this meal could be, the chosen dish included. */
+  options: Serving[];
+}
+
+/** The dish you get by tapping "something else". */
+export function otherDish(meal: Meal): string {
+  const index = meal.options.findIndex((option) => option.dish === meal.dish);
+  return meal.options[(index + 1) % meal.options.length]!.dish;
 }
 
 export interface Food {
@@ -131,23 +141,22 @@ export function planFood(profile: Profile, today: Day, history: Day[]): Food {
   if (movedALot) shares.push(['extra', EXTRA_SNACK_KCAL] as const);
 
   const meals = shares.map(([slot, kcal]): Meal => {
-    const options = dishesFor(slot, profile.avoid);
+    const dishes = dishesFor(slot, profile.avoid);
     const log = today.meals[slot];
     const chosen = dishById(log?.dish);
-    let index = chosen ? options.findIndex((option) => option.id === chosen.id) : -1;
-    if (index < 0) index = pick(today.date, slot, options.length);
-    const dish = options[index]!;
-    const plates = Math.min(2.5, Math.max(0.5, Math.round((kcal / dish.kcal) * 4) / 4));
-    return {
-      slot,
-      dish: dish.id,
-      portion: portionName(plates),
-      plates,
-      kcal: Math.round((dish.kcal * plates) / 10) * 10,
-      protein: Math.round(dish.protein * plates),
-      eaten: log?.eaten ?? false,
-      next: options[(index + 1) % options.length]!.id,
-    };
+    let index = chosen ? dishes.findIndex((dish) => dish.id === chosen.id) : -1;
+    if (index < 0) index = pick(today.date, slot, dishes.length);
+    const options = dishes.map((dish): Serving => {
+      const plates = Math.min(2.5, Math.max(0.5, Math.round((kcal / dish.kcal) * 4) / 4));
+      return {
+        dish: dish.id,
+        portion: portionName(plates),
+        plates,
+        kcal: Math.round((dish.kcal * plates) / 10) * 10,
+        protein: Math.round(dish.protein * plates),
+      };
+    });
+    return { slot, ...options[index]!, eaten: log?.eaten ?? false, options };
   });
 
   return {

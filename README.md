@@ -7,7 +7,7 @@
 
 **Get in shape without thinking about it.** Besa7a tells you what to train and what to eat, right now.
 
-[Website](https://usmhic.github.io/besa7a/) · [Guide](docs/guide.md) · [How it decides](docs/how-it-decides.md) · [Licence](#licence)
+[Website](https://usmhic.github.io/besa7a/) · [Guide](docs/guide.md) · [Architecture](docs/architecture.md) · [How it decides](docs/how-it-decides.md) · [Licence](#licence)
 
 _Besa7a_ (بصحّة, "with health") is what you say in Morocco to someone who has just eaten, or just
 trained. The app does the same two things.
@@ -19,12 +19,14 @@ trained. The app does the same two things.
 ## What it does
 
 - **It says what now.** Breakfast, workout, lunch: one thing at a time, on top of the screen.
+- **One exercise at a time**, big enough to read with the phone on the floor, with a timer for planks and rests.
+- **Feels at home on your phone.** Real iPhone and Android controls, not a website in a frame.
 - **Gym first.** Two to five full-body sessions a week, or at home. No fixed weekdays: miss a day and you
   do the next one. Say "easy", "just right" or "too hard" and the next one follows.
 - **Every exercise and meal in pictures.** 3D movements that play on a tap, with the working muscles lit up, and a
   full plate for every dish.
 - **Your sports in between.** Pick football, padel, swimming and others; they fill free days and count.
-- **Food without counting.** Everyday Moroccan meals, sized for you. Tap to tick, tap to swap, leave out
+- **Food without counting.** Everyday Moroccan meals, sized for you. Tap a meal to see everything else it could be, leave out
   what you don't eat. Fasting mode turns meals into ftour, dinner and suhoor.
 - **You see it grow.** Every session brings the next level closer. A week off takes nothing away.
 - **It adjusts to your day.** After a short night the workout is lighter, and it says why. Tell it with one
@@ -57,6 +59,7 @@ docs/           The guide, the rules, the brand, and the project page (docs/site
 ```
 
 - [Guide](docs/guide.md): develop, run on a phone, settings, API, put it on a server
+- [Architecture](docs/architecture.md): how it is built, and how far it goes
 - [How it decides](docs/how-it-decides.md): every rule, in plain words
 - [Brand](docs/brand.md)
 - [AGENTS.md](AGENTS.md): short version for AI assistants and people in a hurry

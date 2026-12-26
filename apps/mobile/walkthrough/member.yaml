@@ -1,0 +1,68 @@
+# Five weeks in, with a watch: a session from start to end, then the same app in Arabic.
+appId: ma.besa7a.app
+name: Five weeks in
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible: 'I already have an account'
+    timeout: 60000
+- tapOn: 'I already have an account'
+- tapOn: 'Email'
+- inputText: 'demo@besa7a.test'
+- tapOn: 'Password'
+- inputText: ${PASSWORD}
+- hideKeyboard:
+    optional: true
+- tapOn:
+    text: 'Sign in'
+    index: 1
+- extendedWaitUntil:
+    visible: 'Take it lighter'
+    timeout: 30000
+- takeScreenshot: 20-today
+- scrollUntilVisible:
+    element: 'Start'
+    direction: DOWN
+- takeScreenshot: 21-move
+- tapOn: 'Start'
+- assertVisible: 'Round 1 of .*'
+- takeScreenshot: 22-exercise
+- repeat:
+    while:
+      notVisible: 'Skip'
+    times: 10
+    commands:
+      - tapOn: 'Done'
+- takeScreenshot: 23-rest
+- tapOn: 'Skip'
+- repeat:
+    while:
+      notVisible: 'How was it?'
+    times: 20
+    commands:
+      - tapOn: 'Done|Finish|Skip'
+- takeScreenshot: 24-how-was-it
+- tapOn: 'Just right'
+- assertVisible: 'Besa7a! Well done.'
+- tapOn: 'Close'
+- tapOn: 'Shape'
+- assertVisible: 'Last 7 days'
+- takeScreenshot: 25-shape
+- tapOn: 'Me'
+- tapOn: 'Change my plan'
+- assertVisible: 'Goal'
+- takeScreenshot: 26-plan
+- back:
+    label: Android's back button
+    optional: true
+- launchApp
+- tapOn: 'Me'
+- scrollUntilVisible:
+    element: 'العربية'
+    direction: DOWN
+- tapOn: 'العربية'
+- takeScreenshot: 27-me-ar
+- tapOn: 'اليوم'
+- takeScreenshot: 28-today-ar

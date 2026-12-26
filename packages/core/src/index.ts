@@ -3,6 +3,7 @@ export * from './dates';
 export * from './signals';
 export * from './readiness';
 export * from './workout';
+export * from './session';
 export * from './dishes';
 export * from './food';
 export * from './partner';

@@ -7,6 +7,7 @@ import {
   LOCALES,
   mean,
   MESSAGES,
+  otherDish,
   planFood,
   planToday,
   planWeek,
@@ -18,6 +19,8 @@ import {
   weightTrend,
   type Day,
   type Effort,
+  secondsOf,
+  sessionSteps,
   shapeOf,
   type Profile,
   type Sport,
@@ -286,8 +289,9 @@ describe('food', () => {
   });
   it('swaps a dish and keeps the swap', () => {
     const lunch = plan().meals[1]!;
-    const swapped = plan({}, { meals: { lunch: { dish: lunch.next, eaten: true } } }).meals[1]!;
-    expect(swapped).toMatchObject({ dish: lunch.next, eaten: true });
+    const swapped = plan({}, { meals: { lunch: { dish: otherDish(lunch), eaten: true } } })
+      .meals[1]!;
+    expect(swapped).toMatchObject({ dish: otherDish(lunch), eaten: true });
   });
   it('serves ftour and suhoor while fasting', () => {
     const slots = plan({ fasting: true }).meals.map((meal) => meal.slot);
@@ -342,5 +346,49 @@ describe('messages', () => {
       : Object.values(value as object).flatMap(placeholders);
   it.each(LOCALES)('%s keeps every placeholder', (locale) => {
     expect(placeholders(MESSAGES[locale])).toEqual(placeholders(MESSAGES.en));
+  });
+});
+
+describe('a session, one thing at a time', () => {
+  const workout = Array.from({ length: 7 }, (_, i) =>
+    planToday({ ...profile, place: 'gym' }, addDays(DATE, i), []),
+  )
+    .map((day) => day.workout)
+    .find(({ kind }) => kind === 'strength')!;
+  const steps = sessionSteps({ ...workout, rounds: 2 });
+  it('goes through every round with a rest in between, and never ends on a rest', () => {
+    const { items, finisher } = workout;
+    const exercises = steps.filter((step) => step.kind === 'exercise');
+    expect(exercises).toHaveLength(items.length * 2 + (finisher ? 1 : 0));
+    expect(steps.filter((step) => step.kind === 'rest')).toHaveLength(finisher ? 2 : 1);
+    expect(steps[0]!.kind).toBe('exercise');
+    expect(steps.at(-1)!.kind).toBe('exercise');
+  });
+  it('knows what can be timed', () => {
+    const item = { id: 'plank', eachSide: false, heavier: false, loaded: false } as const;
+    expect(secondsOf({ ...item, amount: 30, unit: 'seconds' })).toBe(30);
+    expect(secondsOf({ ...item, amount: 5, unit: 'minutes' })).toBe(300);
+    expect(secondsOf({ ...item, amount: 10, unit: 'reps' })).toBeNull();
+  });
+});
+
+describe('meal options', () => {
+  it('offers only what someone eats, each with its own portion', () => {
+    for (const meal of planFood(
+      { ...profile, avoid: ['meat', 'nuts'] },
+      { date: DATE, meals: {} },
+      [],
+    ).meals) {
+      expect(meal.options.map(({ dish }) => dish)).toEqual(
+        dishesFor(meal.slot, ['meat', 'nuts']).map(({ id }) => id),
+      );
+      expect(meal.options).toContainEqual({
+        dish: meal.dish,
+        portion: meal.portion,
+        plates: meal.plates,
+        kcal: meal.kcal,
+        protein: meal.protein,
+      });
+    }
   });
 });

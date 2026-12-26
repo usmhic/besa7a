@@ -11,9 +11,11 @@ Before adding a screen, a setting or a dependency, look for the version without 
 - `packages/core`: all decisions (`readiness.ts`, `workout.ts`, `food.ts`, `partner.ts`, `now.ts`,
   `shape.ts`), validation
   (`types.ts`) and every text (`messages/`). Pure functions: no clock, no network, no storage.
-- `apps/api`: `app.ts` has the routes, `store.ts` every query, `migrations/` the schema.
+- `apps/api`: `routes/`, `store.ts` with every query, `migrations/` the schema. It keeps nothing in memory that matters:
+  several copies run at once.
 - `apps/mobile`: `app/` has the screens, `src/health/` reads health apps (one file per platform),
-  `src/store.tsx` holds the state and the offline queue.
+  `src/state/partner.ts` has the state and the outbox, without React, `src/native/` the phone's own controls: one
+  interface, one file per platform. Use those before drawing a control. See `docs/architecture.md`.
 - `scripts/pictures`: makes the 3D pictures of exercises and dishes. A new one needs its picture, showing no
   ingredient that the dish does not have: people have allergies.
 

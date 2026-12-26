@@ -1,9 +1,11 @@
-import { addDays, type Profile, type Today } from '@besa7a/core';
+import { addDays, otherDish, type Profile, type Today } from '@besa7a/core';
 import type { FastifyInstance, InjectOptions } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app';
 import { connect, migrate, type Db } from '../src/db';
+import { sweep } from '../src/limits';
+import { hashToken } from '../src/secrets';
 
 const url = process.env.DATABASE_URL ?? 'postgresql://besa7a@localhost:5432/besa7a';
 const today = new Date().toISOString().slice(0, 10);
@@ -20,7 +22,13 @@ const profile: Profile = {
   avoid: ['meat'],
   fasting: false,
 };
-const settings = { WEB_DIR: '', CORS_ORIGINS: '', AUTH_RATE_LIMIT: 1000, TRUST_PROXY: false };
+const settings = {
+  WEB_DIR: '',
+  CORS_ORIGINS: '',
+  AUTH_RATE_LIMIT: 1000,
+  RATE_LIMIT: 1000,
+  TRUST_PROXY: false,
+};
 
 let db: Db;
 let app: FastifyInstance;
@@ -78,11 +86,11 @@ describe('a day', () => {
     const token = await person();
     const lunch = (await plan(token)).food.meals[1]!;
     const patch = (body: object) => call(token, 'PATCH', `/v1/days/${today}`, body);
-    await patch({ meals: { lunch: { dish: lunch.next } } });
+    await patch({ meals: { lunch: { dish: otherDish(lunch) } } });
     await patch({ meals: { lunch: { eaten: true }, dinner: { eaten: true } } });
     const reply = await patch({ workout: { kind: 'strength', effort: 'right' }, feel: 'great' });
     const after: Today = reply.json();
-    expect(after.food.meals[1]).toMatchObject({ dish: lunch.next, eaten: true });
+    expect(after.food.meals[1]).toMatchObject({ dish: otherDish(lunch), eaten: true });
     expect(after.food.meals[3]!.eaten).toBe(true);
     expect(after.workout.done).toBe('right');
     const undone: Today = (await patch({ workout: null })).json();
@@ -204,16 +212,52 @@ describe('account', () => {
     expect((await call(token, 'DELETE', '/v1/me')).statusCode).toBe(204);
     expect((await call(token, 'GET', '/v1/me')).statusCode).toBe(401);
   });
-  it('slows down guessing', async () => {
-    const strict = await buildApp({ ...settings, AUTH_RATE_LIMIT: 2 }, db);
-    const payload = { email: 'a@b.test', password: 'guess-guess' };
-    const codes = [];
-    for (let i = 0; i < 3; i++) {
-      codes.push(
-        (await strict.inject({ method: 'POST', url: '/v1/sessions', payload })).statusCode,
-      );
-    }
-    expect(codes).toEqual([401, 401, 429]);
-    await strict.close();
+  it('slows down guessing, however many copies of the API are running', async () => {
+    const strict = { ...settings, AUTH_RATE_LIMIT: 2 };
+    const copies = [await buildApp(strict, db), await buildApp(strict, db)];
+    // An address of its own: the count is in the database, with everyone else's.
+    const remoteAddress = `10.${randomUUID()
+      .match(/[0-9a-f]{2}/g)!
+      .slice(0, 3)
+      .map((hex) => parseInt(hex, 16))
+      .join('.')}`;
+    const guess = async (turn: number) =>
+      (
+        await copies[turn % 2]!.inject({
+          method: 'POST',
+          url: '/v1/sessions',
+          remoteAddress,
+          payload: { email: 'a@b.test', password: 'guess-guess' },
+        })
+      ).statusCode;
+    expect([await guess(0), await guess(1), await guess(2)]).toEqual([401, 401, 429]);
+    await db.query("UPDATE attempts SET until = now() - interval '1 second'");
+    expect(await guess(3)).toBe(401);
+    await Promise.all(copies.map((copy) => copy.close()));
+  });
+
+  it('counts requests per person, not per address: phones share those', async () => {
+    const small = await buildApp({ ...settings, RATE_LIMIT: 2 }, db);
+    const [one, two] = [await person(), await person()];
+    const me = async (token: string) =>
+      (await small.inject({ url: '/v1/me', headers: { authorization: `Bearer ${token}` } }))
+        .statusCode;
+    expect([await me(one), await me(one), await me(one)]).toEqual([200, 200, 429]);
+    expect(await me(two)).toBe(200);
+    await small.close();
+  });
+
+  it('cleans up what no longer counts, and nothing else', async () => {
+    const token = await person();
+    const old = await person();
+    const { rows } = await db.query(
+      `UPDATE sessions SET used_on = current_date - 180 WHERE token_hash = $1 RETURNING account_id`,
+      [hashToken(old)],
+    );
+    expect(rows).toHaveLength(1);
+    await sweep(db);
+    expect((await call(old, 'GET', '/v1/me')).statusCode).toBe(401);
+    expect((await call(token, 'GET', '/v1/me')).statusCode).toBe(200);
+    await db.query('DELETE FROM accounts WHERE id = $1', [rows[0].account_id]);
   });
 });
