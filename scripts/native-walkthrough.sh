@@ -7,6 +7,14 @@ curl --silent --show-error --fail --location --output "$RUNNER_TEMP/maestro.zip"
   "https://github.com/mobile-dev-inc/maestro/releases/download/cli-$MAESTRO_VERSION/maestro.zip"
 unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
 mkdir -p walkthrough && cd walkthrough
+# Maestro can miss its first launch while a phone that just started is still busy, so it warms up first.
+printf 'appId: ma.besa7a.app\n---\n- launchApp\n' > warm-up.yaml
+for try in 1 2 3; do
+  "$RUNNER_TEMP/maestro/bin/maestro" test --debug-output "debug-warm-up-$try" --flatten-debug-output \
+    warm-up.yaml && break
+  tail -n 30 "debug-warm-up-$try/maestro.log" | cut -c 1-400
+  sleep 15
+done
 failed=0
 for walk in new member; do
   "$RUNNER_TEMP/maestro/bin/maestro" test --env PASSWORD="$SEED_DEMO_PASSWORD" \
@@ -14,7 +22,7 @@ for walk in new member; do
 done
 # Why the app closed, if it did.
 if command -v adb > /dev/null; then
-  adb logcat -b crash -d | tail -n 60
+  adb logcat -b crash -d | tail -n 150
 else
   find ~/Library/Logs/DiagnosticReports -name '*.ips' -exec head -c 6000 {} \; 2> /dev/null
 fi
