@@ -19,6 +19,10 @@ name: Five weeks in
 - extendedWaitUntil:
     visible: 'Take it lighter'
     timeout: 30000
+# The iPhone offers to keep the password.
+- tapOn:
+    text: 'Not Now'
+    optional: true
 - takeScreenshot: 20-today
 - scrollUntilVisible:
     element: 'Start'
