@@ -11,11 +11,11 @@ Before adding a screen, a setting or a dependency, look for the version without 
 - `packages/core`: all decisions (`readiness.ts`, `workout.ts`, `food.ts`, `partner.ts`, `now.ts`,
   `shape.ts`), validation
   (`types.ts`) and every text (`messages/`). Pure functions: no clock, no network, no storage.
-  `art/` draws the exercises and dishes from code; a new one needs its drawing (and no ingredient that
-  the dish does not list: people have allergies).
 - `apps/api`: `app.ts` has the routes, `store.ts` every query, `migrations/` the schema.
 - `apps/mobile`: `app/` has the screens, `src/health/` reads health apps (one file per platform),
   `src/store.tsx` holds the state and the offline queue.
+- `scripts/pictures`: makes the 3D pictures of exercises and dishes. A new one needs its picture, showing no
+  ingredient that the dish does not have: people have allergies.
 
 ## Commands
 

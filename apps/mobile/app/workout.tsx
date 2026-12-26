@@ -1,4 +1,4 @@
-import { EFFORTS, musclesOf, type ExerciseId, type ExerciseItem } from '@besa7a/core';
+import { EFFORTS, MOVES, type ExerciseId, type ExerciseItem } from '@besa7a/core';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -129,16 +129,12 @@ function ExerciseCard(props: {
         onPress={onPlay}
         style={styles.stage}
       >
-        <Exercise id={item.id} height={190} playing={playing} onEnd={onEnd} />
-        <View style={styles.play}>
+        <Exercise id={item.id} playing={playing} onEnd={onEnd} />
+        <Row style={styles.caption}>
+          <Text size="small" color={brand.lime} style={styles.muscles}>
+            {MOVES[item.id].muscles.map((muscle) => t.muscles[muscle]).join(' · ')}
+          </Text>
           <Icon name={playing ? 'pause' : 'play'} color={brand.lime} />
-        </View>
-        <Row style={styles.muscles}>
-          {musclesOf(item.id).map((muscle) => (
-            <Text key={muscle} size="small" color={brand.lime}>
-              {t.muscles[muscle]}
-            </Text>
-          ))}
         </Row>
       </Pressable>
       <Text size="heading">{name}</Text>
@@ -159,6 +155,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     marginBottom: space.m,
   },
-  play: { position: 'absolute', top: 12, end: 12 },
-  muscles: { position: 'absolute', top: 12, start: 14, columnGap: 10, flexWrap: 'wrap', end: 48 },
+  caption: { paddingHorizontal: 14, paddingBottom: 12 },
+  muscles: { flex: 1 },
 });

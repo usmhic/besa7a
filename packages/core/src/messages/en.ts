@@ -1,4 +1,4 @@
-import type { Muscle } from '../art/figure';
+import type { Muscle } from '../moves';
 import type { DISHES } from '../dishes';
 import type { FoodNote, Portion } from '../food';
 import type { ReadinessLevel, ReadinessReason } from '../readiness';

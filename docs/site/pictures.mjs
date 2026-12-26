@@ -1,40 +1,45 @@
-// The app's own drawings as SVG files: exercises that move, and dishes.
-import {
-  drawDish,
-  drawExercise,
-  PLATE_SIZE,
-  secondsOf,
-  STILL,
-  viewOf,
-} from '../../packages/core/src/index.ts';
+// The app's own pictures: the dishes, and a few exercises that move.
+import { cp, mkdir } from 'node:fs/promises';
+import sharp from 'sharp';
+import { MOVES } from '../../packages/core/src/index.ts';
+import { frames, SHEET } from '../../scripts/pictures/sheet.mjs';
 
-const FRAMES = 16;
+const assets = new URL('../../apps/mobile/assets/', import.meta.url);
 
-function path({ fill = 'none', stroke, width }, d, animation = '') {
-  const line = stroke ? ` stroke="${stroke}" stroke-width="${width}"` : '';
-  return `<path d="${d}" fill="${fill}"${line}>${animation}</path>`;
+export async function copyPictures(dist, exercises) {
+  await cp(new URL('dishes/', assets), new URL('img/dishes/', dist), { recursive: true });
+  await mkdir(new URL('img/exercises/', dist), { recursive: true });
+  await Promise.all(exercises.map((id) => exercise(dist, id)));
 }
-const svg = (view, content) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view.join(' ')}" width="${view[2]}" height="${view[3]}" stroke-linecap="round" stroke-linejoin="round">${content}</svg>`;
 
-export const dishSvg = (id) =>
-  svg(
-    [0, 0, PLATE_SIZE, PLATE_SIZE],
-    drawDish(id)
-      .map((shape) => path(shape, shape.d))
-      .join(''),
+/** A still, and the sheet of the app as one picture that moves there and back. */
+async function exercise(dist, id) {
+  const from = (name) => new URL(`exercises/${name}.webp`, assets).pathname;
+  const to = (name) => new URL(`img/exercises/${name}.webp`, dist).pathname;
+  await cp(from(id), to(`${id}-still`));
+  const { width, height, columns } = SHEET;
+  const sheet = await sharp(from(`${id}-moves`)).toBuffer();
+  const pictures = await Promise.all(
+    Array.from({ length: frames(id) }, (_, i) =>
+      sharp(sheet)
+        .extract({
+          left: (i % columns) * width,
+          top: Math.floor(i / columns) * height,
+          width,
+          height,
+        })
+        .resize(420)
+        .png()
+        .toBuffer(),
+    ),
   );
-
-/** Only what moves is animated. The first frame is the still position. */
-export function exerciseSvg(id, moves) {
-  const at = (i) => drawExercise(id, (STILL + i / FRAMES) % 1);
-  const frames = Array.from({ length: moves ? FRAMES + 1 : 1 }, (_, i) => at(i));
-  const shapes = frames[0].map((shape, i) => {
-    const values = frames.map((frame) => frame[i].d);
-    const animation = values.every((d) => d === shape.d)
-      ? ''
-      : `<animate attributeName="d" dur="${secondsOf(id)}s" repeatCount="indefinite" values="${values.join(';')}"/>`;
-    return path(shape, shape.d, animation);
-  });
-  return svg(viewOf(id), shapes.join(''));
+  // Slower at both ends: the time between two pictures follows a cosine.
+  const last = pictures.length - 1;
+  const at = (i) => (Math.acos(1 - (2 * i) / last) / Math.PI) * (MOVES[id].seconds * 500);
+  const there = pictures.slice(0, last).map((_, i) => Math.round(at(i + 1) - at(i)));
+  const order = [...pictures, ...pictures.slice(1, last).reverse()];
+  const delay = [...there, ...there.toReversed()];
+  await sharp(order, { join: { animated: true } })
+    .webp({ quality: 58, delay, loop: 0, effort: 4 })
+    .toFile(to(id));
 }

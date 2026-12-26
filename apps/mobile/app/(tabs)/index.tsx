@@ -84,11 +84,13 @@ function NowCard() {
       )}
       {now.kind === 'meal' ? (
         <View style={styles.picture}>
-          <Plate dish={now.meal.dish} size={150} />
+          <Plate dish={now.meal.dish} size={210} />
         </View>
       ) : null}
       {now.kind === 'workout' && workout.items[0] ? (
-        <Exercise id={workout.items[0].id} height={150} playing={!calm && moving} onEnd={stop} />
+        <View style={styles.picture}>
+          <Exercise id={workout.items[0].id} width={270} playing={!calm && moving} onEnd={stop} />
+        </View>
       ) : null}
       <View>
         <Text size="title" color={brand.lime}>
@@ -263,7 +265,7 @@ function Move() {
           {workout.items.map((item) => (
             <Row key={item.id}>
               <View style={styles.thumb}>
-                <Exercise id={item.id} width={64} height={50} />
+                <Exercise id={item.id} width={76} />
               </View>
               <Text size="small" color={colors.muted} style={styles.fill}>
                 {strength
@@ -326,7 +328,7 @@ function MealRow({ meal }: { meal: Meal }) {
       >
         <View>
           <View style={meal.eaten && styles.eaten}>
-            <Plate dish={meal.dish} size={66} />
+            <Plate dish={meal.dish} size={76} />
           </View>
           <View style={styles.badge}>
             <Tick on={meal.eaten} />
