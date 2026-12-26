@@ -12,6 +12,12 @@ for walk in new member; do
   "$RUNNER_TEMP/maestro/bin/maestro" test --env PASSWORD="$SEED_DEMO_PASSWORD" \
     --debug-output "debug-$walk" --flatten-debug-output "../apps/mobile/walkthrough/$walk.yaml" || failed=1
 done
+# Why the app closed, if it did.
+if command -v adb > /dev/null; then
+  adb logcat -b crash -d | tail -n 60
+else
+  find ~/Library/Logs/DiagnosticReports -name '*.ips' -exec head -c 6000 {} \; 2> /dev/null
+fi
 # A small contact sheet in the log, for those who cannot download the artifact.
 python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" install --quiet pillow
 "$RUNNER_TEMP/py/bin/python" ../scripts/contact-sheet.py . || true

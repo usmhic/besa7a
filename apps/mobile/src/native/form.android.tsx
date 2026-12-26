@@ -1,6 +1,7 @@
 import { FieldGroup, Host } from '@expo/ui';
 import {
   Column,
+  LazyColumn,
   OutlinedTextField,
   RadioButton,
   Row,
@@ -9,8 +10,10 @@ import {
   useNativeState,
 } from '@expo/ui/jetpack-compose';
 import {
+  background,
   clickable,
   defaultMinSize,
+  fillMaxSize,
   fillMaxWidth,
   selectable,
   selectableGroup,
@@ -30,12 +33,21 @@ import type {
   ToggleProps,
 } from './types';
 
-/** The grouped cards of the Android settings. */
+/**
+ * The grouped cards of the Android settings. Not `FieldGroup` itself: it only knows the sections written
+ * directly inside it, and ours come in components such as `TrainFields`.
+ */
 export function Form({ children }: { children: ReactNode }) {
   const colors = useColors();
   return (
     <Host style={{ flex: 1 }} layoutDirection={useLayoutDirection()} seedColor={colors.primary}>
-      <FieldGroup style={{ backgroundColor: colors.background }}>{children}</FieldGroup>
+      <LazyColumn
+        verticalArrangement={{ spacedBy: 24 }}
+        contentPadding={{ start: 16, end: 16, top: 16, bottom: 16 }}
+        modifiers={[fillMaxSize(), background(colors.background)]}
+      >
+        {children}
+      </LazyColumn>
     </Host>
   );
 }
