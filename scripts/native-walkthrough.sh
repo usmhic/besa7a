@@ -21,7 +21,7 @@ for walk in new member; do
     --debug-output "debug-$walk" --flatten-debug-output "../apps/mobile/walkthrough/$walk.yaml" || failed=1
 done
 # Why the app closed, if it did.
-if command -v adb > /dev/null; then
+if [ "$(uname)" = Linux ]; then
   adb logcat -b crash -d | tail -n 150
 else
   find ~/Library/Logs/DiagnosticReports -name '*.ips' -exec head -c 6000 {} \; 2> /dev/null

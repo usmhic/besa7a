@@ -1,3 +1,4 @@
+import { reloadAppAsync } from 'expo';
 import {
   isRtl,
   localDate,
@@ -18,7 +19,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
-import { AppState, Platform } from 'react-native';
+import { AppState, I18nManager, Platform } from 'react-native';
 import { api, type Credentials } from './api';
 import { health } from './health';
 import { Partner, type PartnerState } from './state/partner';
@@ -90,7 +91,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       rtl,
       setLocale(next) {
         setLocale(next);
-        void storage.write('locale', next);
+        const saved = storage.write('locale', next);
+        // Phones lay out headers and tabs when the app starts: turn it around and start again.
+        if (Platform.OS !== 'web' && I18nManager.isRTL !== isRtl(next)) {
+          I18nManager.allowRTL(isRtl(next));
+          I18nManager.forceRTL(isRtl(next));
+          void saved.then(() => reloadAppAsync('layout direction'));
+        }
       },
     }),
     [locale, rtl],

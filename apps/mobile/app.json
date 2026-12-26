@@ -38,7 +38,7 @@
       "favicon": "./assets/favicon.png"
     },
     "extra": {
-      "supportsRTL": false
+      "supportsRTL": true
     },
     "plugins": [
       "expo-router",

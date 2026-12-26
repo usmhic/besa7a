@@ -39,7 +39,8 @@ export function Text({ size = 'body', color, center, style, ...props }: AppTextP
         type[size],
         {
           color: color ?? colors.ink,
-          textAlign: center ? 'center' : rtl ? 'right' : 'left',
+          // Phones read 'left' as the side where a line starts; browsers do not.
+          textAlign: center ? 'center' : rtl && Platform.OS === 'web' ? 'right' : 'left',
           writingDirection: rtl ? 'rtl' : 'ltr',
         },
         style,

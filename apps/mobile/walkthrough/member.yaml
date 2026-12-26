@@ -19,10 +19,18 @@ name: Five weeks in
 - extendedWaitUntil:
     visible: 'Take it lighter'
     timeout: 30000
-# The iPhone offers to keep the password.
-- tapOn:
-    text: 'Not Now'
-    optional: true
+# The iPhone offers to keep the password, a moment later.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: 'Not Now'
+          timeout: 15000
+          optional: true
+      - tapOn:
+          text: 'Not Now'
+          optional: true
 - takeScreenshot: 20-today
 - scrollUntilVisible:
     element: 'Start'
@@ -65,6 +73,11 @@ name: Five weeks in
     element: 'العربية'
     direction: DOWN
 - tapOn: 'العربية'
-- takeScreenshot: 27-me-ar
-- tapOn: 'اليوم'
-- takeScreenshot: 28-today-ar
+# The app turns around and starts again.
+- extendedWaitUntil:
+    visible: 'خفّف اليوم'
+    timeout: 60000
+- takeScreenshot: 27-today-ar
+- tapOn: 'أنا'
+- waitForAnimationToEnd
+- takeScreenshot: 28-me-ar
