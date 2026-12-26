@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from 'react';
+import { type ComponentRef, type ReactNode, useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -240,7 +240,7 @@ export function Field({
   const colors = useColors();
   const { rtl } = useLanguage();
   const [focused, setFocused] = useState(false);
-  const input = useRef<TextInput>(null);
+  const input = useRef<ComponentRef<typeof TextInput>>(null);
   return (
     <View style={[styles.group, styles.stretch, style]}>
       <Text size="strong" onPress={() => input.current?.focus()}>
