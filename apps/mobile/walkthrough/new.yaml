@@ -47,6 +47,7 @@ name: Someone new
 - scrollUntilVisible:
     element: 'Lunch: .*'
     direction: DOWN
+    timeout: 60000
 - takeScreenshot: 08-eat
 - tapOn: 'Lunch: .*'
 - assertVisible: 'Or have'

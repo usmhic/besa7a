@@ -1,4 +1,4 @@
-import { type ComponentRef, type ReactNode, useRef, useState } from 'react';
+import { Children, type ComponentRef, type ReactNode, useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -94,23 +94,29 @@ export function Screen(props: PageProps & { onRefresh?: () => Promise<void> }) {
       .catch(() => undefined)
       .finally(() => setRefreshing(false));
   };
-  return (
-    <Page {...page}>
-      <ScrollView
-        style={styles.fill}
-        contentInsetAdjustmentBehavior="automatic"
-        keyboardShouldPersistTaps="handled"
-        refreshControl={
-          onRefresh && Platform.OS !== 'web' ? (
-            <RefreshControl refreshing={refreshing} onRefresh={refresh} />
-          ) : undefined
-        }
-        contentContainerStyle={styles.content}
-      >
-        {children}
-      </ScrollView>
-    </Page>
+  const { rtl } = useLanguage();
+  const colors = useColors();
+  // The iPhone shrinks its large title only for a list that is the first thing on the page.
+  const alone = Platform.OS !== 'web' && !page.footer && !page.bare;
+  const list = (
+    <ScrollView
+      style={[
+        styles.fill,
+        alone && { backgroundColor: colors.background, direction: rtl ? 'rtl' : 'ltr' },
+      ]}
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled"
+      refreshControl={
+        onRefresh && Platform.OS !== 'web' ? (
+          <RefreshControl refreshing={refreshing} onRefresh={refresh} />
+        ) : undefined
+      }
+      contentContainerStyle={styles.content}
+    >
+      {children}
+    </ScrollView>
   );
+  return alone ? list : <Page {...page}>{list}</Page>;
 }
 
 /** The name of a page. On phones the native header says it. */
@@ -129,6 +135,15 @@ export const Card = ({ style, ...props }: ViewProps) => {
 
 export const Row = ({ style, ...props }: ViewProps) => (
   <View {...props} style={[styles.row, style]} />
+);
+
+/** Buttons side by side, all as wide, also when one of them says what went wrong. */
+export const Buttons = ({ children }: { children: ReactNode }) => (
+  <Row style={styles.buttons}>
+    {Children.map(children, (button) => (
+      <View style={styles.fill}>{button}</View>
+    ))}
+  </Row>
 );
 
 interface ButtonProps {
@@ -299,6 +314,7 @@ const styles = StyleSheet.create({
   },
   card: { borderRadius: radius, borderWidth: 1, padding: space.l, gap: space.m },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.m },
+  buttons: { alignItems: 'flex-end' },
   group: { gap: space.s },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
   choice: {

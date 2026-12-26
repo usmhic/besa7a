@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Choosing Arabic in the app turns all of it around: titles, headers and the tab bar too.
+- Buttons side by side stay equally wide when one of them shows a problem. In English, "Something else" is now "Swap".
 - Health conditions: type 2 diabetes, high blood pressure, high cholesterol, fatty liver, worn knees and low iron. Meals
   and training adapt, safety advice comes first, and every rule has its source in `docs/health.md`.
 - The phone's own controls everywhere: tab bar, headers, sheets, forms, buttons and alerts, with SwiftUI on iPhone and

@@ -11,7 +11,7 @@ import type { SegmentsProps } from '../../../src/native/types';
 import { Exercise, Plate, useCalm } from '../../../src/pictures';
 import { useStore } from '../../../src/store';
 import { brand, radius, space, useColors } from '../../../src/theme';
-import { Button, Card, Row, Screen, Text } from '../../../src/ui';
+import { Button, Buttons, Card, Row, Screen, Text } from '../../../src/ui';
 
 export default function Today() {
   const { t, today, locale, offline, refresh } = useStore();
@@ -113,14 +113,14 @@ function NowCard() {
 function NowMeal({ meal }: { meal: Meal }) {
   const { t, update } = useStore();
   return (
-    <Row>
+    <Buttons>
       <Button
         kind="onDarkPlain"
         label={t.eat.swap}
         onPress={() => update({ meals: { [meal.slot]: { dish: otherDish(meal) } } })}
       />
       <Button kind="onDark" label={t.eat.eaten} onPress={() => update(ticked(meal, true))} />
-    </Row>
+    </Buttons>
   );
 }
 

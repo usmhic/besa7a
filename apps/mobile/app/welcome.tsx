@@ -18,7 +18,7 @@ import {
 import { Exercise, Plate, useCalm } from '../src/pictures';
 import { useStore } from '../src/store';
 import { brand, radius, space, useColors } from '../src/theme';
-import { Button, Page, Row, Screen, Text } from '../src/ui';
+import { Button, Buttons, Page, Row, Screen, Text } from '../src/ui';
 
 const EMPTY: Draft = {
   goal: 'fit',
@@ -102,14 +102,14 @@ export default function Welcome() {
     <Page
       bare
       footer={
-        <Row>
+        <Buttons>
           <Button kind="plain" label={t.common.back} onPress={() => setStep(step - 1)} />
           <Button
             label={last ? t.welcome.finish : t.common.next}
             disabled={step === 1 && !bodyIsFilled(draft)}
             onPress={() => (last ? start(fromDraft(draft)) : setStep(step + 1))}
           />
-        </Row>
+        </Buttons>
       }
     >
       <View style={styles.top}>

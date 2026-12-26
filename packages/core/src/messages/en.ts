@@ -347,7 +347,7 @@ export const en: Messages = {
   sleeps: { bad: 'Badly', short: 'A bit short', good: 'Well' },
   eat: {
     title: 'Eat',
-    swap: 'Something else',
+    swap: 'Swap',
     eaten: 'Eaten',
     choose: 'Or have',
     notEaten: 'Not eaten after all',

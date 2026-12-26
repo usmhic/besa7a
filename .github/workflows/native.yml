@@ -61,8 +61,8 @@ jobs:
       - name: Build
         working-directory: apps/mobile/android
         env:
-          # The emulator's name for the machine it runs on.
-          EXPO_PUBLIC_API_URL: http://10.0.2.2:4000
+          # "adb reverse" below takes it to this machine, whatever the emulator's own network does.
+          EXPO_PUBLIC_API_URL: http://localhost:4000
         run: |
           # Only this build may talk to a server without encryption.
           sed -i 's/<application /<application android:usesCleartextTraffic="true" /' app/src/main/AndroidManifest.xml
@@ -83,6 +83,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             adb install apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+            adb reverse tcp:4000 tcp:4000
             scripts/native-walkthrough.sh
       - uses: actions/upload-artifact@v7
         if: always()
