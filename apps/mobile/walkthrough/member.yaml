@@ -13,8 +13,6 @@ name: Five weeks in
 - inputText: 'demo@besa7a.test'
 - tapOn: 'Password'
 - inputText: ${PASSWORD}
-- hideKeyboard:
-    optional: true
 - tapOn:
     text: 'Sign in'
     index: 1

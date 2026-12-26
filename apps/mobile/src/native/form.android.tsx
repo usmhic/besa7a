@@ -128,7 +128,10 @@ export function NumberField(props: NumberFieldProps) {
       onValueChange={props.onChange}
       maxLength={props.maxLength}
       singleLine
-      keyboardOptions={{ keyboardType: props.decimal ? 'decimal' : 'number', imeAction: 'next' }}
+      keyboardOptions={{
+        keyboardType: props.decimal ? 'decimal' : 'number',
+        imeAction: props.last ? 'done' : 'next',
+      }}
       colors={{
         focusedIndicatorColor: colors.primary,
         focusedLabelColor: colors.primary,

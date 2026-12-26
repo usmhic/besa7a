@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -157,7 +157,7 @@ export function Button({ label, onPress, kind = 'primary', disabled }: ButtonPro
   };
   const color = {
     primary: colors.onPrimary,
-    plain: colors.ink,
+    plain: colors.primary,
     danger: colors.danger,
     onDark: brand.ink,
     onDarkPlain: '#ffffff',
@@ -240,9 +240,12 @@ export function Field({
   const colors = useColors();
   const { rtl } = useLanguage();
   const [focused, setFocused] = useState(false);
+  const input = useRef<TextInput>(null);
   return (
     <View style={[styles.group, styles.stretch, style]}>
-      <Text size="strong">{label}</Text>
+      <Text size="strong" onPress={() => input.current?.focus()}>
+        {label}
+      </Text>
       <Row
         style={[
           styles.field,
@@ -250,6 +253,7 @@ export function Field({
         ]}
       >
         <TextInput
+          ref={input}
           {...props}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}

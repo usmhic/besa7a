@@ -57,6 +57,8 @@ export interface NumberFieldProps {
   value: string;
   onChange: (text: string) => void;
   decimal?: boolean;
+  /** Nothing to type after this one, so the keyboard can go. */
+  last?: boolean;
   maxLength: number;
 }
 

@@ -78,6 +78,7 @@ export function BodyFields({ draft, change, footer }: Props & { footer?: string 
         />
         <NumberField
           decimal
+          last
           label={t.fields.weight}
           suffix={t.common.kg}
           value={draft.weightKg}

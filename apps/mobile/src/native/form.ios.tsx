@@ -10,21 +10,25 @@ import {
   TextField,
   Toggle as SwiftToggle,
   useNativeState,
+  type TextFieldRef,
 } from '@expo/ui/swift-ui';
 import {
+  contentShape,
   disabled as disabledIf,
   foregroundStyle,
   keyboardType,
   labelsHidden,
   listRowBackground,
   multilineTextAlignment,
+  onTapGesture,
   pickerStyle,
   scrollContentBackground,
   scrollDismissesKeyboard,
+  shapes,
   tag,
   tint,
 } from '@expo/ui/swift-ui/modifiers';
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { useColors } from '../theme';
 import { useLayoutDirection } from './host';
 import type {
@@ -91,10 +95,19 @@ export const Toggle = ({ label, on, onChange }: ToggleProps) => (
 
 export function NumberField(props: NumberFieldProps) {
   const text = useNativeState(props.value);
+  const field = useRef<TextFieldRef>(null);
   return (
-    <LabeledContent label={props.label}>
+    // The whole row is the target, not only the few points of its number.
+    <LabeledContent
+      label={props.label}
+      modifiers={[
+        contentShape(shapes.rectangle()),
+        onTapGesture(() => void field.current?.focus()),
+      ]}
+    >
       <HStack spacing={6}>
         <TextField
+          ref={field}
           text={text}
           placeholder={props.placeholder}
           onTextChange={props.onChange}
