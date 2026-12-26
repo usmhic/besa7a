@@ -7,6 +7,8 @@ curl --silent --show-error --fail --location --output "$RUNNER_TEMP/maestro.zip"
   "https://github.com/mobile-dev-inc/maestro/releases/download/cli-$MAESTRO_VERSION/maestro.zip"
 unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
 mkdir -p walkthrough && cd walkthrough
+# A busy emulator reports its own home screen as frozen, over the app. That is not about the app.
+[ "$(uname)" = Linux ] && adb shell settings put global hide_error_dialogs 1
 # Maestro can miss its first launch while a phone that just started is still busy, so it warms up first.
 printf 'appId: ma.besa7a.app\n---\n- launchApp\n' > warm-up.yaml
 for try in 1 2 3; do

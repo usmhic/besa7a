@@ -94,29 +94,23 @@ export function Screen(props: PageProps & { onRefresh?: () => Promise<void> }) {
       .catch(() => undefined)
       .finally(() => setRefreshing(false));
   };
-  const { rtl } = useLanguage();
-  const colors = useColors();
-  // The iPhone shrinks its large title only for a list that is the first thing on the page.
-  const alone = Platform.OS !== 'web' && !page.footer && !page.bare;
-  const list = (
-    <ScrollView
-      style={[
-        styles.fill,
-        alone && { backgroundColor: colors.background, direction: rtl ? 'rtl' : 'ltr' },
-      ]}
-      contentInsetAdjustmentBehavior="automatic"
-      keyboardShouldPersistTaps="handled"
-      refreshControl={
-        onRefresh && Platform.OS !== 'web' ? (
-          <RefreshControl refreshing={refreshing} onRefresh={refresh} />
-        ) : undefined
-      }
-      contentContainerStyle={styles.content}
-    >
-      {children}
-    </ScrollView>
+  return (
+    <Page {...page}>
+      <ScrollView
+        style={styles.fill}
+        contentInsetAdjustmentBehavior="automatic"
+        keyboardShouldPersistTaps="handled"
+        refreshControl={
+          onRefresh && Platform.OS !== 'web' ? (
+            <RefreshControl refreshing={refreshing} onRefresh={refresh} />
+          ) : undefined
+        }
+        contentContainerStyle={styles.content}
+      >
+        {children}
+      </ScrollView>
+    </Page>
   );
-  return alone ? list : <Page {...page}>{list}</Page>;
 }
 
 /** The name of a page. On phones the native header says it. */

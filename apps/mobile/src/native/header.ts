@@ -12,7 +12,6 @@ export function useHeader(): Options {
     headerShown: Platform.OS !== 'web',
     headerTintColor: colors.primary,
     headerTitleStyle: { fontFamily: fonts.bold, color: colors.ink },
-    headerLargeTitleStyle: { fontFamily: fonts.bold, color: colors.ink },
     headerStyle: { backgroundColor: colors.background },
     headerShadowVisible: false,
     headerBackButtonDisplayMode: 'minimal',

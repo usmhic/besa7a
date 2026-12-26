@@ -44,6 +44,10 @@ name: Someone new
     element: 'Great'
     direction: DOWN
 - tapOn: 'Great'
+# Past that control first: an iPhone does not scroll when the finger starts on one.
+- swipe:
+    start: 50%, 75%
+    end: 50%, 35%
 - scrollUntilVisible:
     element: 'Lunch: .*'
     direction: DOWN

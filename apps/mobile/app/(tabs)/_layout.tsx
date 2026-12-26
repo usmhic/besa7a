@@ -11,7 +11,6 @@ export default function TabsLayout() {
       tintColor={colors.primary}
       indicatorColor={colors.soft}
       rippleColor={colors.soft}
-      minimizeBehavior="onScrollDown"
       unstable_nativeProps={{ direction: rtl ? 'rtl' : 'ltr' }}
     >
       <NativeTabs.Trigger name="(today)">
