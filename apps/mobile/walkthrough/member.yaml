@@ -73,6 +73,8 @@ name: Five weeks in
 - scrollUntilVisible:
     element: 'العربية'
     direction: DOWN
+    centerElement: true
+    timeout: 60000
 - tapOn: 'العربية'
 # The app turns around and starts again.
 - extendedWaitUntil:
