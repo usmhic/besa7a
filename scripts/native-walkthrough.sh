@@ -19,6 +19,8 @@ for try in 1 2 3; do
 done
 failed=0
 for walk in new member; do
+  # The home screen may have frozen before that setting; closing it takes its message away.
+  [ "$(uname)" = Linux ] && adb shell am force-stop com.google.android.apps.nexuslauncher
   "$RUNNER_TEMP/maestro/bin/maestro" test --env PASSWORD="$SEED_DEMO_PASSWORD" \
     --debug-output "debug-$walk" --flatten-debug-output "../apps/mobile/walkthrough/$walk.yaml" || failed=1
 done
