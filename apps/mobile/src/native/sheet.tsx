@@ -21,8 +21,11 @@ export function Sheet({ children, home }: { children: ReactNode; home?: '/' | '/
       </Screen>
     );
   }
+  // Kept as a real view: iOS would otherwise take a sideways list inside for the sheet's own scroller,
+  // and stretch it over everything else.
   return (
     <View
+      collapsable={false}
       style={[
         styles.sheet,
         { direction: rtl ? 'rtl' : 'ltr', paddingBottom: Math.max(bottom, space.l) },
