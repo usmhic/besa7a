@@ -30,9 +30,12 @@ name: Five weeks in
     visible: 'Take it lighter'
     timeout: 60000
 - takeScreenshot: 20-today
+# To the middle: at the bottom, the iPhone's tab bar floats over the button.
 - scrollUntilVisible:
     element: 'Start'
     direction: DOWN
+    centerElement: true
+    timeout: 60000
 - takeScreenshot: 21-move
 - tapOn: 'Start'
 - assertVisible: 'Round 1 of .*'
