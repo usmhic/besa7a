@@ -46,6 +46,7 @@
       "supportsRTL": true
     },
     "plugins": [
+      ["./plugins/brand-tint", { "light": "#3d1152", "dark": "#d3f34b" }],
       "expo-router",
       "expo-font",
       "expo-localization",

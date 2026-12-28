@@ -22,9 +22,8 @@ name: Every size
     optional: true
 - tapOn: 'Password'
 - inputText: ${PASSWORD}
+# Enter also closes the keyboard. Closing it twice would go back.
 - pressKey: Enter
-- hideKeyboard:
-    optional: true
 - scrollUntilVisible:
     element:
       text: 'Sign in'

@@ -10,6 +10,8 @@ export interface Layout {
   wide: boolean;
   /** Not much height: a phone on its side. */
   short: boolean;
+  /** Less height than most phones have: pictures step back for the words. */
+  small: boolean;
   /** One column in the middle, and the room of two. Both widths include the space at the sides. */
   one: { maxWidth: number; paddingHorizontal: number };
   two: { maxWidth: number; paddingHorizontal: number };
@@ -25,5 +27,11 @@ export function layoutFor(width: number, height: number, inset = 0): Layout {
   };
   const two = fit(2 * COLUMN + GAP);
   const room = Math.min(width, two.maxWidth) - 2 * two.paddingHorizontal;
-  return { wide: room >= 2 * NARROW + GAP, short: height < 500, one: fit(COLUMN), two };
+  return {
+    wide: room >= 2 * NARROW + GAP,
+    short: height < 500,
+    small: height < 620,
+    one: fit(COLUMN),
+    two,
+  };
 }

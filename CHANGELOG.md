@@ -4,7 +4,8 @@
 
 - Made for every screen: two columns on tablets, iPads and phones on their side, and nothing cut off on small phones.
 - The logo adapts to the phone: dark and tinted iPhone icons, a splash screen for the dark, and the logo in Latin or
-  Arabic script when the app introduces itself. Android's own controls use Besa7a's colours, not the wallpaper's.
+  Arabic script when the app introduces itself. The phone's own controls, alerts and text cursors use Besa7a's colours.
+- Android's back button goes one step back while the app introduces itself, instead of closing it.
 - `deploy/` puts Besa7a on a server behind HTTPS with one command. **Phone apps built for people now refuse an address
   without `https://`**, and keep their key for that phone only.
 - Choosing Arabic in the app turns all of it around: titles, headers and the tab bar too.

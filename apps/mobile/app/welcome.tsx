@@ -1,6 +1,7 @@
 import { LOCALE_NAMES, LOCALES, type Messages } from '@besa7a/core';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useBack } from '@/device/back';
 import { Form } from '@/native/form';
 import { Segments } from '@/native/segments';
 import { LoginFields } from '@/parts/login-fields';
@@ -59,12 +60,14 @@ export default function Welcome() {
   const { t, locale, setLocale, start, signIn } = useStore();
   const colors = useColors();
   const calm = useCalm();
-  const { one, short } = useLayout();
+  const { one, short, small } = useLayout();
   const [step, setStep] = useState(-1);
   const [returning, setReturning] = useState(false);
   const [draft, setDraft] = useState(EMPTY);
   const change = (part: Partial<Draft>) => setDraft((now) => ({ ...now, ...part }));
   const title = STEPS[step];
+  const back = returning ? () => setReturning(false) : () => setStep(step - 1);
+  useBack(returning || title ? back : undefined);
 
   if (returning) {
     return (
@@ -72,7 +75,7 @@ export default function Welcome() {
         <Logo height={40} />
         <Text size="title">{t.me.signIn}</Text>
         <LoginFields label={t.me.signIn} submit={signIn} />
-        <Button kind="plain" label={t.common.back} onPress={() => setReturning(false)} />
+        <Button kind="plain" label={t.common.back} onPress={back} />
       </Screen>
     );
   }
@@ -105,7 +108,11 @@ export default function Welcome() {
         <Columns
           main={
             <View style={styles.stage}>
-              <Exercise id="gobletSquat" width={short ? 240 : '100%'} playing={!calm} />
+              <Exercise
+                id="gobletSquat"
+                width={short ? 240 : small ? 190 : '100%'}
+                playing={!calm}
+              />
               <View style={styles.plate}>
                 <Plate dish="veggieCouscous" size={128} />
               </View>
@@ -131,7 +138,7 @@ export default function Welcome() {
       bare
       footer={
         <Buttons>
-          <Button kind="plain" label={t.common.back} onPress={() => setStep(step - 1)} />
+          <Button kind="plain" label={t.common.back} onPress={back} />
           <Button
             label={last ? t.welcome.finish : t.common.next}
             disabled={step === 1 && !bodyIsFilled(draft)}

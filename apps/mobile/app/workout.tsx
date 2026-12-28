@@ -1,7 +1,7 @@
 import { sessionSteps, type Workout } from '@besa7a/core';
-import { useCallback, useEffect, useState } from 'react';
-import { BackHandler, Platform } from 'react-native';
+import { useCallback, useState } from 'react';
 import { useScreenOn } from '@/device/awake';
+import { useBack } from '@/device/back';
 import { tapped } from '@/device/haptics';
 import { ask } from '@/native/ask';
 import { leave } from '@/native/sheet';
@@ -48,15 +48,8 @@ function Session({ workout }: { workout: Workout }) {
       }));
     if (sure) leave();
   };
-  useEffect(() => {
-    if (Platform.OS !== 'android') return;
-    // Its back gesture asks first, like the cross does.
-    const listener = BackHandler.addEventListener('hardwareBackPress', () => {
-      void close();
-      return true;
-    });
-    return () => listener.remove();
-  });
+  // Android's back gesture asks first, like the cross does.
+  useBack(() => void close());
 
   if (!step) return <Finish onBack={back} />;
   const top = <Progress steps={steps} index={index} rounds={workout.rounds} onClose={close} />;

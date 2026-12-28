@@ -15,7 +15,8 @@ behind it is a plate, for the gym and for the table.
 
 **On phones** the logo adapts: a night tile for the iPhone's dark icons, a black and white one for its tinted icons, the
 single-colour 7 for Android's themed icons, and a splash screen for light and dark. In the app, the welcome and
-sign-in screens show the logo in the script people read.
+sign-in screens show the logo in the script people read. The phone's own alerts and text cursors get aubergine or lime
+from `apps/mobile/plugins/brand-tint.js`.
 
 **Type** is [Readex Pro](https://fonts.google.com/specimen/Readex+Pro) (OFL), one family for Latin and Arabic.
 

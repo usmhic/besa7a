@@ -25,6 +25,11 @@ describe('layoutFor', () => {
     expect(two.paddingHorizontal).toBe(62);
   });
 
+  it('knows a small phone from a usual one', () => {
+    expect(layoutFor(320, 568).small).toBe(true);
+    expect(layoutFor(390, 844).small).toBe(false);
+  });
+
   it('stays one column when half a tablet is too narrow for two', () => {
     expect(layoutFor(507, 1024).wide).toBe(false);
   });
