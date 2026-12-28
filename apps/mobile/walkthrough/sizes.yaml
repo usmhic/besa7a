@@ -25,10 +25,13 @@ name: Every size
 - pressKey: Enter
 - inputText: ${PASSWORD}
 - pressKey: Enter
-# On a busy Mac the answer can take longer than the app waits. It then says so, and a person tries again.
+# The iPhone offers to keep the password, in a window that this test cannot see and that hides the app from it.
+# So this wait may end without an answer; starting the app again takes the window away.
 - extendedWaitUntil:
-    visible: 'Take it lighter|Now · .*|A bit later · .*|Not Now|.*reach Besa7a.*'
-    timeout: 120000
+    visible: 'Take it lighter|Now · .*|A bit later · .*|.*reach Besa7a.*'
+    timeout: 60000
+    optional: true
+# On a busy Mac the answer can take longer than the app waits. It then says so, and a person tries again.
 - runFlow:
     when:
       visible: '.*reach Besa7a.*'
@@ -37,10 +40,10 @@ name: Every size
       - tapOn:
           text: 'Sign in'
           index: 1
-- extendedWaitUntil:
-    visible: 'Take it lighter|Now · .*|A bit later · .*|Not Now'
-    timeout: 120000
-# This also takes away the iPhone's offer to keep the password.
+      - extendedWaitUntil:
+          visible: 'Take it lighter|Now · .*|A bit later · .*'
+          timeout: 60000
+          optional: true
 - launchApp
 - extendedWaitUntil:
     visible: 'Now · .*|A bit later · .*|All done.*'
@@ -59,19 +62,13 @@ name: Every size
     timeout: 120000
 - waitForAnimationToEnd
 - takeScreenshot: ${NAME}-4-me
-- openLink: besa7a://meal/dinner
-# The iPhone asks first, as the link does not come from the app itself.
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - extendedWaitUntil:
-          visible: 'Open'
-          timeout: 20000
-          optional: true
-      - tapOn:
-          text: 'Open'
-          optional: true
+- tapOn: 'Today'
+- scrollUntilVisible:
+    element: 'Breakfast: .*'
+    direction: DOWN
+    centerElement: true
+    timeout: 120000
+- tapOn: 'Breakfast: .*'
 - extendedWaitUntil:
     visible: 'Or have|Not eaten.*'
     timeout: 120000

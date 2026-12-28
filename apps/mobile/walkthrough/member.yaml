@@ -19,6 +19,7 @@ name: Five weeks in
 - extendedWaitUntil:
     visible: 'Take it lighter|Not Now'
     timeout: 60000
+    optional: true
 # Signed in, the iPhone offers to keep the password, sometimes a minute later and over the workout.
 # Starting the app again takes that window away.
 - runFlow:
