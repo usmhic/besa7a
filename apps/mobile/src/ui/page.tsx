@@ -29,7 +29,7 @@ export function Page({ children, footer, bare = Platform.OS === 'web' }: PagePro
   const { one } = useLayout();
   return (
     <KeyboardAvoidingView
-      enabled={footer != null && Platform.OS !== 'web'}
+      enabled={footer != null ? Platform.OS !== 'web' : bare && Platform.OS === 'android'}
       behavior="padding"
       style={[
         styles.fill,
@@ -73,6 +73,8 @@ export function Screen(props: ScreenProps) {
         style={styles.fill}
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
+        // Under a footer the page already ends above the keyboard.
+        automaticallyAdjustKeyboardInsets={page.footer == null}
         refreshControl={
           onRefresh && Platform.OS !== 'web' ? (
             <RefreshControl

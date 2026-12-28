@@ -21,28 +21,17 @@ name: Every size
 - tapOn: 'I already have an account'
 - tapOn: 'Email'
 - inputText: 'demo@besa7a.test'
-- hideKeyboard:
-    optional: true
-- tapOn: 'Password'
-- inputText: ${PASSWORD}
-# Enter also closes the keyboard. Closing it twice would go back.
+# The keyboard's own keys: on to the password, which it may have covered, and then sign in.
 - pressKey: Enter
-- scrollUntilVisible:
-    element:
-      text: 'Sign in'
-      index: 1
-    direction: DOWN
-    optional: true
-- tapOn:
-    text: 'Sign in'
-    index: 1
+- inputText: ${PASSWORD}
+- pressKey: Enter
 - extendedWaitUntil:
-    visible: 'Take it lighter|Now · .*|Later · .*|Not Now'
+    visible: 'Take it lighter|Now · .*|A bit later · .*|Not Now'
     timeout: 60000
 # This also takes away the iPhone's offer to keep the password.
 - launchApp
 - extendedWaitUntil:
-    visible: 'Now · .*|Later · .*|All done.*'
+    visible: 'Now · .*|A bit later · .*|All done.*'
     timeout: 60000
 - waitForAnimationToEnd
 - takeScreenshot: ${NAME}-2-today

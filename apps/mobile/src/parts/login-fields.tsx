@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Credentials } from '@/api';
 import { useStore } from '@/state/store';
-import { Button, Field } from '@/ui';
+import { Button, type ButtonRef, Field, type FieldRef } from '@/ui';
 
 export function LoginFields(props: {
   label: string;
@@ -12,6 +12,8 @@ export function LoginFields(props: {
   const { t } = useStore();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const passwordField = useRef<FieldRef>(null);
+  const button = useRef<ButtonRef>(null);
   return (
     <>
       <Field
@@ -22,8 +24,12 @@ export function LoginFields(props: {
         autoCapitalize="none"
         autoComplete="email"
         autoCorrect={false}
+        returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={() => passwordField.current?.focus()}
       />
       <Field
+        ref={passwordField}
         label={t.me.password}
         placeholder={props.fresh ? t.me.passwordHint : undefined}
         value={password}
@@ -31,8 +37,11 @@ export function LoginFields(props: {
         secureTextEntry
         autoCapitalize="none"
         autoComplete={props.fresh ? 'new-password' : 'current-password'}
+        returnKeyType="go"
+        onSubmitEditing={() => button.current?.press()}
       />
       <Button
+        ref={button}
         label={props.label}
         disabled={!email.includes('@') || password.length < 8}
         onPress={() => props.submit({ email, password })}

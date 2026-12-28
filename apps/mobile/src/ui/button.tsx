@@ -1,4 +1,4 @@
-import { Children, type ReactNode, useState } from 'react';
+import { Children, type ReactNode, type Ref, useImperativeHandle, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Row } from './card';
 import { Text } from './text';
@@ -16,7 +16,13 @@ export const Buttons = ({ children }: { children: ReactNode }) => (
   </Row>
 );
 
+export interface ButtonRef {
+  press: () => void;
+}
+
 interface ButtonProps {
+  /** Lets the keyboard's own key do the same as a tap. */
+  ref?: Ref<ButtonRef>;
   label: string;
   onPress: () => unknown;
   /** The `onDark` ones sit on aubergine, in light and dark mode alike. */
@@ -25,7 +31,7 @@ interface ButtonProps {
 }
 
 /** Shows that it is working, blocks a second tap, and says what went wrong. */
-export function Button({ label, onPress, kind = 'primary', disabled }: ButtonProps) {
+export function Button({ ref, label, onPress, kind = 'primary', disabled }: ButtonProps) {
   const colors = useColors();
   const { t } = useLanguage();
   const [busy, setBusy] = useState(false);
@@ -41,6 +47,7 @@ export function Button({ label, onPress, kind = 'primary', disabled }: ButtonPro
       setBusy(false);
     }
   };
+  useImperativeHandle(ref, () => ({ press: () => void (disabled || busy || press()) }));
   const color = {
     primary: colors.onPrimary,
     plain: colors.primary,

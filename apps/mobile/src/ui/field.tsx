@@ -1,20 +1,24 @@
-import { type ComponentRef, useRef, useState } from 'react';
+import { type ComponentRef, type Ref, useImperativeHandle, useRef, useState } from 'react';
 import { Platform, StyleSheet, TextInput, type TextInputProps, View } from 'react-native';
 import { Row } from './card';
 import { Text } from './text';
 import { space, type, useColors } from './theme';
 import { useLanguage } from '@/state/store';
 
+export type FieldRef = ComponentRef<typeof TextInput>;
+
 export function Field({
+  ref,
   label,
   suffix,
   style,
   ...props
-}: TextInputProps & { label: string; suffix?: string }) {
+}: TextInputProps & { ref?: Ref<FieldRef>; label: string; suffix?: string }) {
   const colors = useColors();
   const { rtl } = useLanguage();
   const [focused, setFocused] = useState(false);
-  const input = useRef<ComponentRef<typeof TextInput>>(null);
+  const input = useRef<FieldRef>(null);
+  useImperativeHandle(ref, () => input.current!);
   return (
     <View style={[styles.group, styles.stretch, style]}>
       <Text size="strong" onPress={() => input.current?.focus()}>

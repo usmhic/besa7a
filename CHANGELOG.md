@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Made for every screen: two columns on tablets, iPads and phones on their side, and nothing cut off on small phones.
+- Signing in with the keyboard alone: its keys lead from the email to the password and then sign in, and the keyboard no
+  longer covers the field someone types in.
 - The logo adapts to the phone: dark and tinted iPhone icons, a splash screen for the dark, and the logo in Latin or
   Arabic script when the app introduces itself. The phone's own controls, alerts and text cursors use Besa7a's colours.
 - Android's back button goes one step back while the app introduces itself, instead of closing it.
