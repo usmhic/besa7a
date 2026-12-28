@@ -9,9 +9,15 @@ export default function TabsLayout() {
   return (
     <NativeTabs
       tintColor={colors.primary}
-      indicatorColor={colors.soft}
-      rippleColor={colors.soft}
       unstable_nativeProps={{ direction: rtl ? 'rtl' : 'ltr' }}
+      // Android would otherwise take the colours of the wallpaper; the iPhone's bar is glass.
+      {...(process.env.EXPO_OS === 'android' && {
+        backgroundColor: colors.surface,
+        indicatorColor: colors.soft,
+        rippleColor: colors.soft,
+        iconColor: { default: colors.muted, selected: colors.primary },
+        labelStyle: { default: { color: colors.muted }, selected: { color: colors.primary } },
+      })}
     >
       <NativeTabs.Trigger name="(today)">
         <NativeTabs.Trigger.Icon sf={{ default: 'sun.max', selected: 'sun.max.fill' }} md="sunny" />

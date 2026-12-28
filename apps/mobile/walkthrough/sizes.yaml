@@ -51,7 +51,7 @@ name: Every size
 - takeScreenshot: ${NAME}-3-shape
 - tapOn: 'Me'
 - extendedWaitUntil:
-    visible: 'Change my plan'
+    visible: 'Goal'
     timeout: 30000
 - waitForAnimationToEnd
 - takeScreenshot: ${NAME}-4-me

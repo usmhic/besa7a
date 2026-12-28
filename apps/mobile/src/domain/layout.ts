@@ -30,7 +30,7 @@ export function layoutFor(width: number, height: number, inset = 0): Layout {
   return {
     wide: room >= 2 * NARROW + GAP,
     short: height < 500,
-    small: height < 620,
+    small: height < 680,
     one: fit(COLUMN),
     two,
   };

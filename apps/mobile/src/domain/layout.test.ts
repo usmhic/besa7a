@@ -26,7 +26,7 @@ describe('layoutFor', () => {
   });
 
   it('knows a small phone from a usual one', () => {
-    expect(layoutFor(320, 568).small).toBe(true);
+    expect(layoutFor(360, 640).small).toBe(true);
     expect(layoutFor(390, 844).small).toBe(false);
   });
 
