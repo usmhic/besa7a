@@ -15,7 +15,7 @@ name: Every size
       - launchApp
 - extendedWaitUntil:
     visible: 'I already have an account'
-    timeout: 90000
+    timeout: 120000
 - waitForAnimationToEnd
 - takeScreenshot: ${NAME}-1-welcome
 - tapOn: 'I already have an account'
@@ -25,31 +25,55 @@ name: Every size
 - pressKey: Enter
 - inputText: ${PASSWORD}
 - pressKey: Enter
+# On a busy Mac the answer can take longer than the app waits. It then says so, and a person tries again.
+- extendedWaitUntil:
+    visible: 'Take it lighter|Now · .*|A bit later · .*|Not Now|.*reach Besa7a.*'
+    timeout: 120000
+- runFlow:
+    when:
+      visible: '.*reach Besa7a.*'
+    commands:
+      - takeScreenshot: ${NAME}-too-slow
+      - tapOn:
+          text: 'Sign in'
+          index: 1
 - extendedWaitUntil:
     visible: 'Take it lighter|Now · .*|A bit later · .*|Not Now'
-    timeout: 60000
+    timeout: 120000
 # This also takes away the iPhone's offer to keep the password.
 - launchApp
 - extendedWaitUntil:
     visible: 'Now · .*|A bit later · .*|All done.*'
-    timeout: 60000
+    timeout: 120000
 - waitForAnimationToEnd
 - takeScreenshot: ${NAME}-2-today
 - tapOn: 'Shape'
 - extendedWaitUntil:
     visible: 'Last 7 days'
-    timeout: 30000
+    timeout: 120000
 - waitForAnimationToEnd
 - takeScreenshot: ${NAME}-3-shape
 - tapOn: 'Me'
 - extendedWaitUntil:
     visible: 'Goal'
-    timeout: 30000
+    timeout: 120000
 - waitForAnimationToEnd
 - takeScreenshot: ${NAME}-4-me
 - openLink: besa7a://meal/dinner
+# The iPhone asks first, as the link does not come from the app itself.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: 'Open'
+          timeout: 20000
+          optional: true
+      - tapOn:
+          text: 'Open'
+          optional: true
 - extendedWaitUntil:
     visible: 'Or have|Not eaten.*'
-    timeout: 30000
+    timeout: 120000
 - waitForAnimationToEnd
 - takeScreenshot: ${NAME}-5-meal

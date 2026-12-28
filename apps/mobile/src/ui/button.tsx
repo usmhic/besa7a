@@ -2,7 +2,7 @@ import { Children, type ReactNode, type Ref, useImperativeHandle, useState } fro
 import { StyleSheet, View } from 'react-native';
 import { Row } from './card';
 import { Text } from './text';
-import { brand, useColors } from './theme';
+import { brand, space, useColors } from './theme';
 import { errorKey } from '@/api';
 import { Press } from '@/native/press';
 import { useLanguage } from '@/state/store';
@@ -80,6 +80,6 @@ export function Button({ ref, label, onPress, kind = 'primary', disabled }: Butt
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  stretch: { flexGrow: 1, flexShrink: 1 },
+  stretch: { flexGrow: 1, flexShrink: 1, gap: space.s },
   buttons: { alignItems: 'flex-end' },
 });

@@ -30,7 +30,7 @@ async function call<T>(token: string | null, method: string, path: string, body?
         ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(20_000),
     });
   } catch {
     throw new ApiError(0, 'network');
