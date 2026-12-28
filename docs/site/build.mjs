@@ -144,6 +144,9 @@ ${alternates}<meta property="og:type" content="website">
 <section class="meals"><div class="wrap"><h2>${t.meals.title}</h2><p class="lead">${t.meals.text}</p></div>
 <ul tabindex="0" aria-label="${t.meals.title}">${each(DISHES, ({ id }) => `<li><img src="${up}img/dishes/${id}.webp" alt="" width="360" height="360" loading="lazy"><p>${escape(app.dishes[id])}</p></li>`)}</ul></section>
 
+<section class="screens"><div class="wrap"><div><h2>${t.screens.title}</h2><p class="lead">${t.screens.text}</p>${list(t.screens.points)}</div>
+<div class="devices"><span class="tablet"><img src="${up}shots/${locale}/tablet.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>${phone('now', '')}</div></div></section>
+
 <section class="more"><div class="wrap"><h2>${t.more.title}</h2>
 <div class="bento">
 <article class="tall lime"><div><h3>${sports.title}</h3><p>${sports.text}</p></div>${phone('sports', sports.title)}</article>
@@ -161,6 +164,10 @@ ${each(others, ({ title, text }) => `<article><h3>${title}</h3><p>${text}</p></a
 <section class="today"><div class="wrap"><h2>${t.today.title}</h2>
 <div class="halves">${each([t.today.done, t.today.next], ({ title, text }) => `<div><h3>${title}</h3>${list(text)}</div>`)}</div></div></section>
 
+<section class="built" id="built"><div class="wrap"><h2>${t.built.title}</h2><p class="lead">${t.built.text}</p>
+<ol>${each(t.built.items, ({ title, text }) => `<li><h3>${title}</h3><p>${text}</p></li>`)}</ol>
+<p class="dev"><a href="${file('docs/architecture.md')}">${t.dev.architecture}</a><a href="${repo}">${t.dev.code}</a></p></div></section>
+
 <section class="faq wrap"><h2>${t.faq.title}</h2>
 <div>${each(t.faq.items, ({ title, text }) => `<details><summary>${title}</summary><p>${text}</p></details>`)}</div></section>
 
@@ -169,7 +176,7 @@ ${each(others, ({ title, text }) => `<article><h3>${title}</h3><p>${text}</p></a
 </main>
 <footer><div class="wrap">
 <div><h2>${t.dev.title}</h2><p>${t.dev.text}</p>
-<p class="dev"><a href="${repo}">${t.dev.code}</a><a href="${file('docs/how-it-decides.md')}">${t.dev.rules}</a><a href="${file('docs/guide.md')}">${t.dev.guide}</a></p></div>
+<p class="dev"><a href="${repo}">${t.dev.code}</a><a href="${file('docs/architecture.md')}">${t.dev.architecture}</a><a href="${file('docs/how-it-decides.md')}">${t.dev.rules}</a><a href="${file('docs/guide.md')}">${t.dev.guide}</a></p></div>
 <div class="legal">${logo}<p>${t.footer.medical}</p>
 <p>© 2026 Oussama Hichou. ${t.footer.rights}</p>
 <p><a href="${file('LICENSE')}">${t.footer.licence}</a> · <a href="${file('LICENSING.md')}">${t.footer.commercial}</a> · <a href="${file('SECURITY.md')}">${t.footer.privacy}</a></p></div>

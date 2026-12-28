@@ -156,7 +156,7 @@
           "Workouts and meals in pictures, sports and levels",
           "Fasting mode",
           "Apple Health, Health Connect and a key for other apps",
-          "iPhone, Android and web from one code base, in four languages"
+          "iPhone, iPad, Android and web from one code base, in four languages"
         ]
       },
       "next": {
@@ -203,7 +203,8 @@
       "text": "Besa7a is open source: one Expo app, one small API and a set of plain rules.",
       "code": "See the code",
       "rules": "Read the rules",
-      "guide": "Run it yourself"
+      "guide": "Run it yourself",
+      "architecture": "Architecture"
     },
     "footer": {
       "medical": "Besa7a gives general advice for healthy adults. It is not medical advice.",
@@ -219,6 +220,45 @@
     "meals": {
       "title": "And every meal, too",
       "text": "Thirty dishes from everyday kitchens. You recognise your plate before you read its name."
+    },
+    "screens": {
+      "title": "Every screen you have",
+      "text": "On iPhone, iPad, Android and the web. Aubergine and lime by day, and easy on the eyes at night.",
+      "points": [
+        "What now, training and meals side by side on a tablet, or on a phone held sideways",
+        "Light or dark, as your phone is set",
+        "Bigger text when your phone asks for it"
+      ]
+    },
+    "built": {
+      "title": "Under the hood",
+      "text": "For those who want to know how it is made.",
+      "items": [
+        {
+          "title": "One code base",
+          "text": "Expo and React Native, with the phone’s own controls: SwiftUI on iPhone and iPad, Jetpack Compose on Android."
+        },
+        {
+          "title": "HTTPS, or nothing",
+          "text": "The app refuses any other address. Your sign-in is encrypted by the phone, and stays on it."
+        },
+        {
+          "title": "No network? Carry on",
+          "text": "A tap counts at once, waits its turn, and is sent when the connection is back."
+        },
+        {
+          "title": "Rules you can read",
+          "text": "Every decision is a plain function, shared by the app, the server and this page."
+        },
+        {
+          "title": "A small server that can grow",
+          "text": "Fastify and PostgreSQL. It keeps nothing in memory, so you add copies when it gets busy."
+        },
+        {
+          "title": "Walked through, not only compiled",
+          "text": "A robot signs in, trains and picks a meal on simulators: Android, iPhone and iPad, both ways up."
+        }
+      ]
     }
   },
   "fr": {
@@ -378,7 +418,7 @@
           "Séances et repas en images, sports et niveaux",
           "Mode jeûne",
           "Apple Santé, Health Connect et une clé pour les autres apps",
-          "iPhone, Android et web avec un seul code, en quatre langues"
+          "iPhone, iPad, Android et web avec un seul code, en quatre langues"
         ]
       },
       "next": {
@@ -425,7 +465,8 @@
       "text": "Besa7a est open source : une app Expo, une petite API et des règles claires.",
       "code": "Voir le code",
       "rules": "Lire les règles",
-      "guide": "Le lancer soi-même"
+      "guide": "Le lancer soi-même",
+      "architecture": "Architecture"
     },
     "footer": {
       "medical": "Besa7a donne des conseils généraux pour adultes en bonne santé. Ce n’est pas un avis médical.",
@@ -441,6 +482,45 @@
     "meals": {
       "title": "Et chaque repas aussi",
       "text": "Trente plats de tous les jours. Tu reconnais ton assiette avant de lire son nom."
+    },
+    "screens": {
+      "title": "Tous tes écrans",
+      "text": "Sur iPhone, iPad, Android et le web. Aubergine et citron vert le jour, et doux pour les yeux la nuit.",
+      "points": [
+        "Quoi faire, séance et repas côte à côte sur une tablette, ou sur un téléphone à l’horizontale",
+        "Clair ou sombre, comme ton téléphone",
+        "Un texte plus grand si ton téléphone le demande"
+      ]
+    },
+    "built": {
+      "title": "Sous le capot",
+      "text": "Pour celles et ceux qui veulent savoir comment c’est fait.",
+      "items": [
+        {
+          "title": "Un seul code",
+          "text": "Expo et React Native, avec les contrôles du téléphone : SwiftUI sur iPhone et iPad, Jetpack Compose sur Android."
+        },
+        {
+          "title": "HTTPS, sinon rien",
+          "text": "L’app refuse toute autre adresse. Ta connexion est chiffrée par le téléphone, et n’en sort pas."
+        },
+        {
+          "title": "Pas de réseau ? Continue",
+          "text": "Un geste compte tout de suite, attend son tour, et part quand la connexion revient."
+        },
+        {
+          "title": "Des règles lisibles",
+          "text": "Chaque décision est une simple fonction, partagée par l’app, le serveur et cette page."
+        },
+        {
+          "title": "Un petit serveur qui peut grandir",
+          "text": "Fastify et PostgreSQL. Il ne garde rien en mémoire : on ajoute des copies quand il y a du monde."
+        },
+        {
+          "title": "Essayée, pas seulement compilée",
+          "text": "Un robot se connecte, s’entraîne et choisit un repas sur des simulateurs : Android, iPhone et iPad, dans les deux sens."
+        }
+      ]
     }
   },
   "es": {
@@ -600,7 +680,7 @@
           "Entrenos y comidas en imágenes, deportes y niveles",
           "Modo ayuno",
           "Apple Salud, Health Connect y una clave para otras apps",
-          "iPhone, Android y web con un solo código, en cuatro idiomas"
+          "iPhone, iPad, Android y web con un solo código, en cuatro idiomas"
         ]
       },
       "next": {
@@ -647,7 +727,8 @@
       "text": "Besa7a es de código abierto: una app Expo, una API pequeña y unas reglas claras.",
       "code": "Ver el código",
       "rules": "Leer las reglas",
-      "guide": "Usarla por tu cuenta"
+      "guide": "Usarla por tu cuenta",
+      "architecture": "Arquitectura"
     },
     "footer": {
       "medical": "Besa7a da consejos generales para adultos sanos. No es consejo médico.",
@@ -663,6 +744,45 @@
     "meals": {
       "title": "Y cada comida, también",
       "text": "Treinta platos de todos los días. Reconoces tu plato antes de leer su nombre."
+    },
+    "screens": {
+      "title": "Todas tus pantallas",
+      "text": "En iPhone, iPad, Android y la web. Berenjena y lima de día, y suave para los ojos de noche.",
+      "points": [
+        "Qué hacer, entreno y comidas uno al lado del otro en una tableta, o en un móvil en horizontal",
+        "Claro u oscuro, como tengas el móvil",
+        "Texto más grande si tu móvil lo pide"
+      ]
+    },
+    "built": {
+      "title": "Por dentro",
+      "text": "Para quien quiera saber cómo está hecha.",
+      "items": [
+        {
+          "title": "Un solo código",
+          "text": "Expo y React Native, con los controles del propio móvil: SwiftUI en iPhone y iPad, Jetpack Compose en Android."
+        },
+        {
+          "title": "HTTPS, o nada",
+          "text": "La app rechaza cualquier otra dirección. El móvil cifra tu sesión, y no sale de él."
+        },
+        {
+          "title": "¿Sin red? Sigue",
+          "text": "Un toque cuenta al momento, espera su turno y se envía cuando vuelve la conexión."
+        },
+        {
+          "title": "Reglas que se leen",
+          "text": "Cada decisión es una función sencilla, compartida por la app, el servidor y esta página."
+        },
+        {
+          "title": "Un servidor pequeño que puede crecer",
+          "text": "Fastify y PostgreSQL. No guarda nada en memoria: se añaden copias cuando hay más gente."
+        },
+        {
+          "title": "Probada, no solo compilada",
+          "text": "Un robot inicia sesión, entrena y elige una comida en simuladores: Android, iPhone y iPad, en vertical y en horizontal."
+        }
+      ]
     }
   },
   "ar": {
@@ -818,7 +938,7 @@
           "التمارين والوجبات بالصور، والرياضات والمستويات",
           "وضع الصيام",
           "Apple Health وHealth Connect ومفتاح للتطبيقات الأخرى",
-          "آيفون وأندرويد والويب من شيفرة واحدة، بأربع لغات"
+          "آيفون وآيباد وأندرويد والويب من شيفرة واحدة، بأربع لغات"
         ]
       },
       "next": {
@@ -865,7 +985,8 @@
       "text": "بصحّة مفتوح المصدر: تطبيق Expo واحد، وواجهة برمجية صغيرة، وقواعد واضحة.",
       "code": "شاهد الشيفرة",
       "rules": "اقرأ القواعد",
-      "guide": "شغّله بنفسك"
+      "guide": "شغّله بنفسك",
+      "architecture": "البنية التقنية"
     },
     "footer": {
       "medical": "يقدّم بصحّة نصائح عامة للبالغين الأصحّاء، وليس استشارة طبية.",
@@ -881,6 +1002,45 @@
     "meals": {
       "title": "وكل وجبة أيضًا",
       "text": "ثلاثون طبقًا من المطبخ اليومي. تعرف طبقك قبل أن تقرأ اسمه."
+    },
+    "screens": {
+      "title": "على كل شاشاتك",
+      "text": "على آيفون وآيباد وأندرويد والويب. باذنجاني وليموني في النهار، ومريح للعين في الليل.",
+      "points": [
+        "ماذا تفعل الآن، والتمرين والوجبات جنبًا إلى جنب على الجهاز اللوحي، أو على هاتف بالوضع الأفقي",
+        "فاتح أو داكن، حسب إعداد هاتفك",
+        "نص أكبر إذا طلب هاتفك ذلك"
+      ]
+    },
+    "built": {
+      "title": "كيف صُنع",
+      "text": "لمن يريد أن يعرف التفاصيل.",
+      "items": [
+        {
+          "title": "شيفرة واحدة",
+          "text": "Expo وReact Native مع عناصر الهاتف نفسه: SwiftUI على آيفون وآيباد، وJetpack Compose على أندرويد."
+        },
+        {
+          "title": "HTTPS أو لا شيء",
+          "text": "يرفض التطبيق أي عنوان آخر. ويشفّر الهاتف تسجيل دخولك، ولا يغادره."
+        },
+        {
+          "title": "لا شبكة؟ واصل",
+          "text": "تُحتسب كل لمسة فورًا، وتنتظر دورها، ثم تُرسل عند عودة الاتصال."
+        },
+        {
+          "title": "قواعد يمكنك قراءتها",
+          "text": "كل قرار دالة بسيطة يتشاركها التطبيق والخادم وهذه الصفحة."
+        },
+        {
+          "title": "خادم صغير قابل للنمو",
+          "text": "Fastify وPostgreSQL. لا يحتفظ بشيء في الذاكرة، فتُضاف نسخ منه عند الازدحام."
+        },
+        {
+          "title": "مُجرَّب، لا مُترجَم فقط",
+          "text": "روبوت يسجّل الدخول ويتمرن ويختار وجبة على أجهزة محاكاة: أندرويد وآيفون وآيباد، بالوضعين العمودي والأفقي."
+        }
+      ]
     }
   }
 }

@@ -614,6 +614,62 @@ output .ready {
   }
 }
 
+/* A tablet at night, with a phone by day in front of its corner */
+.screens {
+  background: var(--lilac);
+}
+.screens .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 3rem 4rem;
+  align-items: center;
+}
+.screens li {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+.screens ul {
+  margin-top: 1.75rem;
+}
+.screens li::before {
+  content: '';
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+  border: 0.3rem solid var(--aubergine);
+}
+.devices {
+  position: relative;
+  padding-block-end: 8%;
+  padding-inline-end: 7%;
+}
+.tablet {
+  display: block;
+  background: #120518;
+  border-radius: clamp(1rem, 2.4vw, 2rem);
+  padding: clamp(0.4rem, 1vw, 0.8rem);
+  box-shadow: 0 1.5rem 3rem #12051855;
+}
+.tablet img {
+  width: 100%;
+  height: auto;
+  border-radius: clamp(0.6rem, 1.5vw, 1.25rem);
+}
+.devices .phone {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: 25%;
+  padding: clamp(0.25rem, 0.5vw, 0.4rem);
+  border-radius: clamp(0.9rem, 2vw, 1.8rem);
+}
+.devices .phone img {
+  border-radius: clamp(0.7rem, 1.6vw, 1.45rem);
+}
+
 /* Details */
 .bento {
   display: grid;
@@ -749,6 +805,29 @@ output .ready {
     inset 0 0 0 1rem var(--lime);
 }
 
+/* How it is made */
+.built ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 3rem;
+  margin-top: 3rem;
+}
+.built li {
+  border-top: 0.6rem solid var(--lime);
+  padding-top: 1.25rem;
+}
+.built li p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+.built .dev a {
+  color: var(--aubergine);
+  font-weight: 600;
+}
+.built .dev {
+  margin-top: 2.5rem;
+}
+
 .faq {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
@@ -856,6 +935,9 @@ footer h2 {
   .bento .tall {
     grid-column: 1 / -1;
   }
+  .built ol {
+    grid-template-columns: 1fr 1fr;
+  }
   .bento {
     grid-template-columns: 1fr 1fr;
   }
@@ -877,6 +959,8 @@ footer h2 {
   .hero .wrap,
   .problem,
   .model .wrap,
+  .screens .wrap,
+  .built ol,
   .faq,
   footer .wrap,
   .halves,

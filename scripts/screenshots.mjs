@@ -68,6 +68,15 @@ async function siteShot(page, locale, name) {
     .webp({ quality: 82 })
     .toFile(file);
 }
+/** The website's tablet: the first page, in the dark. */
+async function tabletShot(page, locale) {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(400);
+  await sharp(await page.screenshot())
+    .resize(1600)
+    .webp({ quality: 82 })
+    .toFile(`${siteOut}/${locale}/tablet.webp`);
+}
 async function setFasting(page, fasting) {
   const token = await page.evaluate(() => localStorage.getItem('besa7a.token'));
   const headers = { authorization: `Bearer ${token}` };
@@ -219,6 +228,8 @@ for (const [locale, tag] of Object.entries({
     await visit(app, '/', 13);
     await shoot(app, 'today-fr-dark', 1640);
   }
+  await visit(app, '/', 13);
+  await tabletShot(app, locale);
   await setFasting(app, true);
   await visit(app, '/', 19);
   await siteShot(app, locale, 'ramadan');
