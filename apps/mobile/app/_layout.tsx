@@ -36,7 +36,7 @@ function Screens() {
     sheetAllowedDetents: 'fitToContents',
     sheetGrabberVisible: true,
     sheetCornerRadius: 28,
-    contentStyle: { backgroundColor: colors.background },
+    contentStyle: { backgroundColor: colors.sheet },
   } as const;
   return (
     <LocaleProvider direction={rtl ? 'rtl' : 'ltr'}>

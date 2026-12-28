@@ -6,6 +6,8 @@ export const brand = { aubergine: '#3d1152', lime: '#d3f34b', ink: '#210a2e' } a
 const light = {
   background: '#fbf9f4',
   surface: '#ffffff',
+  /** Under what slides over a page. In the dark it is lighter than the page, or its edge would not show. */
+  sheet: '#fbf9f4',
   soft: '#f1eaf4',
   line: '#e6deea',
   ink: brand.ink,
@@ -20,6 +22,7 @@ export type Colors = Record<keyof typeof light, `#${string}`>;
 const dark: Colors = {
   background: '#150819',
   surface: '#221129',
+  sheet: '#221129',
   soft: '#321c3b',
   line: '#40274a',
   ink: '#f6f0f8',

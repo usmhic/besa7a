@@ -18,7 +18,13 @@ name: Every size
     timeout: 120000
 - waitForAnimationToEnd
 - takeScreenshot: ${NAME}-1-welcome
-- tapOn: 'I already have an account'
+- tapOn:
+    text: 'I already have an account'
+    # A busy simulator can lose a tap.
+    retryTapIfNoChange: true
+- extendedWaitUntil:
+    visible: 'Email'
+    timeout: 120000
 - tapOn: 'Email'
 - inputText: 'demo@besa7a.test'
 # The keyboard's own keys: on to the password, which it may have covered, and then sign in.
