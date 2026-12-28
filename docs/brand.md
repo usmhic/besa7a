@@ -11,6 +11,11 @@ behind it is a plate, for the gym and for the table.
 | Lime      | `#d3f34b` | What is done, and what matters most. Only under or on dark colours. |
 | Ink       | `#210a2e` | Text                                                                |
 | Paper     | `#fbf9f4` | Background                                                          |
+| Night     | `#150819` | Background in the dark                                              |
+
+**On phones** the logo adapts: a night tile for the iPhone's dark icons, a black and white one for its tinted icons, the
+single-colour 7 for Android's themed icons, and a splash screen for light and dark. In the app, the welcome and
+sign-in screens show the logo in the script people read.
 
 **Type** is [Readex Pro](https://fonts.google.com/specimen/Readex+Pro) (OFL), one family for Latin and Arabic.
 
@@ -22,4 +27,4 @@ their real colours, with nothing on them that the dish does not have.
 bodies. "Besa7a!" is for when something is done.
 
 In text, write **Besa7a**, or **بصحّة** in Arabic. The logo is lowercase. `pnpm brand` redraws every file in
-`brand/` and the app icons; the app's colours are in `apps/mobile/src/theme.ts`.
+`brand/` and the app icons; the app's colours are in `apps/mobile/src/ui/theme.ts`.

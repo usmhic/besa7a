@@ -5,16 +5,16 @@ import {
   Text,
 } from '@expo/ui/jetpack-compose';
 import { fillMaxWidth } from '@expo/ui/jetpack-compose/modifiers';
-import { tapped } from '../haptics';
-import { useColors } from '../theme';
-import { useLayoutDirection } from './host';
+import { useBrandHost } from './host';
 import type { SegmentsProps } from './types';
+import { tapped } from '@/device/haptics';
+import { useColors } from '@/ui/theme';
 
 export function Segments<T extends string | number>(props: SegmentsProps<T>) {
   return (
     <Host
       matchContents={{ vertical: true }}
-      layoutDirection={useLayoutDirection()}
+      {...useBrandHost()}
       style={{ alignSelf: 'stretch', minHeight: 48 }}
     >
       <SegmentRow {...props} />

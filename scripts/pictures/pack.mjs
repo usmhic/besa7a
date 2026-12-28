@@ -68,13 +68,13 @@ for (const { id } of DISHES) {
 }
 
 const exercise = (id) => `  ${id}: {
-    still: require('../assets/exercises/${id}.webp'),
-    sheet: require('../assets/exercises/${id}-moves.webp'),
+    still: require('../../assets/exercises/${id}.webp'),
+    sheet: require('../../assets/exercises/${id}-moves.webp'),
     frames: ${frames(id)},
     loop: ${loops(id)},
   },`;
 await writeFile(
-  new URL('src/pictures.generated.ts', app),
+  new URL('src/parts/pictures.generated.ts', app),
   `// Written by scripts/pictures/pack.mjs.
 import type { DISHES, ExerciseId } from '@besa7a/core';
 
@@ -94,7 +94,7 @@ ${Object.keys(MOVES).map(exercise).join('\n')}
 };
 
 export const DISH_PICTURES: Record<(typeof DISHES)[number]['id'], number> = {
-${DISHES.map(({ id }) => `  ${id}: require('../assets/dishes/${id}.webp'),`).join('\n')}
+${DISHES.map(({ id }) => `  ${id}: require('../../assets/dishes/${id}.webp'),`).join('\n')}
 };
 `,
 );

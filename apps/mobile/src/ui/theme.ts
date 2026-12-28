@@ -1,7 +1,7 @@
 import { Platform, useColorScheme, type TextStyle } from 'react-native';
 
 /** Aubergine and lime. The rules are in docs/brand.md. */
-export const brand = { aubergine: '#3d1152', lime: '#d3f34b', ink: '#210a2e' };
+export const brand = { aubergine: '#3d1152', lime: '#d3f34b', ink: '#210a2e' } as const;
 
 const light = {
   background: '#fbf9f4',
@@ -14,8 +14,8 @@ const light = {
   primary: brand.aubergine,
   onPrimary: '#ffffff',
   danger: '#b3261e',
-};
-export type Colors = typeof light;
+} as const;
+export type Colors = Record<keyof typeof light, `#${string}`>;
 
 const dark: Colors = {
   background: '#150819',

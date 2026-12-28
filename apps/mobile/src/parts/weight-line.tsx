@@ -2,10 +2,9 @@ import { dayNumber, type Week } from '@besa7a/core';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
-import { dayName, number } from './format';
-import { useStore } from './store';
-import { useColors } from './theme';
-import { Row, Text } from './ui';
+import { dayName, number } from '@/domain/format';
+import { useStore } from '@/state/store';
+import { Row, Text, useColors } from '@/ui';
 
 const HEIGHT = 110;
 const EDGE = 8;

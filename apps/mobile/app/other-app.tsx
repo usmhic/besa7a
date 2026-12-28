@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { Platform } from 'react-native';
-import { api, BASE } from '../src/api';
-import { leave } from '../src/native/sheet';
-import { useStore } from '../src/store';
-import { useColors } from '../src/theme';
-import { Button, Card, PageTitle, Screen, Text } from '../src/ui';
+import { api, BASE } from '@/api';
+import { leave } from '@/native/sheet';
+import { useStore } from '@/state/store';
+import { Button, Card, PageTitle, Screen, Text, useColors } from '@/ui';
 
 /** For everything that does not share with Apple Health or Health Connect. See docs/guide.md. */
 export default function OtherApp() {

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Made for every screen: two columns on tablets, iPads and phones on their side, and nothing cut off on small phones.
+- The logo adapts to the phone: dark and tinted iPhone icons, a splash screen for the dark, and the logo in Latin or
+  Arabic script when the app introduces itself. Android's own controls use Besa7a's colours, not the wallpaper's.
+- `deploy/` puts Besa7a on a server behind HTTPS with one command. **Phone apps built for people now refuse an address
+  without `https://`**, and keep their key for that phone only.
 - Choosing Arabic in the app turns all of it around: titles, headers and the tab bar too.
 - Buttons side by side stay equally wide when one of them shows a problem. In English, "Something else" is now "Swap".
 - Health conditions: type 2 diabetes, high blood pressure, high cholesterol, fatty liver, worn knees and low iron. Meals

@@ -1,5 +1,5 @@
-import { TabStack } from '../../../src/native/tab-stack';
-import { useLanguage } from '../../../src/store';
+import { TabStack } from '@/native/tab-stack';
+import { useLanguage } from '@/state/store';
 
 export default function TodayLayout() {
   return <TabStack title={useLanguage().t.greeting} />;

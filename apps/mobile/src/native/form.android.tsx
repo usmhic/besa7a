@@ -21,8 +21,8 @@ import {
   weight,
 } from '@expo/ui/jetpack-compose/modifiers';
 import type { ReactNode } from 'react';
-import { useColors } from '../theme';
-import { useLayoutDirection } from './host';
+import { useWindowDimensions } from 'react-native';
+import { useBrandHost } from './host';
 import { SegmentRow } from './segments.android';
 import type {
   ActionProps,
@@ -32,6 +32,8 @@ import type {
   SectionProps,
   ToggleProps,
 } from './types';
+import { useColors } from '@/ui/theme';
+import { useLayout } from '@/ui/use-layout';
 
 /**
  * The grouped cards of the Android settings. Not `FieldGroup` itself: it only knows the sections written
@@ -39,11 +41,14 @@ import type {
  */
 export function Form({ children }: { children: ReactNode }) {
   const colors = useColors();
+  const { width } = useWindowDimensions();
+  // The whole width scrolls; only what is in it stays in the middle.
+  const side = Math.max(16, (width - useLayout().one.maxWidth) / 2);
   return (
-    <Host style={{ flex: 1 }} layoutDirection={useLayoutDirection()} seedColor={colors.primary}>
+    <Host style={{ flex: 1 }} {...useBrandHost()}>
       <LazyColumn
         verticalArrangement={{ spacedBy: 24 }}
-        contentPadding={{ start: 16, end: 16, top: 16, bottom: 16 }}
+        contentPadding={{ start: side, end: side, top: 16, bottom: 16 }}
         modifiers={[fillMaxSize(), background(colors.background)]}
       >
         {children}

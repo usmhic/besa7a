@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { space, useColors } from '../theme';
-import { Text } from '../ui';
 import type { SegmentsProps } from './types';
+import { Text } from '@/ui/text';
+import { space, useColors } from '@/ui/theme';
 
 export function Segments<T extends string | number>(props: SegmentsProps<T>) {
   const colors = useColors();

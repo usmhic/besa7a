@@ -13,9 +13,11 @@ Before adding a screen, a setting or a dependency, look for the version without 
   (`types.ts`) and every text (`messages/`). Pure functions: no clock, no network, no storage.
 - `apps/api`: `routes/`, `store.ts` with every query, `migrations/` the schema. It keeps nothing in memory that matters:
   several copies run at once.
-- `apps/mobile`: `app/` has the screens, `src/health/` reads health apps (one file per platform),
-  `src/state/partner.ts` has the state and the outbox, without React, `src/native/` the phone's own controls: one
-  interface, one file per platform. Use those before drawing a control. See `docs/architecture.md`.
+- `apps/mobile`: `app/` has the screens, `src/` the layers `parts` > `ui`, `native` > `state` > `api` > `device`,
+  `health` > `domain`; each only uses the ones after it, and a test checks. `state/partner.ts` has the state and the
+  outbox, without React. `native/` has the phone's own controls, one interface and one file per platform: use those
+  before drawing a control. See `docs/architecture.md`.
+- `deploy/`: Besa7a on a server, behind HTTPS.
 - `scripts/pictures`: makes the 3D pictures of exercises and dishes. A new one needs its picture, showing no
   ingredient that the dish does not have: people have allergies.
 
@@ -35,7 +37,7 @@ pnpm screenshots               # walks through a running, seeded copy and retake
 - Never plan less food because someone moved less, slept badly or missed a workout. Keep the calorie
   floors, the adults-only check and the medical note.
 - Compare people with their own usual values, never with others. Missing data is not zero.
-- Every text exists in `en`, `fr`, `es` and `ar`; the compiler checks. Look at the Arabic layout.
+- Every text exists in `en`, `fr`, `es` and `ar`; the compiler checks. Look at the Arabic layout, and at a tablet and a phone on its side.
 - Days are `YYYY-MM-DD` strings on the user's calendar. Never derive them from the server's clock.
 - Read-only health access, daily totals only. Never log health data or tokens.
 - Never edit a migration that is on `main`; add one.

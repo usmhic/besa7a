@@ -146,7 +146,10 @@ jobs:
           phone=$(xcrun simctl list devices available | grep -m1 -E 'iPhone 17 \(' | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone"
           xcrun simctl install "$phone" apps/mobile/ios/build/Build/Products/Release-iphonesimulator/Besa7a.app
-          scripts/native-walkthrough.sh
+          tablet=$(xcrun simctl list devices available | grep -m1 -E 'iPad Pro 13' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$tablet" && xcrun simctl bootstatus "$tablet"
+          xcrun simctl install "$tablet" apps/mobile/ios/build/Build/Products/Release-iphonesimulator/Besa7a.app
+          DEVICE=$phone TABLET=$tablet scripts/native-walkthrough.sh
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import type { Credentials } from './api';
-import { useStore } from './store';
-import { Button, Field } from './ui';
+import type { Credentials } from '@/api';
+import { useStore } from '@/state/store';
+import { Button, Field } from '@/ui';
 
 export function LoginFields(props: {
   label: string;

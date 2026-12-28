@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { dayName, fill } from './format';
-import { health } from './health';
-import { Action, Line, Section } from './native/form';
-import { useStore } from './store';
+import { dayName, fill } from '@/domain/format';
+import { health } from '@/health';
+import { Action, Line, Section } from '@/native/form';
+import { useStore } from '@/state/store';
 
 /** Whether a watch is connected, and how to connect one. */
 export function HealthSection({ run }: { run: (task: () => Promise<void>) => void }) {

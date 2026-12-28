@@ -1,11 +1,13 @@
 import type { Me, Messages, Profile, Today, Week, DayPatch } from '@besa7a/core';
 import { Platform } from 'react-native';
-import { ApiError } from './api-error';
-import type { DaySignals } from './health/types';
+import { apiAddress } from './address';
+import { ApiError } from './error';
+import type { DaySignals } from '@/health/types';
 
-/** On the web the API serves the app, so an empty address means "the same place". */
+const address = process.env.EXPO_PUBLIC_API_URL;
+/** In a browser the API serves the app, so no address means "the same place". */
 export const BASE =
-  process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'web' ? '' : 'http://localhost:4000');
+  Platform.OS === 'web' ? (address ?? '') : apiAddress(address || 'http://localhost:4000', __DEV__);
 
 const TEXTS: Record<string, keyof Messages['errors']> = {
   network: 'network',

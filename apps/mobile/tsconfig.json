@@ -3,6 +3,7 @@
   "compilerOptions": {
     "strict": true,
     "noUncheckedIndexedAccess": true,
+    "paths": { "@/*": ["./src/*"] },
     "moduleSuffixes": [".ios", ".android", ""]
   },
   "include": ["app", "src", "expo-env.d.ts"]

@@ -1,9 +1,5 @@
-import { Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import type { ReactNode } from 'react';
-import { Icon } from '../icons';
-import { useLanguage } from '../store';
-import { space, useColors } from '../theme';
-import { Card, Choices, Field, Row, Text } from '../ui';
+import { Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import type {
   ActionProps,
   LineProps,
@@ -12,10 +8,18 @@ import type {
   SectionProps,
   ToggleProps,
 } from './types';
+import { useLanguage } from '@/state/store';
+import { Card, Row } from '@/ui/card';
+import { Choices } from '@/ui/choices';
+import { Field } from '@/ui/field';
+import { Icon } from '@/ui/icons';
+import { Text } from '@/ui/text';
+import { space, useColors } from '@/ui/theme';
+import { useLayout } from '@/ui/use-layout';
 
 /** Fills the page and scrolls by itself, as forms do on phones. */
 export const Form = ({ children }: { children: ReactNode }) => (
-  <ScrollView style={styles.fill} contentContainerStyle={styles.content}>
+  <ScrollView style={styles.fill} contentContainerStyle={[styles.content, useLayout().one]}>
     {children}
   </ScrollView>
 );
@@ -136,9 +140,7 @@ const styles = StyleSheet.create({
   mirrored: { direction: 'ltr', transform: [{ scaleX: -1 }] },
   content: {
     width: '100%',
-    maxWidth: 560,
     alignSelf: 'center',
-    paddingHorizontal: space.l,
     paddingBottom: space.xl,
     gap: space.xl,
   },

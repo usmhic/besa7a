@@ -20,7 +20,7 @@ trained. The app does the same two things.
 
 - **It says what now.** Breakfast, workout, lunch: one thing at a time, on top of the screen.
 - **One exercise at a time**, big enough to read with the phone on the floor, with a timer for planks and rests.
-- **Feels at home on your phone.** Real iPhone and Android controls, not a website in a frame.
+- **Feels at home on your phone.** Real iPhone and Android controls, not a website in a frame. Tablets get two columns.
 - **Gym first.** Two to five full-body sessions a week, or at home. No fixed weekdays: miss a day and you
   do the next one. Say "easy", "just right" or "too hard" and the next one follows.
 - **Every exercise and meal in pictures.** 3D movements that play on a tap, with the working muscles lit up, and a
@@ -56,6 +56,7 @@ A browser cannot read Apple Health or Health Connect. For that, run the app on a
 packages/core   The partner: rules for training, food and readiness, and all texts. Pure functions.
 apps/api        Fastify and PostgreSQL. Stores days, answers with today's plan, serves the web app.
 apps/mobile     One Expo app for iPhone, Android and the web.
+deploy/         For a server: Besa7a behind HTTPS
 brand/          Logos, drawn by scripts/brand.mjs
 docs/           The guide, the rules, the brand, and the project page (docs/site)
 ```

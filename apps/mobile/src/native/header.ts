@@ -1,7 +1,7 @@
-import type { ComponentProps } from 'react';
 import type { Stack } from 'expo-router';
+import type { ComponentProps } from 'react';
 import { Platform } from 'react-native';
-import { fonts, useColors } from '../theme';
+import { fonts, useColors } from '@/ui/theme';
 
 type Options = Exclude<ComponentProps<typeof Stack>['screenOptions'], Function | undefined>;
 

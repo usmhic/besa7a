@@ -1,7 +1,7 @@
 import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
-import { space } from '../theme';
-import { Text } from '../ui';
 import type { PressProps } from './types';
+import { Text } from '@/ui/text';
+import { space } from '@/ui/theme';
 
 export function Press({ label, onPress, color, fill, disabled, busy }: PressProps) {
   return (

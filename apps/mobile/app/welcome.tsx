@@ -1,10 +1,10 @@
 import { LOCALE_NAMES, LOCALES, type Messages } from '@besa7a/core';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Mark } from '../src/icons';
-import { LoginFields } from '../src/login-fields';
-import { Form } from '../src/native/form';
-import { Segments } from '../src/native/segments';
+import { Form } from '@/native/form';
+import { Segments } from '@/native/segments';
+import { LoginFields } from '@/parts/login-fields';
+import { Exercise, Plate, useCalm } from '@/parts/pictures';
 import {
   BodyFields,
   bodyIsFilled,
@@ -14,11 +14,23 @@ import {
   HealthFields,
   TrainFields,
   type Draft,
-} from '../src/profile-fields';
-import { Exercise, Plate, useCalm } from '../src/pictures';
-import { useStore } from '../src/store';
-import { brand, radius, space, useColors } from '../src/theme';
-import { Button, Buttons, Page, Row, Screen, Text } from '../src/ui';
+} from '@/parts/profile-fields';
+import { useStore } from '@/state/store';
+import {
+  brand,
+  Button,
+  Buttons,
+  Columns,
+  Logo,
+  Page,
+  radius,
+  Row,
+  Screen,
+  space,
+  Text,
+  useColors,
+  useLayout,
+} from '@/ui';
 
 const EMPTY: Draft = {
   goal: 'fit',
@@ -47,6 +59,7 @@ export default function Welcome() {
   const { t, locale, setLocale, start, signIn } = useStore();
   const colors = useColors();
   const calm = useCalm();
+  const { one, short } = useLayout();
   const [step, setStep] = useState(-1);
   const [returning, setReturning] = useState(false);
   const [draft, setDraft] = useState(EMPTY);
@@ -56,6 +69,7 @@ export default function Welcome() {
   if (returning) {
     return (
       <Screen bare>
+        <Logo height={40} />
         <Text size="title">{t.me.signIn}</Text>
         <LoginFields label={t.me.signIn} submit={signIn} />
         <Button kind="plain" label={t.common.back} onPress={() => setReturning(false)} />
@@ -64,14 +78,22 @@ export default function Welcome() {
   }
 
   if (!title) {
+    const begin = <Button key="begin" label={t.welcome.start} onPress={() => setStep(0)} />;
+    const known = (
+      <Button
+        key="known"
+        kind="plain"
+        label={t.welcome.haveAccount}
+        onPress={() => setReturning(true)}
+      />
+    );
     return (
       <Screen
         bare
+        wide
         footer={
-          <>
-            <Button label={t.welcome.start} onPress={() => setStep(0)} />
-            <Button kind="plain" label={t.welcome.haveAccount} onPress={() => setReturning(true)} />
-          </>
+          // On its side a phone has no height for buttons under each other.
+          short ? <Buttons>{[known, begin]}</Buttons> : <>{[begin, known]}</>
         }
       >
         <Segments
@@ -80,19 +102,25 @@ export default function Welcome() {
           selected={locale}
           onSelect={setLocale}
         />
-        <View style={styles.stage}>
-          <Exercise id="gobletSquat" playing={!calm} />
-          <View style={styles.plate}>
-            <Plate dish="veggieCouscous" size={128} />
-          </View>
-          <View style={styles.mark}>
-            <Mark size={52} />
-          </View>
-        </View>
-        <View style={styles.hero}>
-          <Text size="title">{t.welcome.title}</Text>
-          <Text color={colors.muted}>{t.welcome.body}</Text>
-        </View>
+        <Columns
+          main={
+            <View style={styles.stage}>
+              <Exercise id="gobletSquat" width={short ? 240 : '100%'} playing={!calm} />
+              <View style={styles.plate}>
+                <Plate dish="veggieCouscous" size={128} />
+              </View>
+              <View style={styles.mark}>
+                <Logo height={34} onDark />
+              </View>
+            </View>
+          }
+          side={
+            <View style={styles.hero}>
+              <Text size="title">{t.welcome.title}</Text>
+              <Text color={colors.muted}>{t.welcome.body}</Text>
+            </View>
+          }
+        />
       </Screen>
     );
   }
@@ -112,7 +140,7 @@ export default function Welcome() {
         </Buttons>
       }
     >
-      <View style={styles.top}>
+      <View style={[styles.top, one]}>
         <Row style={styles.progress} accessibilityLabel={`${step + 1} / ${STEPS.length}`}>
           {STEPS.map((name, index) => (
             <View
@@ -143,15 +171,18 @@ export default function Welcome() {
 }
 
 const styles = StyleSheet.create({
-  stage: { backgroundColor: brand.aubergine, borderRadius: radius, marginBottom: space.l },
+  stage: {
+    alignItems: 'center',
+    backgroundColor: brand.aubergine,
+    borderRadius: radius,
+    marginBottom: space.l,
+  },
   plate: { position: 'absolute', bottom: -36, end: -8 },
   mark: { position: 'absolute', top: space.m, start: space.m },
   hero: { gap: space.s, paddingTop: space.s },
   top: {
     width: '100%',
-    maxWidth: 560,
     alignSelf: 'center',
-    paddingHorizontal: space.l,
     paddingBottom: space.m,
     gap: space.m,
   },

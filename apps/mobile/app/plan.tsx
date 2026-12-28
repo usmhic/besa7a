@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Platform } from 'react-native';
-import { Form } from '../src/native/form';
-import { leave } from '../src/native/sheet';
+import { Form } from '@/native/form';
+import { leave } from '@/native/sheet';
 import {
   BodyFields,
   bodyIsFilled,
@@ -12,9 +12,9 @@ import {
   toDraft,
   TrainFields,
   type Draft,
-} from '../src/profile-fields';
-import { useStore } from '../src/store';
-import { Button, Page, PageTitle, Row } from '../src/ui';
+} from '@/parts/profile-fields';
+import { useStore } from '@/state/store';
+import { Button, Page, PageTitle, Row } from '@/ui';
 
 export default function Plan() {
   const { t, me, saveProfile } = useStore();

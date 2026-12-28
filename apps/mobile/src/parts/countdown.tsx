@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
-import { finished } from './haptics';
-import { brand } from './theme';
-import { Text } from './ui';
+import { finished } from '@/device/haptics';
+import { brand, Text } from '@/ui';
 
 /** Counts by the clock, so it is still right after a look at another app. */
 export function useCountdown(seconds: number, running: boolean, onEnd: () => void): number {

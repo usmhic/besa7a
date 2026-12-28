@@ -8,6 +8,8 @@ const AUBERGINE = '#3d1152';
 const LIME = '#d3f34b';
 const INK = '#210a2e';
 const PAPER = '#fbf9f4';
+/** The app's background in the dark. */
+const NIGHT = '#150819';
 
 const root = new URL('../', import.meta.url);
 const font = fontkit.openSync(
@@ -26,8 +28,9 @@ const seven = (color) => `<g fill="${color}">
 </g>`;
 
 /** On its plate: a lime disc, the shape of a dish and of a watch face. */
-const mark = `<circle cx="50" cy="50" r="50" fill="${LIME}"/>
-<g transform="translate(5 5.500) scale(.9)">${seven(AUBERGINE)}</g>`;
+const plate = (disc, figure) => `<circle cx="50" cy="50" r="50" fill="${disc}"/>
+<g transform="translate(5 5.500) scale(.9)">${seven(figure)}</g>`;
+const mark = plate(LIME, AUBERGINE);
 
 const svg = (width, height, body, label = 'Besa7a') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}">
@@ -67,12 +70,12 @@ function logo(color, arabic) {
   return svg(Math.ceil(120 + text.width), 100, `${mark}${text.svg}`);
 }
 
-const tile = (radius, scale = 0.64) =>
+const tile = (radius, scale = 0.64, color = AUBERGINE, on = mark) =>
   svg(
     100,
     100,
-    `<rect width="100" height="100" rx="${radius}" fill="${AUBERGINE}"/>
-<g transform="translate(${50 - 50 * scale} ${50 - 50 * scale}) scale(${scale})">${mark}</g>`,
+    `<rect width="100" height="100" rx="${radius}" fill="${color}"/>
+<g transform="translate(${50 - 50 * scale} ${50 - 50 * scale}) scale(${scale})">${on}</g>`,
   );
 
 function social() {
@@ -108,6 +111,9 @@ const png = async (body, size, path) =>
 const assets = 'apps/mobile/assets/';
 // iOS rounds the corners itself; Android crops the adaptive icon to its middle two thirds.
 await png(tile(0), 1024, `${assets}icon.png`);
+await png(tile(0, 0.64, NIGHT), 1024, `${assets}icon-dark.png`);
+// iOS puts the colour that someone chose over this one, so it only has light and dark.
+await png(tile(0, 0.64, '#000', plate('#fff', '#000')), 1024, `${assets}icon-tinted.png`);
 await png(
   svg(150, 150, `<g transform="translate(38 38) scale(.74)">${mark}</g>`),
   1024,
@@ -119,5 +125,8 @@ await png(
   `${assets}monochrome-icon.png`,
 );
 await png(brand['mark.svg'], 512, `${assets}mark.png`);
+for (const name of ['logo', 'logo-dark', 'logo-ar', 'logo-ar-dark']) {
+  await png(brand[`${name}.svg`], { height: 160 }, `${assets}${name}.png`);
+}
 await png(tile(23, 0.74), 64, `${assets}favicon.png`);
 await png(brand['social.svg'], 1280, 'brand/social.png');

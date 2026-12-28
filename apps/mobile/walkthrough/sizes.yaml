@@ -1,0 +1,64 @@
+# The main screens on whatever size the simulator has now. NAME says which, in the names of the pictures.
+appId: ma.besa7a.app
+name: Every size
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow:
+    when:
+      true: ${ORIENTATION == 'landscape'}
+    commands:
+      - setOrientation: LANDSCAPE_LEFT
+- extendedWaitUntil:
+    visible: 'I already have an account'
+    timeout: 90000
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-1-welcome
+- tapOn: 'I already have an account'
+- tapOn: 'Email'
+- inputText: 'demo@besa7a.test'
+- hideKeyboard:
+    optional: true
+- tapOn: 'Password'
+- inputText: ${PASSWORD}
+- pressKey: Enter
+- hideKeyboard:
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: 'Sign in'
+      index: 1
+    direction: DOWN
+    optional: true
+- tapOn:
+    text: 'Sign in'
+    index: 1
+- extendedWaitUntil:
+    visible: 'Take it lighter|Now · .*|Later · .*|Not Now'
+    timeout: 60000
+# This also takes away the iPhone's offer to keep the password.
+- launchApp
+- extendedWaitUntil:
+    visible: 'Now · .*|Later · .*|All done.*'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-2-today
+- tapOn: 'Shape'
+- extendedWaitUntil:
+    visible: 'Last 7 days'
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-3-shape
+- tapOn: 'Me'
+- extendedWaitUntil:
+    visible: 'Change my plan'
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-4-me
+- openLink: besa7a://meal/dinner
+- extendedWaitUntil:
+    visible: 'Or have|Not eaten.*'
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-5-meal

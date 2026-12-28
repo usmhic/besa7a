@@ -1,10 +1,12 @@
+import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
-import { useLanguage } from '../store';
-import { space } from '../theme';
-import { Button, Screen } from '../ui';
+import { useLanguage } from '@/state/store';
+import { Button } from '@/ui/button';
+import { Screen } from '@/ui/page';
+import { space } from '@/ui/theme';
+import { useLayout } from '@/ui/use-layout';
 
 /** Goes back to where someone came from, or to the first page after a reload in a browser. */
 export const leave = (home: '/' | '/me' = '/') =>
@@ -14,6 +16,7 @@ export const leave = (home: '/' | '/me' = '/') =>
 export function Sheet({ children, home }: { children: ReactNode; home?: '/' | '/me' }) {
   const { t, rtl } = useLanguage();
   const { bottom } = useSafeAreaInsets();
+  const { one } = useLayout();
   if (Platform.OS === 'web') {
     return (
       <Screen footer={<Button kind="plain" label={t.common.close} onPress={() => leave(home)} />}>
@@ -28,7 +31,7 @@ export function Sheet({ children, home }: { children: ReactNode; home?: '/' | '/
       collapsable={false}
       style={[
         styles.sheet,
-        { direction: rtl ? 'rtl' : 'ltr', paddingBottom: Math.max(bottom, space.l) },
+        { direction: rtl ? 'rtl' : 'ltr', paddingBottom: Math.max(bottom, space.l), ...one },
       ]}
     >
       {children}
@@ -37,5 +40,5 @@ export function Sheet({ children, home }: { children: ReactNode; home?: '/' | '/
 }
 
 const styles = StyleSheet.create({
-  sheet: { paddingHorizontal: space.l, paddingTop: space.xl, gap: space.l },
+  sheet: { width: '100%', alignSelf: 'center', paddingTop: space.xl, gap: space.l },
 });

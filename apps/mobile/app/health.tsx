@@ -1,9 +1,8 @@
 import { CARE_PARTS } from '@besa7a/core';
 import { Linking, Platform, View } from 'react-native';
-import { leave } from '../src/native/sheet';
-import { useStore } from '../src/store';
-import { useColors } from '../src/theme';
-import { Button, Card, PageTitle, Screen, Text } from '../src/ui';
+import { leave } from '@/native/sheet';
+import { useStore } from '@/state/store';
+import { Button, Card, PageTitle, Screen, Text, useColors } from '@/ui';
 
 const SOURCES = 'https://github.com/usmhic/besa7a/blob/main/docs/health.md';
 

@@ -25,6 +25,9 @@ pnpm ios --device        # needs an Apple developer account for the HealthKit pe
 pnpm android --device
 ```
 
+An app that you give to others only accepts an `https://` address. While you develop, it may also use your
+computer's address on your network.
+
 Then open **Me → Health apps**. Simulators have no data: add some by hand in the Health or Health Connect app.
 
 Two store rules to plan for: Google Play asks for a declaration for each Health Connect permission, and
@@ -32,7 +35,7 @@ both stores want a public privacy policy.
 
 ### An Android app to install
 
-On GitHub, **Actions → Native apps → Run workflow**, with the address of your server. The run's artifacts then have
+On GitHub, **Actions → Native apps → Run workflow**, with the `https://` address of your server. The run's artifacts then have
 `besa7a-android`, an APK for phones. It is signed with a test key: good for trying, not for Google Play.
 
 ## Health apps
@@ -56,17 +59,17 @@ The key can only add numbers. Making a new one ends the old one.
 
 ## Settings
 
-| Variable              | Default | What it does                                                          |
-| --------------------- | ------- | --------------------------------------------------------------------- |
-| `DATABASE_URL`        | none    | PostgreSQL address. The only one you must set.                        |
-| `PORT`, `HOST`        | 4000    | Where the API listens                                                 |
-| `WEB_DIR`             | empty   | Folder of the built web app to serve. Set in the Docker image.        |
-| `CORS_ORIGINS`        | empty   | Other websites allowed to call the API, comma separated               |
-| `AUTH_RATE_LIMIT`     | 10      | New accounts and sign-ins per address per minute                      |
-| `RATE_LIMIT`          | 300     | Requests per person per minute, on each copy of the API               |
-| `DATABASE_POOL`       | 10      | Database connections per copy of the API                              |
-| `TRUST_PROXY`         | false   | `true` behind a reverse proxy, so limits see the real address         |
-| `EXPO_PUBLIC_API_URL` | none    | Built into the app: where the API is. Empty for the web app in Docker |
+| Variable              | Default | What it does                                                                           |
+| --------------------- | ------- | -------------------------------------------------------------------------------------- |
+| `DATABASE_URL`        | none    | PostgreSQL address. The only one you must set.                                         |
+| `PORT`, `HOST`        | 4000    | Where the API listens                                                                  |
+| `WEB_DIR`             | empty   | Folder of the built web app to serve. Set in the Docker image.                         |
+| `CORS_ORIGINS`        | empty   | Other websites allowed to call the API, comma separated                                |
+| `AUTH_RATE_LIMIT`     | 10      | New accounts and sign-ins per address per minute                                       |
+| `RATE_LIMIT`          | 300     | Requests per person per minute, on each copy of the API                                |
+| `DATABASE_POOL`       | 10      | Database connections per copy of the API                                               |
+| `TRUST_PROXY`         | false   | `true` behind a reverse proxy, so limits see the real address                          |
+| `EXPO_PUBLIC_API_URL` | none    | Built into the app: the `https://` address of the API. Empty for the web app in Docker |
 
 ## Website
 
@@ -76,8 +79,23 @@ GitHub Pages; in the repository settings, **Pages → Source** must be **GitHub 
 
 ## Put it on a server
 
-Build the `Dockerfile`, give it `DATABASE_URL` with a password and `TRUST_PROXY=true`, put HTTPS in front,
-and back up the database. One container is enough to start; run more behind a load balancer when you need them. [How far it
+The phone apps need an `https://` address. `deploy/` has all of it: PostgreSQL, Besa7a, and
+[Caddy](https://caddyserver.com), which gets the certificate and renews it. You need a server with Docker, its ports 80
+and 443 open, and a name, such as `besa7a.example.com`, that points to it.
+
+```bash
+printf 'HOST_NAME=besa7a.example.com\nDATABASE_PASSWORD=%s\n' "$(openssl rand -hex 24)" > deploy/.env
+docker compose --project-directory deploy up --build --detach
+curl https://besa7a.example.com/healthz     # {"ok":true}
+```
+
+Then build the phone apps with `EXPO_PUBLIC_API_URL=https://besa7a.example.com`. Only Caddy can be reached from outside.
+The app itself keeps its key in the phone's keychain, for that phone only.
+
+**Another way to run it:** build the `Dockerfile`, give it `DATABASE_URL` with a password and `TRUST_PROXY=true`, and put
+your own HTTPS in front.
+
+Back up the database. One container is enough to start; run more behind a load balancer when you need them. [How far it
 goes](architecture.md#how-far-it-goes).
 
 ## API

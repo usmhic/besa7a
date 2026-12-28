@@ -25,7 +25,23 @@ One set of rules, one server, one app. Each part can grow without the others not
 - **What is ours** is what no phone has: the exercise pictures, the plates, the card that says what now.
 - **State** is one class without React or a phone in it, `src/state/partner.ts`. It shows a change at once, keeps it
   in an outbox, and sends it in order when there is a connection. Its tests break the network on purpose.
-- **Direction.** Arabic is set by the app, not by the phone, so every native control is told its direction.
+- **Direction and colour.** Arabic is set by the app, not by the phone, so every native control is told its direction.
+  Android's controls are also told our colours: they would take those of the wallpaper.
+- **Any screen.** `src/domain/layout.ts` decides, from the window's size alone: one column on phones, two on tablets and
+  on a phone on its side. Screens put their cards in `Columns` and do not measure anything.
+- **Only https.** `src/api/address.ts` refuses any other address in an app built for people. The token is in the phone's
+  keychain, for that phone only.
+
+`app/` has one file per screen. `src/` has layers, and a test checks that each only uses the ones below it:
+
+```text
+parts            pieces of screens that know about training and food: today/, session/, forms, pictures
+ui, native       buttons, cards, pages, logo; the phone's own controls
+state            the store for React, and the state and outbox without it
+api              every call to the server, and its address
+device, health   storage, vibration, screen; one health reader per platform
+domain           pure functions: layout, numbers, dates, meals
+```
 
 ## The server
 

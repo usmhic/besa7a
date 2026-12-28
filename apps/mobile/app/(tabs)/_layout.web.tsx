@@ -1,8 +1,7 @@
 import { Tabs } from 'expo-router';
-import { Icon, type IconName } from '../../src/icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useStore } from '../../src/store';
-import { fonts, useColors } from '../../src/theme';
+import { useStore } from '@/state/store';
+import { fonts, Icon, type IconName, useColors } from '@/ui';
 
 const icon = (name: IconName) => {
   const TabIcon = ({ color }: { color: unknown }) => <Icon name={name} color={String(color)} />;

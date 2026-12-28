@@ -6,9 +6,9 @@ import {
   pickerStyle,
   tag,
 } from '@expo/ui/swift-ui/modifiers';
-import { tapped } from '../haptics';
 import { useLayoutDirection } from './host';
 import type { SegmentsProps } from './types';
+import { tapped } from '@/device/haptics';
 
 export function Segments<T extends string | number>(props: SegmentsProps<T>) {
   return (

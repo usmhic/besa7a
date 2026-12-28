@@ -1,8 +1,8 @@
 import type { DayPatch, Me, Profile, Today } from '@besa7a/core';
-import type { Api, Credentials } from '../api';
-import { isOffline, isRefused, isSignedOut } from '../api-error';
-import type { HealthSource } from '../health/types';
 import { applyPatch, type Pending } from './pending';
+import type { Api, Credentials } from '@/api';
+import { isOffline, isRefused, isSignedOut } from '@/api/error';
+import type { HealthSource } from '@/health/types';
 
 export interface PartnerState {
   /** What was stored on the phone has been read. */

@@ -1,6 +1,6 @@
 import { NativeTabs } from 'expo-router/native-tabs';
-import { useStore } from '../../src/store';
-import { useColors } from '../../src/theme';
+import { useStore } from '@/state/store';
+import { useColors } from '@/ui';
 
 /** The system's tab bar. Browsers have their own file next to this one. */
 export default function TabsLayout() {

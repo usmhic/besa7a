@@ -2,14 +2,15 @@ import { ReadexPro_400Regular } from '@expo-google-fonts/readex-pro/400Regular';
 import { ReadexPro_500Medium } from '@expo-google-fonts/readex-pro/500Medium';
 import { ReadexPro_700Bold } from '@expo-google-fonts/readex-pro/700Bold';
 import { useFonts } from 'expo-font';
-import { LocaleProvider, Stack } from 'expo-router';
+import { DarkTheme, DefaultTheme, LocaleProvider, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { useHeader } from '../src/native/header';
-import { StoreProvider, useStore } from '../src/store';
-import { useColors } from '../src/theme';
+import { useHeader } from '@/native/header';
+import { StoreProvider, useStore } from '@/state/store';
+import { useColors } from '@/ui';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -60,12 +61,31 @@ function Screens() {
   );
 }
 
+/** What the system draws around our screens, in our colours. */
+function useNavigationTheme() {
+  const colors = useColors();
+  const base = useColorScheme() === 'dark' ? DarkTheme : DefaultTheme;
+  return {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: colors.primary,
+      background: colors.background,
+      card: colors.background,
+      text: colors.ink,
+      border: colors.line,
+    },
+  };
+}
+
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StoreProvider>
-        <StatusBar style="auto" />
-        <Screens />
+        <ThemeProvider value={useNavigationTheme()}>
+          <StatusBar style="auto" />
+          <Screens />
+        </ThemeProvider>
       </StoreProvider>
     </SafeAreaProvider>
   );

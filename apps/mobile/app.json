@@ -4,11 +4,16 @@
     "slug": "besa7a",
     "scheme": "besa7a",
     "version": "0.1.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
     "ios": {
       "supportsTablet": true,
+      "icon": {
+        "light": "./assets/icon.png",
+        "dark": "./assets/icon-dark.png",
+        "tinted": "./assets/icon-tinted.png"
+      },
       "bundleIdentifier": "ma.besa7a.app",
       "config": {
         "usesNonExemptEncryption": false
@@ -47,7 +52,12 @@
       "expo-secure-store",
       [
         "expo-splash-screen",
-        { "image": "./assets/mark.png", "imageWidth": 140, "backgroundColor": "#3d1152" }
+        {
+          "image": "./assets/mark.png",
+          "imageWidth": 140,
+          "backgroundColor": "#3d1152",
+          "dark": { "image": "./assets/mark.png", "backgroundColor": "#150819" }
+        }
       ],
       ["expo-build-properties", { "android": { "minSdkVersion": 26 } }],
       "react-native-health-connect",

@@ -1,0 +1,8 @@
+# HTTPS for the web app and the API. The phone apps only talk to an https address.
+{$HOST_NAME} {
+	encode zstd gzip
+	# Browsers that came once never try without encryption again.
+	header Strict-Transport-Security "max-age=31536000"
+	# Caddy writes X-Forwarded-For itself, so visitors cannot pick the address that the limits count.
+	reverse_proxy app:4000
+}

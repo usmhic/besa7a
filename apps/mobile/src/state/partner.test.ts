@@ -8,9 +8,9 @@ import {
   type Today,
 } from '@besa7a/core';
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Api } from '../api';
-import { ApiError } from '../api-error';
 import { Partner, type Storage } from './partner';
+import type { Api } from '@/api';
+import { ApiError } from '@/api/error';
 
 const DATE = '2026-03-20';
 const profile: Profile = {

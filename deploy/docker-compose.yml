@@ -1,0 +1,47 @@
+# Besa7a on one server, behind HTTPS: what the phone apps need. Settings go in deploy/.env; see docs/guide.md.
+#
+#   docker compose --project-directory deploy up --build --detach
+name: besa7a-production
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: besa7a
+      POSTGRES_DB: besa7a
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?}
+    volumes: ['db:/var/lib/postgresql/data']
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U besa7a']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # It has no port of its own: people only come in through the proxy.
+  app:
+    build: ..
+    environment:
+      DATABASE_URL: postgresql://besa7a:${DATABASE_PASSWORD:?}@db:5432/besa7a
+      # The proxy below says who is asking, so the sign-in limits count each visitor.
+      TRUST_PROXY: 'true'
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Gets the certificate and renews it by itself.
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      HOST_NAME: ${HOST_NAME:?}
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    restart: unless-stopped
+    depends_on: [app]
+
+volumes:
+  db:
+  certificates:

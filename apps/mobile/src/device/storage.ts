@@ -5,13 +5,17 @@ import { Platform } from 'react-native';
 /** The token goes in the phone's keychain. Browsers have none, so there it is plain storage. */
 const secure = Platform.OS !== 'web';
 const TOKEN = 'besa7a.token';
+/** Only readable while the phone is unlocked, and never copied to another phone or a backup. */
+const HERE = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
 
 export const readToken = (): Promise<string | null> =>
   secure ? SecureStore.getItemAsync(TOKEN) : AsyncStorage.getItem(TOKEN);
 
 export async function writeToken(token: string | null): Promise<void> {
   if (secure) {
-    await (token ? SecureStore.setItemAsync(TOKEN, token) : SecureStore.deleteItemAsync(TOKEN));
+    await (token
+      ? SecureStore.setItemAsync(TOKEN, token, HERE)
+      : SecureStore.deleteItemAsync(TOKEN));
   } else {
     await (token ? AsyncStorage.setItem(TOKEN, token) : AsyncStorage.removeItem(TOKEN));
   }

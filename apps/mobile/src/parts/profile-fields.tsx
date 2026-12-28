@@ -8,9 +8,9 @@ import {
   SPORTS,
   type Profile,
 } from '@besa7a/core';
-import { NumberField, Pick, Section, Toggle } from './native/form';
-import { useLanguage } from './store';
-import { toNumber } from './ui';
+import { toNumber } from '@/domain/number';
+import { NumberField, Pick, Section, Toggle } from '@/native/form';
+import { useLanguage } from '@/state/store';
 
 /** A profile while it is being typed: numbers are still text. */
 export type Draft = Omit<Profile, 'birthYear' | 'heightCm' | 'weightKg'> &

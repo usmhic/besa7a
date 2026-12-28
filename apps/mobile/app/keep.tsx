@@ -1,8 +1,7 @@
-import { LoginFields } from '../src/login-fields';
-import { leave, Sheet } from '../src/native/sheet';
-import { useStore } from '../src/store';
-import { useColors } from '../src/theme';
-import { Text } from '../src/ui';
+import { leave, Sheet } from '@/native/sheet';
+import { LoginFields } from '@/parts/login-fields';
+import { useStore } from '@/state/store';
+import { Text, useColors } from '@/ui';
 
 /** An email and a password, so the plan can be found again on another phone. */
 export default function Keep() {

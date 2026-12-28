@@ -1,4 +1,3 @@
-import { reloadAppAsync } from 'expo';
 import {
   isRtl,
   localDate,
@@ -9,6 +8,7 @@ import {
   type Messages,
   type Profile,
 } from '@besa7a/core';
+import { reloadAppAsync } from 'expo';
 import { getLocales } from 'expo-localization';
 import {
   createContext,
@@ -20,10 +20,10 @@ import {
   type ReactNode,
 } from 'react';
 import { AppState, I18nManager, Platform } from 'react-native';
-import { api, type Credentials } from './api';
-import { health } from './health';
-import { Partner, type PartnerState } from './state/partner';
-import * as storage from './storage';
+import { Partner, type PartnerState } from './partner';
+import { api, type Credentials } from '@/api';
+import * as storage from '@/device/storage';
+import { health } from '@/health';
 
 interface Language {
   t: Messages;

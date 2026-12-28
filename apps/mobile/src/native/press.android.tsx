@@ -6,7 +6,7 @@ import {
   Text,
 } from '@expo/ui/jetpack-compose';
 import { defaultMinSize, fillMaxWidth, size } from '@expo/ui/jetpack-compose/modifiers';
-import { useLayoutDirection } from './host';
+import { useBrandHost } from './host';
 import type { PressProps } from './types';
 
 export function Press({ label, onPress, color, fill, disabled, busy }: PressProps) {
@@ -14,7 +14,7 @@ export function Press({ label, onPress, color, fill, disabled, busy }: PressProp
   return (
     <Host
       matchContents={{ vertical: true }}
-      layoutDirection={useLayoutDirection()}
+      {...useBrandHost()}
       style={{ alignSelf: 'stretch', minHeight: 52 }}
     >
       <Kind

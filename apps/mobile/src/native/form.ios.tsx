@@ -29,7 +29,6 @@ import {
   tint,
 } from '@expo/ui/swift-ui/modifiers';
 import { useRef, type ReactNode } from 'react';
-import { useColors } from '../theme';
 import { useLayoutDirection } from './host';
 import type {
   ActionProps,
@@ -39,12 +38,18 @@ import type {
   SectionProps,
   ToggleProps,
 } from './types';
+import { useColors } from '@/ui/theme';
+import { useLayout } from '@/ui/use-layout';
 
 /** The grouped list of the Settings app. */
 export function Form({ children }: { children: ReactNode }) {
   const colors = useColors();
+  const { maxWidth } = useLayout().one;
   return (
-    <Host style={{ flex: 1 }} layoutDirection={useLayoutDirection()}>
+    <Host
+      style={{ flex: 1, width: '100%', maxWidth, alignSelf: 'center' }}
+      layoutDirection={useLayoutDirection()}
+    >
       <SwiftForm
         modifiers={[
           scrollContentBackground('hidden'),

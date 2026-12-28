@@ -1,13 +1,13 @@
 import { LOCALE_NAMES, LOCALES } from '@besa7a/core';
 import { router } from 'expo-router';
 import { Linking } from 'react-native';
-import { api, errorKey } from '../../../src/api';
-import { HealthSection } from '../../../src/health-section';
-import { ask, tell } from '../../../src/native/ask';
-import { Action, Form, Line, Pick, Section } from '../../../src/native/form';
-import { shareData } from '../../../src/share-data';
-import { useStore } from '../../../src/store';
-import { Page, PageTitle } from '../../../src/ui';
+import { api, errorKey } from '@/api';
+import { shareData } from '@/device/share-data';
+import { ask, tell } from '@/native/ask';
+import { Action, Form, Line, Pick, Section } from '@/native/form';
+import { HealthSection } from '@/parts/health-section';
+import { useStore } from '@/state/store';
+import { Page, PageTitle } from '@/ui';
 
 export default function MeScreen() {
   const { t, me, token, locale, setLocale, signOut, deleteAccount } = useStore();
