@@ -9,8 +9,19 @@ unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
 mkdir -p walkthrough && cd walkthrough
 # A busy emulator reports its own home screen as frozen, over the app. That is not about the app.
 [ "$(uname)" = Linux ] && adb shell settings put global hide_error_dialogs 1
+# A simulator that has just started keeps the Mac busy for minutes, and then no app answers a tap in time.
+settle() {
+  [ "$(uname)" = Linux ] && return
+  for _ in $(seq 20); do
+    load=$(sysctl -n vm.loadavg | awk '{ print int($2) }')
+    [ "$load" -lt 8 ] && break
+    sleep 15
+  done
+  echo "The Mac's load is $load."
+}
 # Maestro can miss its first launch while a phone that just started is still busy, so it warms up first.
 printf 'appId: ma.besa7a.app\n---\n- launchApp\n' > warm-up.yaml
+settle
 for try in 1 2 3; do
   "$RUNNER_TEMP/maestro/bin/maestro" ${DEVICE:+--device "$DEVICE"} test --debug-output "debug-warm-up-$try" --flatten-debug-output \
     warm-up.yaml && break
@@ -49,6 +60,7 @@ elif [ -n "${TABLET:-}" ]; then
   # One simulator at a time: two make the Mac crawl.
   xcrun simctl shutdown "$DEVICE"
   xcrun simctl boot "$TABLET" && xcrun simctl bootstatus "$TABLET" && xcrun simctl install "$TABLET" "$APP"
+  settle
   xcrun simctl ui "$TABLET" appearance dark
   for way in portrait landscape; do
     DEVICE=$TABLET walk "ipad-$way" sizes --env NAME="ipad-$way" --env ORIENTATION="$way"
