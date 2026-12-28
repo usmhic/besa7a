@@ -41,6 +41,9 @@ if [ "$(uname)" = Linux ]; then
   adb shell wm size reset && adb shell wm density reset && adb shell cmd uimode night no
 elif [ -n "${TABLET:-}" ]; then
   walk side sizes --env NAME=side --env ORIENTATION=landscape
+  # One simulator at a time: two make the Mac crawl.
+  xcrun simctl shutdown "$DEVICE"
+  xcrun simctl boot "$TABLET" && xcrun simctl bootstatus "$TABLET" && xcrun simctl install "$TABLET" "$APP"
   xcrun simctl ui "$TABLET" appearance dark
   for way in portrait landscape; do
     DEVICE=$TABLET walk "ipad-$way" sizes --env NAME="ipad-$way" --env ORIENTATION="$way"
