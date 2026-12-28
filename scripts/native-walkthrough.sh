@@ -19,8 +19,13 @@ for try in 1 2 3; do
 done
 failed=0
 walk() { # name, file, extra options of maestro
-  # The home screen may have frozen before that setting; closing it takes its message away.
-  [ "$(uname)" = Linux ] && adb shell am force-stop com.google.android.apps.nexuslauncher
+  if [ "$(uname)" = Linux ]; then
+    # A busy emulator can drop its connection for a moment, and with it the way to the server.
+    timeout 60 adb wait-for-device
+    adb reverse tcp:4000 tcp:4000 > /dev/null
+    # The home screen may have frozen before that setting; closing it takes its message away.
+    adb shell am force-stop com.google.android.apps.nexuslauncher
+  fi
   "$RUNNER_TEMP/maestro/bin/maestro" ${DEVICE:+--device "$DEVICE"} test --env PASSWORD="$SEED_DEMO_PASSWORD" \
     --debug-output "$PWD/debug-$1" --flatten-debug-output "${@:3}" "../apps/mobile/walkthrough/$2.yaml" && return
   tail -n 30 "$PWD/debug-$1/maestro.log" | cut -c 1-400
@@ -49,6 +54,10 @@ elif [ -n "${TABLET:-}" ]; then
     DEVICE=$TABLET walk "ipad-$way" sizes --env NAME="ipad-$way" --env ORIENTATION="$way"
   done
 fi
+# What the server said, and whether it is still there.
+curl --silent --show-error --max-time 5 http://localhost:4000/healthz && echo
+grep -vE '"level":(10|20|30)' "$RUNNER_TEMP/api.log" | tail -n 40 | cut -c 1-300
+tail -n 15 "$RUNNER_TEMP/api.log" | cut -c 1-300
 # Why the app closed, if it did.
 if [ "$(uname)" = Linux ]; then
   adb logcat -b crash -d | tail -n 150
