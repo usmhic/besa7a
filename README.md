@@ -35,6 +35,8 @@ trained. The app does the same two things.
   tap, or let a health app do it.
 - **Any health app, if you want.** Apple Health and Health Connect, with every watch and app that shares with
   them. Anything else can [send its numbers with a key](docs/guide.md#health-apps).
+- **A panel for those who run it**, on the web only: how many people come back, messages for everyone, dishes to take
+  out, and a log of who did what. [It shows totals](docs/guide.md#the-admin-panel), never what someone eats, weighs or feels.
 - **No sign-up**, works without a connection, in English, French, Spanish and Arabic, light and dark.
 
 Besa7a gives general advice for adults. It does not replace a doctor or a medicine, and no doctor has reviewed its rules yet. [How it decides](docs/how-it-decides.md)
@@ -50,12 +52,21 @@ docker compose up --build --wait     # then open http://localhost:4000
 
 A browser cannot read Apple Health or Health Connect. For that, run the app on a phone: see the [guide](docs/guide.md#the-phone-app).
 
+To open the admin panel at `http://localhost:4000/admin`, make yourself an admin; it prints your password:
+
+```bash
+docker compose exec app node --import tsx src/admin.ts you@example.com
+```
+
+![The admin panel: people, the last thirty days, how workouts felt](docs/images/admin.png)
+
 ## What is inside
 
 ```
 packages/core   The partner: rules for training, food and readiness, and all texts. Pure functions.
-apps/api        Fastify and PostgreSQL. Stores days, answers with today's plan, serves the web app.
+apps/api        Fastify and PostgreSQL. Stores days, answers with today's plan, serves both web apps.
 apps/mobile     One Expo app for iPhone, Android and the web.
+apps/admin      The admin panel, a small React app on the web.
 deploy/         For a server: Besa7a behind HTTPS
 brand/          Logos, drawn by scripts/brand.mjs
 docs/           The guide, the rules, the brand, and the project page (docs/site)

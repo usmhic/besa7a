@@ -10,4 +10,6 @@ What protects people's data:
 - Session tokens live in the phone's keychain (in a browser: local storage) and are stored hashed on
   the server. Passwords are hashed with scrypt. Sign-in attempts are limited.
 - A key for another app can only add daily numbers. It cannot read anything, and a new one replaces it.
-- Every query names the account it is for. Deleting an account deletes all its rows at once.
+- The admin panel has sessions of its own, which end after 12 hours and do not open anyone's plan, not even the admin's.
+  It shows totals, hides groups of fewer than five people, and keeps a log of every change for a year.
+- Every query of the app names the account it is for. Deleting an account deletes all its rows at once.

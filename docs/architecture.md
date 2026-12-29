@@ -3,11 +3,13 @@
 One set of rules, one server, one app. Each part can grow without the others noticing.
 
 ```text
- iPhone            Android              Browser
- SwiftUI           Jetpack Compose      React Native Web
-     \                 |                  /
-      apps/mobile: screens, one state class, an outbox
-                       |  HTTPS, JSON
+ iPhone            Android              Browser                     Browser, admins only
+ SwiftUI           Jetpack Compose      React Native Web            React
+     \                 |                  /                             |
+      apps/mobile: screens, one state class, an outbox             apps/admin
+                       |  HTTPS, JSON                                   |
+                       +------------------------------------------------+
+                       |
         load balancer (when there is more than one copy)
               /        |        \
           apps/api  apps/api  apps/api     keep nothing in memory
@@ -43,6 +45,20 @@ device, health   storage, vibration, screen; one health reader per platform
 domain           pure functions: layout, numbers, dates, meals
 ```
 
+## The admin panel
+
+`apps/admin` is a second, small web app: React and Vite, no other library. It is not part of the phone app, so nothing of it
+reaches people's phones. `pages/` has one file per page, `parts/` and `ui/` what they share, `state/` the language, the
+session and the address, `api.ts` every call. Dishes, goals and sports come from `packages/core`, like in the app; the words that only
+admins read are in `src/texts/`. `packages/core/src/admin.ts` has the types that the panel and the API share.
+
+- **Its own door.** An admin session opens `/v1/admin` and nothing else, and ends after 12 hours. The app's session does
+  not open the panel. The server asks each time whether someone is still an admin.
+- **Totals only.** Its queries are apart, in `src/admin-store.ts`. They add up `days` and never return the rows of one person.
+  Groups of fewer than five people are not counted out.
+- **Every change leaves a line** in the log, in the same transaction, or does not happen.
+- **Nothing from elsewhere.** The pages come with a policy that only lets them load their own files.
+
 ## The server
 
 - **Any number of copies.** Sessions, plans and sign-in limits are in PostgreSQL. Database changes run at start,
@@ -51,7 +67,7 @@ domain           pure functions: layout, numbers, dates, meals
   functions on them. There is no cache to go stale and nothing to rebuild when a rule changes.
 - **Limits count per person**, because a mobile network puts thousands of phones behind one address. Sign-ins and new
   accounts count per address.
-- Routes are in `src/routes/`, every query is in `src/store.ts`, and each query takes the account.
+- Routes are in `src/routes/`, every query of the app is in `src/store.ts`, and each query takes the account.
 
 ## How far it goes
 
@@ -73,5 +89,6 @@ When it gets busy, in this order:
 | The rules                              | `packages/core`, on every push                                                |
 | The API, against a real PostgreSQL     | `apps/api`, on every push                                                     |
 | The app's state and its outbox         | `apps/mobile`, on every push                                                  |
-| Every screen in a browser, 4 languages | `pnpm screenshots`, on every push                                             |
+| The admin panel's texts and figures    | `apps/admin`, on every push                                                   |
+| Every screen in a browser, 4 languages | `pnpm screenshots`, on every push, the admin panel included                   |
 | The real apps on an iPhone and Android | `apps/mobile/walkthrough`, on simulators, when the app changes (`native.yml`) |

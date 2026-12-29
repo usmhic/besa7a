@@ -147,6 +147,9 @@ ${alternates}<meta property="og:type" content="website">
 <section class="screens"><div class="wrap"><div><h2>${t.screens.title}</h2><p class="lead">${t.screens.text}</p>${list(t.screens.points)}</div>
 <div class="devices"><span class="tablet"><img src="${up}shots/${locale}/tablet.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>${phone('now', '')}</div></div></section>
 
+<section class="panel"><div class="wrap"><div><h2>${t.panel.title}</h2><p class="lead">${t.panel.text}</p>${list(t.panel.points)}</div>
+<span class="window"><i></i><img src="${up}shots/${locale}/admin.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span></div></section>
+
 <section class="more"><div class="wrap"><h2>${t.more.title}</h2>
 <div class="bento">
 <article class="tall lime"><div><h3>${sports.title}</h3><p>${sports.text}</p></div>${phone('sports', sports.title)}</article>

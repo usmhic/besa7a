@@ -12,7 +12,10 @@ pnpm dev:api        # http://localhost:4000, creates its tables by itself
 pnpm dev:app        # then press w for the web app at http://localhost:8081
 ```
 
-`pnpm --filter @besa7a/api seed` creates `demo@besa7a.test`, five weeks in, and prints its password.
+`pnpm --filter @besa7a/api seed` creates `demo@besa7a.test`, five weeks in, an admin, `admin@besa7a.test`, and a crowd of
+made-up people for the admin's figures. It prints the password of the first two.
+
+`pnpm dev:admin` runs the admin panel at http://localhost:5174/admin/, with the API above.
 
 ## The phone app
 
@@ -57,19 +60,46 @@ curl -X PUT https://your-server/v1/health \
 
 The key can only add numbers. Making a new one ends the old one.
 
+## The admin panel
+
+It is at `/admin` on your server, in the same four languages, and only on the web: the phone app has none of it.
+Make the first admin from the command line. It prints a password for an account that is new:
+
+```bash
+pnpm --filter @besa7a/api run admin you@example.com                      # while developing
+docker compose exec app node --import tsx src/admin.ts you@example.com   # in Docker
+```
+
+`--new-password` at the end gives an admin who forgot theirs a new one. After that, admins make other admins in the panel.
+
+| Page     | What it is for                                                                                               |
+| -------- | ------------------------------------------------------------------------------------------------------------ |
+| Overview | How many people, how many come back, how workouts felt, what people want                                     |
+| People   | Find someone by email who asked for help: sign them out of a lost phone, delete their account, make an admin |
+| Messages | One text, in up to four languages, on top of everyone's first page until they close it                       |
+| Dishes   | Take a dish out of every plan, and put it back. The last one that suits everyone stays                       |
+| Activity | Who did what, for a year                                                                                     |
+
+**What an admin cannot see.** The panel never shows what someone eats, weighs or feels, nor their answers. Figures are
+totals, and a group of fewer than five people shows as "fewer than 5". Health conditions are not counted at all. When
+an account is deleted, the log does not say whose it was. This is about the panel: whoever runs the server has the database.
+
+An admin signs in with a session of its own. It ends with the browser's tab, or after 12 hours, and does not open that person's
+plan. The session of the app, which stays on a phone, does not open the panel.
+
 ## Settings
 
-| Variable              | Default | What it does                                                                           |
-| --------------------- | ------- | -------------------------------------------------------------------------------------- |
-| `DATABASE_URL`        | none    | PostgreSQL address. The only one you must set.                                         |
-| `PORT`, `HOST`        | 4000    | Where the API listens                                                                  |
-| `WEB_DIR`             | empty   | Folder of the built web app to serve. Set in the Docker image.                         |
-| `CORS_ORIGINS`        | empty   | Other websites allowed to call the API, comma separated                                |
-| `AUTH_RATE_LIMIT`     | 10      | New accounts and sign-ins per address per minute                                       |
-| `RATE_LIMIT`          | 300     | Requests per person per minute, on each copy of the API                                |
-| `DATABASE_POOL`       | 10      | Database connections per copy of the API                                               |
-| `TRUST_PROXY`         | false   | `true` behind a reverse proxy, so limits see the real address                          |
-| `EXPO_PUBLIC_API_URL` | none    | Built into the app: the `https://` address of the API. Empty for the web app in Docker |
+| Variable              | Default | What it does                                                                                     |
+| --------------------- | ------- | ------------------------------------------------------------------------------------------------ |
+| `DATABASE_URL`        | none    | PostgreSQL address. The only one you must set.                                                   |
+| `PORT`, `HOST`        | 4000    | Where the API listens                                                                            |
+| `WEB_DIR`             | empty   | Folder of the built web app to serve, with the admin panel in `admin/`. Set in the Docker image. |
+| `CORS_ORIGINS`        | empty   | Other websites allowed to call the API, comma separated                                          |
+| `AUTH_RATE_LIMIT`     | 10      | New accounts and sign-ins per address per minute                                                 |
+| `RATE_LIMIT`          | 300     | Requests per person per minute, on each copy of the API                                          |
+| `DATABASE_POOL`       | 10      | Database connections per copy of the API                                                         |
+| `TRUST_PROXY`         | false   | `true` behind a reverse proxy, so limits see the real address                                    |
+| `EXPO_PUBLIC_API_URL` | none    | Built into the app: the `https://` address of the API. Empty for the web app in Docker           |
 
 ## Website
 
@@ -107,7 +137,7 @@ Send `Authorization: Bearer <token>`. Errors are `{ "error": "code" }`.
 | `POST /v1/accounts`                     | A new, nameless account: `{ token }`                                            |
 | `POST /v1/sessions`                     | Sign in with `{ email, password }`: `{ token }`                                 |
 | `DELETE /v1/sessions/current`           | Sign out                                                                        |
-| `GET /v1/me`                            | Profile, email, date of the latest watch data                                   |
+| `GET /v1/me`                            | Profile, email, date of the latest watch data, message for everyone             |
 | `PUT /v1/me/profile`                    | Save the answers behind the plan                                                |
 | `PUT /v1/me/login`                      | Add an email and password                                                       |
 | `POST /v1/me/health-key`                | A key that can only call `PUT /v1/health`: `{ token }`                          |
@@ -115,4 +145,5 @@ Send `Authorization: Bearer <token>`. Errors are `{ "error": "code" }`.
 | `GET /v1/today?date=`, `/v1/week?date=` | The plan for a day; the seven days up to it                                     |
 | `PATCH /v1/days/:date`                  | Tick or change `feel`, `workout`, `meals`, `sleepMinutes`, `weightKg`; new plan |
 | `PUT /v1/health`                        | Daily totals from any app, up to 31 days                                        |
+| `/v1/admin/…`                           | What the admin panel uses: `apps/api/src/routes/admin.ts`                       |
 | `GET /healthz`                          | Is it up?                                                                       |

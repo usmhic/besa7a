@@ -58,3 +58,5 @@ on. Levels never go down.
 - **Floors.** Never below your energy at rest, nor below 1,200 kcal (1,500 for men). Under a BMI of 20,
   "lose weight" keeps your weight steady instead.
 - **Dishes** rotate daily. Their calories and protein are rounded estimates for home cooking.
+  The people who run Besa7a can take a dish out for everyone. What you ate stays, and other days do not change. The last
+  dish of a meal that suits everyone cannot be taken out.

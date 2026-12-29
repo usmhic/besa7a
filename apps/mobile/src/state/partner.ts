@@ -11,6 +11,8 @@ export interface PartnerState {
   me: Me | null;
   today: Today | null;
   offline: boolean;
+  /** The last message from Besa7a that was closed on this phone. */
+  closedNotice: string | null;
   watch: { connected: boolean; syncing: boolean; empty: boolean };
 }
 
@@ -38,14 +40,19 @@ const SIGNED_OUT = {
 
 /** Renamed when a plan's shape changes, so an updated app never reads an old one. */
 const TODAY = 'today.3';
-const ME = 'me.2';
+const ME = 'me.3';
 
 /**
  * Everything the app knows and does, without React or a phone: who is signed in, today's plan, and
  * the changes still to be sent. It shows a change at once and sends it when there is a connection.
  */
 export class Partner {
-  private state: PartnerState = { ready: false, offline: false, ...SIGNED_OUT };
+  private state: PartnerState = {
+    ready: false,
+    offline: false,
+    closedNotice: null,
+    ...SIGNED_OUT,
+  };
   private readonly listeners = new Set<() => void>();
   private pending: Pending[] = [];
   /** Changes are sent one after the other, so the last answer is always the newest. */
@@ -70,12 +77,13 @@ export class Partner {
   /** First opening: show what is stored, then ask the server. */
   async open(): Promise<void> {
     const { storage, date } = this.parts;
-    const [token, me, today, pending, connected] = await Promise.all([
+    const [token, me, today, pending, connected, closedNotice] = await Promise.all([
       storage.readToken(),
       storage.read<Me>(ME),
       storage.read<Today>(TODAY),
       storage.read<Pending[]>('pending'),
       storage.read<boolean>('watch'),
+      storage.read<string>('notice'),
     ]);
     this.pending = pending ?? [];
     if (!token) return this.set({ ready: true });
@@ -86,6 +94,7 @@ export class Partner {
       token,
       me,
       today: known ? today : null,
+      closedNotice,
       watch: { ...this.state.watch, connected: connected ?? false },
     });
     await this.refresh().catch(() => undefined);
@@ -147,6 +156,11 @@ export class Partner {
       // More taps may be waiting: their own answer will be the one to show.
       if (latest.date === date() && this.pending.length === 0) this.set({ today: latest });
     });
+  }
+
+  async closeNotice(id: string): Promise<void> {
+    this.set({ closedNotice: id });
+    await this.parts.storage.write('notice', id);
   }
 
   async connectWatch(): Promise<void> {

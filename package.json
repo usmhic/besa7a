@@ -10,10 +10,11 @@
   "scripts": {
     "dev:api": "pnpm --filter @besa7a/api dev",
     "dev:app": "pnpm --filter @besa7a/mobile start",
+    "dev:admin": "pnpm --filter @besa7a/admin dev",
     "db:up": "docker compose up -d db",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "build": "pnpm --filter @besa7a/mobile build:web",
+    "build": "pnpm --filter @besa7a/mobile build:web && pnpm --filter @besa7a/admin build",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "pnpm format:check && pnpm typecheck && pnpm test",

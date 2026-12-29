@@ -6,6 +6,7 @@ import {
   planToday,
   planWeek,
   type Profile,
+  type Today,
 } from '@besa7a/core';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { ApiError } from '../errors';
@@ -26,10 +27,15 @@ const readProfile = (request: FastifyRequest): Profile => {
 
 /** What to do today, how it is going, and what a person or a watch tells about a day. */
 export function planRoutes(app: FastifyInstance, store: Store): void {
+  async function plan(profile: Profile, accountId: string, date: string): Promise<Today> {
+    const [days, off] = await Promise.all([store.daysForPlan(accountId, date), store.dishesOff()]);
+    return planToday(profile, date, days, off);
+  }
+
   app.get<{ Querystring: { date?: string } }>('/v1/today', async (request) => {
     const profile = readProfile(request);
     const date = readDate(request.query.date);
-    return planToday(profile, date, await store.daysForPlan(request.account!.id, date));
+    return plan(profile, request.account!.id, date);
   });
 
   app.get<{ Querystring: { date?: string } }>('/v1/week', async (request) => {
@@ -44,7 +50,7 @@ export function planRoutes(app: FastifyInstance, store: Store): void {
     const date = readDate(request.params.date, 7);
     const { id } = request.account!;
     await store.patchDay(id, date, dayPatchSchema.parse(request.body));
-    return planToday(profile, date, await store.daysForPlan(id, date));
+    return plan(profile, id, date);
   });
 
   app.put('/v1/health', async (request, reply) => {

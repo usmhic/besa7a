@@ -3,6 +3,7 @@ import { dayName, fill } from '@/domain/format';
 import { Care } from '@/parts/today/care';
 import { Eat } from '@/parts/today/eat';
 import { Move } from '@/parts/today/move';
+import { Notice } from '@/parts/today/notice';
 import { NowCard } from '@/parts/today/now';
 import { Ready } from '@/parts/today/ready';
 import { useStore } from '@/state/store';
@@ -40,6 +41,7 @@ export default function Today() {
           {t.common.offline}
         </Text>
       ) : null}
+      <Notice />
       <Columns
         main={
           <>

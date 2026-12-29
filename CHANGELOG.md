@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- An admin panel at `/admin`, on the web only, in the four languages: figures of the last 30 days, people to help, messages
+  for everyone, dishes to take out of the plans, and a log of who did what. It never shows what someone eats, weighs or
+  feels. `docs/guide.md` says how to make the first admin.
+- The app shows messages from the people who run it on top of the first page, until someone closes them.
 - Made for every screen: two columns on tablets, iPads and phones on their side, and nothing cut off on small phones.
 - Signing in with the keyboard alone: its keys lead from the email to the password and then sign in, and the keyboard no
   longer covers the field someone types in.

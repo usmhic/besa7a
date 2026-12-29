@@ -22,6 +22,8 @@ export const ar: Messages = {
     kg: 'كغ',
     cm: 'سم',
     hourShort: 'س',
+    notice: 'خبر من بصحّة',
+    gotIt: 'فهمت',
   },
   tabs: { today: 'اليوم', week: 'لياقتي', me: 'أنا' },
   welcome: {

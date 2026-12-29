@@ -47,7 +47,7 @@ class FakeServer {
   api = {
     createAccount: () => this.answer(() => ({ token: 'token' })),
     saveProfile: () => this.answer(() => profile),
-    me: () => this.answer(() => ({ profile, email: null, lastHealthDate: null })),
+    me: () => this.answer(() => ({ profile, email: null, lastHealthDate: null, notice: null })),
     today: () => this.answer(this.plan),
     signOut: () => this.answer(() => undefined),
     patchDay: (_token: string, date: string, patch: DayPatch) =>

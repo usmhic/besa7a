@@ -1,4 +1,4 @@
-import type { Avoid, Condition, Slot } from './types';
+import { AVOIDS, CONDITIONS, SLOTS, type Avoid, type Condition, type Slot } from './types';
 
 /** `littleIron` is only noted for lunch and dinner, the meals that can bring the most. */
 export type Trait = 'sweet' | 'whiteStarch' | 'salty' | 'fatty' | 'littleIron';
@@ -98,3 +98,10 @@ export function dishesFor(
       !candidate.traits.some((trait) => unwanted.has(trait)),
   );
 }
+
+/**
+ * Whether these dishes may be out of every plan together. Someone who avoids everything on the list and
+ * has every condition must still find something for each meal.
+ */
+export const leavesEnough = (off: readonly string[]): boolean =>
+  SLOTS.every((slot) => dishesFor(slot, AVOIDS, CONDITIONS).some((dish) => !off.includes(dish.id)));

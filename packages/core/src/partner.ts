@@ -36,7 +36,12 @@ function split(date: string, days: Day[]): { today: Day; history: Day[] } {
  * The whole partner in one call: who you are and what happened so far go in, today comes out.
  * It is a pure function, so the same facts always give the same plan.
  */
-export function planToday(profile: Profile, date: string, days: Day[]): Today {
+export function planToday(
+  profile: Profile,
+  date: string,
+  days: Day[],
+  dishesOff: readonly string[] = [],
+): Today {
   const { today, history } = split(date, days);
   const ready = readiness(today, history, profile.fasting);
   const workout = planWorkout(profile, today, history, ready);
@@ -45,7 +50,7 @@ export function planToday(profile: Profile, date: string, days: Day[]): Today {
     feel: today.feel ?? null,
     ready,
     workout,
-    food: planFood(profile, today, history),
+    food: planFood(profile, today, history, dishesOff),
     care: planCare(profile, date, workout.kind),
     signals: {
       sleepMinutes: today.sleepMinutes ?? null,

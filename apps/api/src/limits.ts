@@ -27,8 +27,12 @@ export function guard(db: Db, max: number): onRequestAsyncHookHandler {
   };
 }
 
-/** Rows that no longer count, and sessions nobody can use any more. */
+/** Rows that no longer count, sessions nobody can use any more, and what admins did over a year ago. */
 export async function sweep(db: Db): Promise<void> {
   await db.query('DELETE FROM attempts WHERE until < now()');
-  await db.query('DELETE FROM sessions WHERE used_on <= current_date - 180');
+  await db.query(
+    `DELETE FROM sessions WHERE used_on <= current_date - 180
+        OR (scope = 'admin' AND created_at < now() - interval '12 hours')`,
+  );
+  await db.query("DELETE FROM admin_log WHERE at < now() - interval '1 year'");
 }

@@ -3,6 +3,7 @@ import {
   type Day,
   type DayPatch,
   type MealLog,
+  type Notice,
   type Profile,
   type Signals,
   type Slot,
@@ -10,13 +11,14 @@ import {
 import type { Db } from './db';
 import { hashToken, newToken } from './secrets';
 
-/** `health` can add daily numbers and nothing else. */
-export type Scope = 'full' | 'health';
+/** `health` can add daily numbers and nothing else; `admin` opens the admin panel and nothing else. */
+export type Scope = 'full' | 'health' | 'admin';
 
 export interface Account {
   id: string;
   email: string | null;
   profile: Profile | null;
+  admin: boolean;
   /** What the token in use may do. */
   scope: Scope;
 }
@@ -49,7 +51,7 @@ const toDay = (row: DayRow): Day => ({
   meals: row.meals,
 });
 
-/** Every query of the app. Each one takes the account, so nobody can reach another's data. */
+/** Every query of the app. Each one takes the account, so nobody can reach another's data. The admin panel has its own. */
 export class Store {
   constructor(private readonly db: Db) {}
 
@@ -85,13 +87,14 @@ export class Store {
     await this.db.query('DELETE FROM sessions WHERE token_hash = $1', [hashToken(token)]);
   }
 
-  /** Sessions end after 180 days without use. */
+  /** Sessions end after 180 days without use, and those of the admin panel after 12 hours. */
   async accountByToken(token: string): Promise<Account | null> {
     const hash = hashToken(token);
     const { rows } = await this.db.query<Account & { stale: boolean }>(
-      `SELECT a.id, a.email, a.profile, s.scope, s.used_on < current_date AS stale
+      `SELECT a.id, a.email, a.profile, a.admin, s.scope, s.used_on < current_date AS stale
          FROM sessions s JOIN accounts a ON a.id = s.account_id
-        WHERE s.token_hash = $1 AND s.used_on > current_date - 180`,
+        WHERE s.token_hash = $1 AND s.used_on > current_date - 180
+          AND (s.scope <> 'admin' OR s.created_at > now() - interval '12 hours')`,
       [hash],
     );
     const found = rows[0];
@@ -103,12 +106,15 @@ export class Store {
     }
     // Questions added after someone answered get their default.
     const profile = found.profile && profileSchema.parse(found.profile);
-    return { id: found.id, email: found.email, profile, scope: found.scope };
+    const { id, email, admin, scope } = found;
+    return { id, email, profile, admin, scope };
   }
 
-  async loginByEmail(email: string): Promise<{ id: string; password_hash: string } | null> {
+  async loginByEmail(
+    email: string,
+  ): Promise<{ id: string; password_hash: string; admin: boolean } | null> {
     const { rows } = await this.db.query(
-      'SELECT id, password_hash FROM accounts WHERE email = $1',
+      'SELECT id, password_hash, admin FROM accounts WHERE email = $1',
       [email],
     );
     return rows[0] ?? null;
@@ -156,6 +162,21 @@ export class Store {
       [accountId, date],
     );
     return rows.map(toDay);
+  }
+
+  /** Dishes that an admin took out of every plan for now. */
+  async dishesOff(): Promise<string[]> {
+    const { rows } = await this.db.query<{ dish: string }>('SELECT dish FROM dishes_off');
+    return rows.map(({ dish }) => dish);
+  }
+
+  /** The one message to show everybody, if there is one. */
+  async notice(): Promise<Notice | null> {
+    const { rows } = await this.db.query<Notice>(
+      `SELECT id, texts FROM notices WHERE until IS NULL OR until >= current_date
+        ORDER BY created_at DESC LIMIT 1`,
+    );
+    return rows[0] ?? null;
   }
 
   async lastHealthDate(accountId: string): Promise<string | null> {

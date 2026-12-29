@@ -1,6 +1,7 @@
 // Walks through the web app like a person and keeps the README's pictures: `pnpm screenshots`.
 // Needs a running, seeded copy. APP_URL and SEED_DEMO_PASSWORD say which one.
-import { MESSAGES } from '../packages/core/src/index.ts';
+import { TEXTS } from '../apps/admin/src/texts/index.ts';
+import { LOCALE_NAMES, MESSAGES } from '../packages/core/src/index.ts';
 import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import sharp from 'sharp';
@@ -12,6 +13,7 @@ const siteOut = process.env.SITE_OUT ?? 'docs/site/shots';
 const password = process.env.SEED_DEMO_PASSWORD;
 if (!password) throw new Error('Set SEED_DEMO_PASSWORD to the demo account’s password.');
 
+const TAGS = { en: 'en-GB', fr: 'fr-FR', es: 'es-ES', ar: 'ar-MA' };
 const browser = await chromium.launch();
 const problems = [];
 
@@ -201,12 +203,7 @@ await page.getByRole('tab', { name: 'Me' }).click();
 await shoot(page, 'me', 1900);
 
 // The same person in each language: pictures for the website, plus two for the README.
-for (const [locale, tag] of Object.entries({
-  en: 'en-GB',
-  fr: 'fr-FR',
-  es: 'es-ES',
-  ar: 'ar-MA',
-})) {
+for (const [locale, tag] of Object.entries(TAGS)) {
   const t = MESSAGES[locale];
   const app = await open(tag, 8);
   await signIn(app, [t.welcome.haveAccount, t.me.email, t.me.password, t.me.signIn]);
@@ -235,6 +232,62 @@ for (const [locale, tag] of Object.entries({
   await siteShot(app, locale, 'ramadan');
   await setFasting(app, false);
   await app.context().close();
+}
+
+// The admin panel, in each language: a message goes out to the app and comes back in.
+for (const [locale, tag] of Object.entries(TAGS)) {
+  const app = MESSAGES[locale];
+  const t = TEXTS[locale];
+  const panel = await open(tag, 10, { viewport: { width: 1280, height: 800 } });
+  await panel.goto(`${url}/admin`);
+  await panel.getByLabel(app.me.email).fill('admin@besa7a.test');
+  await panel.getByLabel(app.me.password).fill(password);
+  await panel.getByRole('button', { name: app.me.signIn }).click();
+  await panel.getByText(t.overview.people).waitFor();
+  // Away from the chart, or it reads out the day under the mouse.
+  await panel.mouse.move(0, 0);
+  const file = `${siteOut}/${locale}/admin.webp`;
+  await sharp(await panel.screenshot())
+    .resize(1600)
+    .webp({ quality: 82 })
+    .toFile(file);
+  if (locale === 'en') await panel.screenshot({ path: `${out}/admin.png` });
+  const visitSection = async (name) => {
+    await panel.getByRole('link', { name: t.sections[name], exact: true }).click();
+    await panel.getByRole('heading', { name: t.sections[name], level: 1 }).waitFor();
+  };
+
+  await visitSection('people');
+  await panel.getByRole('searchbox').fill('demo@besa7a');
+  await panel.getByText(t.people.found.replace('{n}', 1)).waitFor();
+  await visitSection('dishes');
+  const dish = panel.getByRole('switch', { name: app.dishes.loubia });
+  await dish.click();
+  await panel.getByText(t.dishes.off, { exact: true }).waitFor();
+  await dish.click();
+  await panel.getByText(t.dishes.off, { exact: true }).waitFor({ state: 'detached' });
+
+  const news = `Besa7a ${locale}`;
+  await visitSection('messages');
+  await panel.getByRole('button', { name: t.messages.new }).click();
+  await panel.getByLabel(LOCALE_NAMES[locale]).fill(news);
+  await panel.getByRole('button', { name: t.messages.publish }).click();
+  await panel.getByText(t.messages.shown).waitFor();
+  const reader = await open(tag, 10);
+  await signIn(reader, [app.welcome.haveAccount, app.me.email, app.me.password, app.me.signIn]);
+  await reader.getByText(news).waitFor();
+  await reader.getByRole('button', { name: app.common.gotIt }).click();
+  await reader.getByText(news).waitFor({ state: 'detached' });
+  await reader.context().close();
+  // The newest is on top.
+  await panel.getByRole('button', { name: t.messages.delete }).first().click();
+  await panel.getByRole('button', { name: app.me.deleteConfirm }).click();
+  await panel.getByRole('dialog').waitFor({ state: 'detached' });
+  await visitSection('activity');
+  await panel.getByText(news).first().waitFor();
+  await panel.getByRole('button', { name: app.me.signOut }).click();
+  await panel.getByRole('heading', { name: t.signIn.title }).waitFor();
+  await panel.context().close();
 }
 
 await browser.close();

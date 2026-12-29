@@ -3,12 +3,15 @@ import { randomBytes } from 'node:crypto';
 import { loadConfig } from './config';
 import { connect, migrate } from './db';
 import { hashPassword } from './secrets';
+import { seedCrowd } from './seed-crowd';
 import { Store } from './store';
 
-// A made-up person with five weeks of history, to look around with. Development only.
+// A made-up person with five weeks of history to look around with, an admin, and a crowd for the admin's
+// figures. Development only.
 if (process.env.NODE_ENV === 'production') throw new Error('The demo seed is not for production.');
 
 const EMAIL = 'demo@besa7a.test';
+const ADMIN = 'admin@besa7a.test';
 const password = process.env.SEED_DEMO_PASSWORD || randomBytes(9).toString('base64url');
 const db = connect(loadConfig().DATABASE_URL);
 await migrate(db);
@@ -64,5 +67,13 @@ for (let ago = 34; ago > 0; ago--) {
     });
   }
 }
+
+await seedCrowd(db, today);
+await db.query('DELETE FROM accounts WHERE email = $1', [ADMIN]);
+await db.query('INSERT INTO accounts (email, password_hash, admin) VALUES ($1, $2, true)', [
+  ADMIN,
+  await hashPassword(password),
+]);
 await db.end();
 console.log(`Demo account: ${EMAIL} / ${password}`);
+console.log(`Demo admin, at /admin: ${ADMIN} / ${password}`);

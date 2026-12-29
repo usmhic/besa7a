@@ -618,21 +618,25 @@ output .ready {
 .screens {
   background: var(--lilac);
 }
-.screens .wrap {
+.screens .wrap,
+.panel .wrap {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 3rem 4rem;
   align-items: center;
 }
-.screens li {
+.screens li,
+.panel li {
   display: flex;
   gap: 0.9rem;
   margin-top: 1rem;
 }
-.screens ul {
+.screens ul,
+.panel ul {
   margin-top: 1.75rem;
 }
-.screens li::before {
+.screens li::before,
+.panel li::before {
   content: '';
   flex: none;
   width: 1.1rem;
@@ -668,6 +672,31 @@ output .ready {
 }
 .devices .phone img {
   border-radius: clamp(0.7rem, 1.6vw, 1.45rem);
+}
+
+/* The admin panel, in a browser's window */
+.panel .wrap {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+}
+.window {
+  order: -1;
+  border: 1px solid #e6deea;
+  border-radius: 1rem;
+  overflow: clip;
+  box-shadow: 0 1.5rem 3rem #12051822;
+}
+.window i {
+  display: block;
+  height: 1.75rem;
+  background:
+    radial-gradient(circle at 1.1rem, var(--soft) 0.3rem, transparent 0.32rem),
+    radial-gradient(circle at 2.1rem, var(--soft) 0.3rem, transparent 0.32rem),
+    radial-gradient(circle at 3.1rem, var(--soft) 0.3rem, transparent 0.32rem), #fff;
+}
+.window img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Details */
@@ -960,6 +989,7 @@ footer h2 {
   .problem,
   .model .wrap,
   .screens .wrap,
+  .panel .wrap,
   .built ol,
   .faq,
   footer .wrap,
@@ -969,6 +999,9 @@ footer h2 {
   }
   .hero-text {
     padding-bottom: 0;
+  }
+  .window {
+    order: 0;
   }
   .lift {
     height: 27rem;

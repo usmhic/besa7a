@@ -34,7 +34,8 @@ export function meRoutes(app: FastifyInstance, store: Store, slow: Slow): void {
 
   app.get('/v1/me', async (request): Promise<Me> => {
     const { id, email, profile } = request.account!;
-    return { email, profile, lastHealthDate: await store.lastHealthDate(id) };
+    const [lastHealthDate, notice] = await Promise.all([store.lastHealthDate(id), store.notice()]);
+    return { email, profile, lastHealthDate, notice };
   });
 
   app.put('/v1/me/profile', async (request) => {

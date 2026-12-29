@@ -27,7 +27,9 @@ export interface Messages {
     | 'proteinShort'
     | 'kg'
     | 'cm'
-    | 'hourShort',
+    | 'hourShort'
+    | 'notice'
+    | 'gotIt',
     string
   >;
   tabs: Record<'today' | 'week' | 'me', string>;
@@ -209,6 +211,8 @@ export const en: Messages = {
     kg: 'kg',
     cm: 'cm',
     hourShort: 'h',
+    notice: 'News from Besa7a',
+    gotIt: 'Got it',
   },
   tabs: { today: 'Today', week: 'Shape', me: 'Me' },
   welcome: {

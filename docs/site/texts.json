@@ -156,7 +156,8 @@
           "Workouts and meals in pictures, sports and levels",
           "Fasting mode",
           "Apple Health, Health Connect and a key for other apps",
-          "iPhone, iPad, Android and web from one code base, in four languages"
+          "iPhone, iPad, Android and web from one code base, in four languages",
+          "An admin panel on the web for the people who run it"
         ]
       },
       "next": {
@@ -187,6 +188,10 @@
         {
           "title": "Is it medical advice?",
           "text": "No. It gives general advice for adults, 18 and over, and does not replace your doctor or your medicine. Its health rules follow published guidelines, but no doctor has reviewed them yet. If you are pregnant or have type 1 diabetes, kidney or heart disease, cirrhosis or an eating disorder, follow your doctor’s plan instead."
+        },
+        {
+          "title": "Can the people who run it see my health?",
+          "text": "Not in the admin panel. It shows totals only, and hides any group of fewer than five people. As with every app, whoever runs the server also keeps its database."
         },
         {
           "title": "How does it decide?",
@@ -258,6 +263,16 @@
           "title": "Walked through, not only compiled",
           "text": "A robot signs in, trains and picks a meal on simulators: Android, iPhone and iPad, both ways up."
         }
+      ]
+    },
+    "panel": {
+      "title": "For those who run it",
+      "text": "Running Besa7a for a gym or a team? A panel on the web, with its own sign-in, keeps it going.",
+      "points": [
+        "How many people come back, and how workouts feel to them",
+        "A message for everyone, on top of the app, in four languages",
+        "Take a dish out of every plan when something is wrong with it",
+        "Never what someone eats, weighs or feels: only totals"
       ]
     }
   },
@@ -418,7 +433,8 @@
           "Séances et repas en images, sports et niveaux",
           "Mode jeûne",
           "Apple Santé, Health Connect et une clé pour les autres apps",
-          "iPhone, iPad, Android et web avec un seul code, en quatre langues"
+          "iPhone, iPad, Android et web avec un seul code, en quatre langues",
+          "Une administration sur le web pour ceux qui le font tourner"
         ]
       },
       "next": {
@@ -449,6 +465,10 @@
         {
           "title": "C’est un avis médical ?",
           "text": "Non. Ce sont des conseils généraux pour adultes, dès 18 ans, qui ne remplacent ni ton médecin ni tes médicaments. Les règles de santé suivent des recommandations publiées, mais aucun médecin ne les a encore relues. En cas de grossesse, de diabète de type 1, de maladie des reins ou du cœur, de cirrhose ou de trouble alimentaire, suis plutôt le plan de ton médecin."
+        },
+        {
+          "title": "Ceux qui le font tourner voient-ils ma santé ?",
+          "text": "Pas dans l’administration. Elle ne montre que des totaux et masque tout groupe de moins de cinq personnes. Comme pour toute app, celui qui gère le serveur garde aussi sa base de données."
         },
         {
           "title": "Comment il décide ?",
@@ -520,6 +540,16 @@
           "title": "Essayée, pas seulement compilée",
           "text": "Un robot se connecte, s’entraîne et choisit un repas sur des simulateurs : Android, iPhone et iPad, dans les deux sens."
         }
+      ]
+    },
+    "panel": {
+      "title": "Pour ceux qui le font tourner",
+      "text": "Besa7a pour une salle ou une équipe ? Une administration sur le web, avec sa propre connexion, permet de tout suivre.",
+      "points": [
+        "Combien de personnes reviennent, et comment elles vivent leurs séances",
+        "Un message pour tous, en haut de l’app, en quatre langues",
+        "Un plat pose problème ? Il sort de tous les plans",
+        "Jamais ce que quelqu’un mange, pèse ou ressent : seulement des totaux"
       ]
     }
   },
@@ -680,7 +710,8 @@
           "Entrenos y comidas en imágenes, deportes y niveles",
           "Modo ayuno",
           "Apple Salud, Health Connect y una clave para otras apps",
-          "iPhone, iPad, Android y web con un solo código, en cuatro idiomas"
+          "iPhone, iPad, Android y web con un solo código, en cuatro idiomas",
+          "Una administración en la web para quienes lo llevan"
         ]
       },
       "next": {
@@ -711,6 +742,10 @@
         {
           "title": "¿Es consejo médico?",
           "text": "No. Son consejos generales para adultos, desde los 18 años, y no sustituyen a tu médico ni a tu medicación. Las reglas de salud siguen guías publicadas, pero ningún médico las ha revisado todavía. Si estás embarazada o tienes diabetes tipo 1, una enfermedad del riñón o del corazón, cirrosis o un trastorno alimentario, sigue el plan de tu médico."
+        },
+        {
+          "title": "¿Quienes lo llevan pueden ver mi salud?",
+          "text": "No en la administración. Solo muestra totales y oculta cualquier grupo de menos de cinco personas. Como en toda app, quien lleva el servidor también guarda su base de datos."
         },
         {
           "title": "¿Cómo decide?",
@@ -782,6 +817,16 @@
           "title": "Probada, no solo compilada",
           "text": "Un robot inicia sesión, entrena y elige una comida en simuladores: Android, iPhone y iPad, en vertical y en horizontal."
         }
+      ]
+    },
+    "panel": {
+      "title": "Para quienes lo llevan",
+      "text": "¿Besa7a para un gimnasio o un equipo? Una administración en la web, con su propio acceso, lo mantiene en marcha.",
+      "points": [
+        "Cuántas personas vuelven y cómo sienten sus entrenos",
+        "Un mensaje para todos, arriba en la app, en cuatro idiomas",
+        "¿Un plato da problemas? Sale de todos los planes",
+        "Nunca lo que alguien come, pesa o siente: solo totales"
       ]
     }
   },
@@ -938,7 +983,8 @@
           "التمارين والوجبات بالصور، والرياضات والمستويات",
           "وضع الصيام",
           "Apple Health وHealth Connect ومفتاح للتطبيقات الأخرى",
-          "آيفون وآيباد وأندرويد والويب من شيفرة واحدة، بأربع لغات"
+          "آيفون وآيباد وأندرويد والويب من شيفرة واحدة، بأربع لغات",
+          "لوحة إدارة على الويب لمن يشرفون عليه"
         ]
       },
       "next": {
@@ -969,6 +1015,10 @@
         {
           "title": "هل هذه استشارة طبية؟",
           "text": "لا. هي نصائح عامة للبالغين من 18 سنة فما فوق، ولا تغني عن طبيبك ولا عن دوائك. تتبع قواعد الصحة إرشادات منشورة، لكن لم يراجعها طبيب بعد. في حالة الحمل أو السكري من النوع الأول أو مرض في الكلى أو القلب أو تشمّع الكبد أو اضطراب الأكل، اتبع خطة طبيبك."
+        },
+        {
+          "title": "هل يرى المشرفون معلوماتي الصحية؟",
+          "text": "ليس في لوحة الإدارة. فهي تُظهر المجاميع فقط، وتخفي أي مجموعة تقل عن خمسة أشخاص. وكما في كل تطبيق، من يدير الخادم يحتفظ أيضًا بقاعدة بياناته."
         },
         {
           "title": "كيف يقرّر؟",
@@ -1040,6 +1090,16 @@
           "title": "مُجرَّب، لا مُترجَم فقط",
           "text": "روبوت يسجّل الدخول ويتمرن ويختار وجبة على أجهزة محاكاة: أندرويد وآيفون وآيباد، بالوضعين العمودي والأفقي."
         }
+      ]
+    },
+    "panel": {
+      "title": "لمن يشرفون عليه",
+      "text": "هل تريد بصحّة لناديك أو لفريقك؟ لوحة إدارة على الويب، بتسجيل دخول خاص بها، لمتابعة كل شيء.",
+      "points": [
+        "كم شخصًا يعود، وكيف يشعرون بتمارينهم",
+        "رسالة للجميع في أعلى التطبيق، بأربع لغات",
+        "طبق فيه مشكلة؟ يخرج من كل البرامج",
+        "لا تُظهر أبدًا ما يأكله شخص أو وزنه أو كيف يشعر: مجاميع فقط"
       ]
     }
   }

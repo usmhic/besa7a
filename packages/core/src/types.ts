@@ -1,5 +1,9 @@
 import { z } from 'zod';
+import type { Notice } from './notice';
 import type { Shape } from './shape';
+
+// Zod would otherwise compile its checks with `eval`, which the admin panel's pages do not allow.
+z.config({ jitless: true });
 
 export const GOALS = ['lose', 'fit', 'muscle'] as const;
 export const PLACES = ['gym', 'home'] as const;
@@ -126,6 +130,7 @@ export interface Me {
   profile: Profile | null;
   email: string | null;
   lastHealthDate: string | null;
+  notice: Notice | null;
 }
 
 export interface WeekDay {

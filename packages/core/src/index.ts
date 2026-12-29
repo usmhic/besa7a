@@ -10,5 +10,6 @@ export * from './partner';
 export { CARE_PARTS, planCare, type Care, type CareAlert, type CarePart } from './care';
 export * from './shape';
 export * from './now';
+export * from './notice';
 export * from './messages';
 export { MOVES, MUSCLES, type Muscle } from './moves';

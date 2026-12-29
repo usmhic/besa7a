@@ -1,4 +1,4 @@
-# One image: the API, which also serves the web app.
+# One image: the API, which also serves the web app and the admin panel.
 FROM node:22-alpine AS base
 RUN corepack enable
 WORKDIR /app
@@ -6,6 +6,7 @@ COPY package.json pnpm-workspace.yaml pnpm-lock.yaml .npmrc ./
 COPY packages/core/package.json packages/core/
 COPY apps/api/package.json apps/api/
 COPY apps/mobile/package.json apps/mobile/
+COPY apps/admin/package.json apps/admin/
 
 FROM base AS web
 RUN pnpm install --frozen-lockfile
@@ -19,6 +20,7 @@ COPY tsconfig.base.json ./
 COPY packages/core packages/core
 COPY apps/api apps/api
 COPY --from=web /app/apps/mobile/dist web
+COPY --from=web /app/apps/admin/dist web/admin
 ENV NODE_ENV=production WEB_DIR=/app/web PORT=4000
 USER node
 EXPOSE 4000

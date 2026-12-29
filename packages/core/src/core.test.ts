@@ -5,8 +5,10 @@ import {
   CONDITIONS,
   dishesFor,
   isTrainingDay,
+  leavesEnough,
   LOCALES,
   mean,
+  noticeText,
   MESSAGES,
   otherDish,
   planFood,
@@ -393,6 +395,39 @@ describe('meal options', () => {
         protein: meal.protein,
       });
     }
+  });
+});
+
+describe('a dish that an admin takes out', () => {
+  const lunch = (ago: number, off: string[], log?: { dish: string; eaten: boolean }) =>
+    planFood(profile, day(ago, log && { meals: { lunch: log } }), [], off).meals[1]!;
+
+  it('is offered to nobody, and changes only the days it was planned for', () => {
+    for (let ago = 0; ago < 14; ago++) {
+      const before = lunch(ago, []);
+      const after = lunch(ago, ['loubia']);
+      expect(after.options.map(({ dish }) => dish)).not.toContain('loubia');
+      if (before.dish !== 'loubia') expect(after.dish).toBe(before.dish);
+    }
+  });
+  it('stays with someone who has eaten it already', () => {
+    expect(lunch(0, ['loubia'], { dish: 'loubia', eaten: true }).dish).toBe('loubia');
+    expect(lunch(0, ['loubia'], { dish: 'loubia', eaten: false }).dish).not.toBe('loubia');
+  });
+  it('is never the last one for someone who avoids a lot', () => {
+    expect(leavesEnough([])).toBe(true);
+    expect(leavesEnough(['chickenTagine', 'loubia'])).toBe(true);
+    expect(leavesEnough(['lentilsCarrots', 'loubia'])).toBe(false);
+  });
+});
+
+describe('a message for everyone', () => {
+  it('is in the language of the reader, or in one that was written', () => {
+    const texts = { fr: 'Bonjour', ar: 'مرحبا' };
+    expect([noticeText({ texts }, 'ar'), noticeText({ texts }, 'es')]).toEqual([
+      'مرحبا',
+      'Bonjour',
+    ]);
   });
 });
 

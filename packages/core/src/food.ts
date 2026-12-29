@@ -107,7 +107,13 @@ const pick = (date: string, slot: Slot, count: number): number =>
 const portionName = (plates: number): Portion =>
   plates < 1 ? 'small' : plates === 1 ? 'normal' : plates < 1.75 ? 'large' : 'double';
 
-export function planFood(profile: Profile, today: Day, history: Day[]): Food {
+/** `off` are dishes that nobody is offered for now. What someone has already eaten stays. */
+export function planFood(
+  profile: Profile,
+  today: Day,
+  history: Day[],
+  off: readonly string[] = [],
+): Food {
   const notes: FoodNote[] = [];
   const days = [...history, today];
   const weight = latestWeight(profile, days);
@@ -155,11 +161,21 @@ export function planFood(profile: Profile, today: Day, history: Day[]): Food {
   if (movedALot) shares.push(['extra', EXTRA_SNACK_KCAL] as const);
 
   const meals = shares.map(([slot, kcal]): Meal => {
-    const dishes = dishesFor(slot, profile.avoid, profile.conditions);
     const log = today.meals[slot];
+    const suitable = dishesFor(slot, profile.avoid, profile.conditions);
+    const offered = suitable.filter(
+      ({ id }) => !off.includes(id) || (log?.eaten && log.dish === id),
+    );
+    // `leavesEnough` prevents it, but a meal without a dish would be worse than one that is off.
+    const dishes = offered.length > 0 ? offered : suitable;
     const chosen = dishById(log?.dish);
     let index = chosen ? dishes.findIndex((dish) => dish.id === chosen.id) : -1;
-    if (index < 0) index = pick(today.date, slot, dishes.length);
+    if (index < 0) {
+      // Goes through the whole list, so a dish that is off changes no other day.
+      const turn = pick(today.date, slot, suitable.length);
+      const next = [...suitable.slice(turn), ...suitable].find((dish) => dishes.includes(dish))!;
+      index = dishes.indexOf(next);
+    }
     const options = dishes.map((dish): Serving => {
       const plates = Math.min(2.5, Math.max(0.5, Math.round((kcal / dish.kcal) * 4) / 4));
       return {

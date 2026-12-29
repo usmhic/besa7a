@@ -22,6 +22,8 @@ export const fr: Messages = {
     kg: 'kg',
     cm: 'cm',
     hourShort: 'h',
+    notice: 'Des nouvelles de Besa7a',
+    gotIt: 'Compris',
   },
   tabs: { today: 'Aujourd’hui', week: 'Forme', me: 'Moi' },
   welcome: {

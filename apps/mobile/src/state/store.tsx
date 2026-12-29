@@ -43,6 +43,7 @@ const actions = {
   signOut: () => partner.signOut(),
   deleteAccount: () => partner.deleteAccount(),
   update: (patch: DayPatch) => partner.update(patch),
+  closeNotice: (id: string) => partner.closeNotice(id),
   connectWatch: () => partner.connectWatch(),
   syncWatch: () => partner.syncWatch(),
 };
