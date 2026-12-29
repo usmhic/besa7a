@@ -24,6 +24,19 @@ const { rows } = await db.query<{ created: boolean }>(
    RETURNING xmax = 0 AS created`,
   [email.data, hash, option !== undefined],
 );
+// Whoever knew the old password is out.
+if (option) {
+  await db.query(
+    'DELETE FROM sessions USING accounts WHERE account_id = accounts.id AND accounts.email = $1',
+    [email.data],
+  );
+}
 await db.end();
 console.log(`${email.data} is an admin. The panel is at /admin.`);
 if (rows[0]!.created || option) console.log(`Password, shown once: ${password}`);
+else {
+  console.log(
+    'This account already existed, and keeps its password. If it is not yours, take it over:',
+  );
+  console.log(`admin ${email.data} --new-password`);
+}

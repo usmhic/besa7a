@@ -70,7 +70,8 @@ pnpm --filter @besa7a/api run admin you@example.com                      # while
 docker compose exec app node --import tsx src/admin.ts you@example.com   # in Docker
 ```
 
-`--new-password` at the end gives an admin who forgot theirs a new one. After that, admins make other admins in the panel.
+`--new-password` at the end gives a new one and signs that account out everywhere: for an admin who forgot theirs, or an
+account that someone else opened with your email. After that, admins make other admins in the panel.
 
 | Page     | What it is for                                                                                               |
 | -------- | ------------------------------------------------------------------------------------------------------------ |
