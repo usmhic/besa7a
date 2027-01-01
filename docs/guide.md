@@ -126,7 +126,33 @@ The app itself keeps its key in the phone's keychain, for that phone only.
 **Another way to run it:** build the `Dockerfile`, give it `DATABASE_URL` with a password and `TRUST_PROXY=true`, and put
 your own HTTPS in front.
 
-Back up the database. One container is enough to start; run more behind a load balancer when you need them. [How far it
+**Back it up,** every day, and keep a copy off the server:
+
+```bash
+docker compose --project-directory deploy exec -T db pg_dump -U besa7a -Fc besa7a > besa7a-$(date +%F).dump
+```
+
+To put a backup back, stop the app, restore, and start it again:
+
+```bash
+docker compose --project-directory deploy stop app
+docker compose --project-directory deploy exec -T db pg_restore -U besa7a -d besa7a --clean --if-exists < besa7a-2026-12-17.dump
+docker compose --project-directory deploy start app
+```
+
+**Update it:** read the [changelog](../CHANGELOG.md), make a backup, then get the new code and start it again. The app
+updates its tables by itself before it answers.
+
+```bash
+git pull
+docker compose --project-directory deploy up --build --detach
+curl https://besa7a.example.com/healthz
+```
+
+Nothing updates a server by itself. A push to `main` only publishes the website, when `docs/site` or what it shows
+changed, and tries the phone app on both systems, when the app changed.
+
+One container is enough to start; run more behind a load balancer when you need them. [How far it
 goes](architecture.md#how-far-it-goes).
 
 ## API
